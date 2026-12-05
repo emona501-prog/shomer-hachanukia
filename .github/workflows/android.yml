@@ -27,6 +27,14 @@ jobs:
           if [ -z "$P" ]; then echo "::error::חסר הסוד KEYSTORE_PASS – צריך להוסיף אותו בהגדרות ← Secrets and variables ← Actions"; exit 1; fi
           echo "::add-mask::$P"
           K="$RUNNER_TEMP/release.jks"
+          E=android/shomer-release.jks.enc
+          if [ ! -f "$E" ]; then
+            # פעם ראשונה: יוצרים מפתח חתימה חדש, מצפינים אותו בסיסמה שלך ושומרים בפרויקט
+            keytool -genkeypair -keystore "$K" -storetype PKCS12 -storepass "$P" -keypass "$P" -alias shomer -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Chai Apps, O=Chai Apps, C=IL"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$K" -out "$E" -pass pass:"$P"
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$E"; git commit -m "מפתח חתימה מוצפן [skip ci]"; git push
+          fi
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/shomer-release.jks.enc -out "$K" -pass pass:"$P" 2>/dev/null || true
           keytool -list -keystore "$K" -storepass "$P" >/dev/null 2>&1 || { echo "::error::הסיסמה KEYSTORE_PASS לא נכונה – צריך להדביק אותה שוב בסודות"; exit 1; }
           echo "KS_PASS=$P" >> "$GITHUB_ENV"
