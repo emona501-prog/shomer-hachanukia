@@ -1,0 +1,9 @@
+{
+  "appId": "com.chaiapps.shomer",
+  "appName": "שומר החנוכייה",
+  "webDir": "www",
+  "android": { "backgroundColor": "#141a3a" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#141a3a", "showSpinner": false, "androidScaleType": "CENTER_CROP" }
+  }
+}
