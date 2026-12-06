@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   </button>
 </div>
 <div id="hud2">
-  <div id="mt"></div>
+  <div id="hudL"><span class="hearts" id="hearts"></span><div id="mt"></div></div>
   <div id="sc"><span class="pill" id="pFreeze"></span><span class="pill" id="pTurbo"></span><span id="score">0</span><span>נק'</span></div>
 </div>
 <div id="hint">הקש על הראש כדי להכות. נר שכבה? הקש עליו, וזה עולה גפרור. מתנה על השולחן? הקש עליה!</div>
@@ -140,6 +140,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ms i{width:9px;height:9px;background:#ffffff30;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .ms i.on{background:var(--gold)}
 .chip.sel .ms i{background:#3a1d0040}.chip.sel .ms i.on{background:#3a1d00}
+.hearts{display:inline-flex;gap:2px;align-items:center}
+.hearts svg{width:20px;height:20px;fill:#ff4f6d;stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 1px 2px #0008)}
+.hearts.big svg{width:30px;height:30px}
+.hearts svg.gone{fill:#ffffff22;stroke:#ffffff55}
+#hudL{display:flex;align-items:center;gap:10px}
+.plist{display:grid;gap:6px}
+.prow{display:flex;gap:6px;align-items:center}
+.prow input{flex:1;min-width:0;border:2px solid #ffc83d66;background:#0b0f2a;color:var(--cream);border-radius:12px;padding:9px 12px;font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
+.prow input:focus{outline:none;border-color:var(--gold)}
+.prow button{border:0;background:transparent;color:var(--bad);font-weight:700;font-size:14px;padding:6px}
+td .hearts svg{width:14px;height:14px}
 .nameRow{display:flex;gap:8px;align-items:center;width:100%;max-width:26em}
 .nameRow label{font-weight:700;font-size:14px;color:var(--gold);white-space:nowrap}
 .nameRow input{flex:1;min-width:0;border:2px solid #ffc83d66;background:#0b0f2a;color:var(--cream);border-radius:12px;padding:9px 12px;font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
@@ -164,9 +175,12 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
     <li><img src="img/turbo.webp" alt=""><span><b>כל 100 נקודות</b> מקבלים טורבו: 5 שניות שבהן כל מכה היא 5 פטישים.</span></li>
     <li><img src="img/freeze.webp" alt=""><span><b>קופסת שעון</b> על השולחן? הקש עליה והמפריעים קופאים ל־5 שניות.</span></li>
     <li><img src="img/donut.webp" alt=""><span><b>סופגנייה</b> על השולחן? הקש עליה: כל הנרות נדלקים ומקבלים גפרור.</span></li>
+    <li><span class="hearts big" style="flex:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.2 4 6.3 4c2.3 0 3.9 1.3 5.7 3.4C13.8 5.3 15.4 4 17.7 4 21.8 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z"/></svg></span><span><b>מתחילים עם 2 לבבות.</b> כל פסילה מורידה לב, וכל עולם שמסיימים מוסיף לב. נגמרו הלבבות? המשחק נגמר.</span></li>
     <li><img src="img/nashpan.webp" alt=""><span><b>4 עולמות</b> של 8 נרות. בכל עולם מצטרף מפריע חדש, ובנר השמיני מגיע בוס ענק. סיום עולם: 50 נקודות.</span></li>
   </ul>
-  <div class="nameRow"><label for="pname">השם שלך</label><input id="pname" maxlength="14" autocomplete="off" placeholder="לטבלת השיאים"></div>
+  <div class="pick"><div class="lab">מצב משחק</div><div class="row w" id="modeRow"></div></div>
+  <div class="pick" id="playersBox" style="display:none"><div class="lab">השחקנים, לפי סדר התורות (2 עד 6)</div><div class="plist" id="plist"></div><button class="btn2" id="addP" type="button">הוסף שחקן</button></div>
+  <div class="nameRow" id="nameRow"><label for="pname">השם שלך</label><input id="pname" maxlength="14" autocomplete="off" placeholder="לטבלת השיאים"></div>
   <div class="pick"><div class="lab">עולם</div><div class="row w" id="worldRow"></div></div>
   <div class="pick"><div class="lab">רמת קושי</div><div class="row d" id="diffRow"></div></div>
   <div class="pick"><div class="lab">מאיזה נר להתחיל</div><div class="row l" id="lvlRow"></div></div>
@@ -196,6 +210,22 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <p>עברת את כל ארבעת העולמות. כל המפריעים ברחו עם בלוטות ענקיות, והחנוכייה דולקת!</p>
   <p id="finalP"></p>
   <button class="btn" id="againBtn">לתפריט</button>
+</div>
+<div class="ov" id="turnOv">
+  <h2 id="turnT"></h2>
+  <p id="turnP"></p>
+  <table class="lb"><thead><tr><th></th><th>שם</th><th>נקודות</th><th>לבבות</th><th>מצב</th></tr></thead><tbody id="turnBody"></tbody></table>
+  <p class="small">העבירו את הטלפון לשחקן שתורו</p>
+  <button class="btn" id="turnGo">אני מוכן!</button>
+  <button class="btn2" id="turnMenu">לתפריט</button>
+</div>
+<div class="ov" id="resOv">
+  <img class="heroM" src="img/menorah.webp" alt="">
+  <h2 id="resT"></h2>
+  <p id="resP"></p>
+  <table class="lb"><thead><tr><th>#</th><th>שם</th><th>נקודות</th><th>נרות</th><th>הגיע עד</th></tr></thead><tbody id="resBody"></tbody></table>
+  <button class="btn" id="replayBtn">משחק חוזר</button>
+  <button class="btn2" id="resMenu">לתפריט</button>
 </div>
 <div class="ov" id="boardOv">
   <h2>טבלת שיאים</h2>
@@ -495,6 +525,10 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidd
 /* ---------- game state ---------- */
 const DIFF=[{n:'קל',spd:.8,pow:.75,grace:2.2,m:5,mh:3},{n:'רגיל',spd:1,pow:1,grace:1.6,m:3,mh:2},{n:'קשה',spd:1.3,pow:1.35,grace:1.1,m:2,mh:2},{n:'אלוף',spd:1.65,pow:1.8,grace:.7,m:1,mh:1}];
 let diff=clamp(+LS.get('shomer_diff',1)||0,0,3),startL=1,world=0,unlocked=clamp(+LS.get('shomer_worlds',1)||1,1,4),selWorld=Math.min(unlocked,4)-1;
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.2 4 6.3 4c2.3 0 3.9 1.3 5.7 3.4C13.8 5.3 15.4 4 17.7 4 21.8 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z"/></svg>';
+function heartsHTML(n,max){let h='';for(let i=0;i<Math.max(n,max||0);i++)h+=HEART.replace('<svg','<svg'+(i<n?'':' class="gone"'));return h;}
+let mode=+LS.get('shomer_mode',0)||0,players=[],turn=0,lives=2;
+const PL=()=>players[turn];
 let outs=0,recorded=false,lastEntry=-1,state='menu',level=1,hits=0,need=10,score=0,nextTurbo=100,turboT=0,freezeT=0,time=0,introT=0,introLit=0,endT=0,cool=0,shake=0,bannerTO=0,matches=3,matchMax=3,dangerOn=false,danger=0,G=null;
 function baseCfg(){const k=(level-1)/7,D=DIFF[diff],s=D.spd,n=roster.length,crowd=n>1?.8:1;
   return{hide:lerp(.6,.2,k)/s,rise:lerp(.2,.11,k)/s,idle:lerp(.35,.08,k)/s,inhale:lerp(.6,.3,k)/s,blow:lerp(1.1,1.0,k),stun:lerp(.4,.2,k)/s,rate:(1.1+.12*level)*D.pow*crowd,grace:D.grace,mh:D.mh,
@@ -507,19 +541,19 @@ function vSet(v,s){v.st=s;v.t=0;}
 function banner(txt,ms,cls){const b=$('banner');b.textContent=txt;b.className='on'+(cls?' '+cls:'');clearTimeout(bannerTO);bannerTO=setTimeout(()=>b.classList.remove('on'),ms||1100);}
 function bubble(pos,txt,cls){tv2.copy(pos).project(camera);const d=document.createElement('div');d.className='bub'+(cls?' '+cls:'');d.textContent=txt;
   d.style.left=clamp((tv2.x*.5+.5)*W,60,W-60)+'px';d.style.top=clamp((-tv2.y*.5+.5)*H,70,H-20)+'px';if(cls!=='pts')d.style.rotate=rnd(-10,10)+'deg';$('bubbles').appendChild(d);setTimeout(()=>d.remove(),950);}
-function hud(){$('lvl').innerHTML='נר '+ORD[level-1]+'<small>עולם '+(world+1)+' · '+WORLDS[world].name+'</small>';if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
+function hud(){$('lvl').innerHTML='נר '+ORD[level-1]+'<small>'+(mode&&PL()?PL().n+' · ':'')+'עולם '+(world+1)+' · '+WORLDS[world].name+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
   const m=$('mt');m.textContent='גפרורים';for(let i=0;i<matchMax;i++){const e=document.createElement('i');if(i>=matches)e.className='used';m.appendChild(e);}
   $('score').textContent=score;}
 function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').innerHTML='<img src="img/turbo.webp" alt="">טורבו '+Math.ceil(turboT);$('pFreeze').className='pill'+(freezeT>0?' on':'');$('pFreeze').innerHTML='<img src="img/freeze.webp" alt="">הקפאה '+Math.ceil(freezeT);
   $('frost').classList.toggle('on',freezeT>0);$('turboGlow').classList.toggle('on',turboT>0&&freezeT<=0);}
-const OVS=['menu','winOv','loseOv','finalOv','boardOv'];
+const OVS=['menu','winOv','loseOv','finalOv','boardOv','turnOv','resOv'];
 function show(id){OVS.forEach(o=>$(o).classList.toggle('on',o===id));const play=!id;$('hud').style.display=play?'flex':'none';$('hud2').style.display=play?'flex':'none';if(!play)$('hint').style.display='none';}
 function showBest(){const b=+LS.get('shomer_best',0)||0,st=typeof totalStars==='function'?totalStars():0;$('best').textContent=(b?'השיא שלך: '+b+' נקודות':'')+(st?' · כוכבים: '+st+' מתוך 96':'');}
 
 function startLevel(wi,L,fresh){
   world=wi;level=L;applyWorld(wi);isBoss=L===8;setRoster(wi,isBoss);outs=0;
   need=isBoss?20+wi*6:10+5*(L-1)+wi*10;$('barWrap').classList.toggle('boss',isBoss);hits=0;G=baseCfg();bpm=126+L*7+wi*4;keyShift=[0,2,-3,5][wi];
-  if(fresh){score=0;nextTurbo=100;recorded=false;}
+  {const p=PL();score=p.score;nextTurbo=p.nextTurbo;lives=p.lives;}
   turboT=0;freezeT=0;giftT=0;gift.visible=false;donut.visible=false;cur=null;giftNext=rnd(6,10);
   candles.forEach(c=>{c.lit=false;c.str=1;});
   roster.forEach((v,i)=>{v.g.position.set(0,-20,0);v.g.rotation.set(0,0,0);v.g.scale.setScalar(v.S);v.st='off';v.squash=0;v.hits=0;v.p.bump.scale.setScalar(.001);v.p.skin.emissive.setHex(0);v.C=vCfg(v);});
@@ -538,11 +572,12 @@ function winLevel(){
   active().forEach(v=>{vSet(v,'flyoff');v.spin=v.g.position.x>0?1:-1;v.p.skin.emissive.setHex(0);});
   sfxWin();tone('sine',900,200,.9,.2,.1);
   for(let i=0;i<70;i++){tv.set(rnd(-4,4),rnd(5,8),rnd(-1,2));tv2.set(rnd(-1,1),rnd(-1,2),rnd(-.5,.5));spawn(2,tv,tv2,CANDLE_COL[i%8],rnd(1.6,2.6),rnd(.9,1.6),5);}
-  if(level===8){score+=50;if(world+1>=unlocked&&world<3){unlocked=world+2;LS.set('shomer_worlds',unlocked);}}
+  if(level===8){score+=50;lives++;if(world+1>=unlocked&&world<3){unlocked=world+2;LS.set('shomer_worlds',unlocked);}}
+  {const p=PL();p.cleared++;p.score=score;p.nextTurbo=nextTurbo;p.lives=lives;if(level<8)p.l=level+1;else if(world<3){p.w=world+1;p.l=1;}else p.finished=true;}
   if(score>(+LS.get('shomer_best',0)||0))LS.set('shomer_best',score);
-  hud();banner(level===8?'עולם הושלם!':'בום! ניצחת',1300);
+  hud();banner(level===8?'עולם הושלם! +1 לב':'בום! ניצחת',1300);
 }
-function loseLevel(){state='lose';endT=0;setWind(0);musicOn=false;turboT=0;freezeT=0;pills();gift.visible=false;donut.visible=false;cur=null;record();sfxLose();sfxLaugh(1);
+function loseLevel(){state='lose';endT=0;setWind(0);musicOn=false;turboT=0;freezeT=0;pills();gift.visible=false;donut.visible=false;cur=null;lives=Math.max(0,lives-1);{const p=PL();p.lives=lives;p.score=score;p.nextTurbo=nextTurbo;if(lives<=0)p.out=true;}hud();sfxLose();sfxLaugh(1);
   const tops=[4,2,3,0];active().forEach((v,i)=>{v.from.copy(v.g.position);v.lspot=tops[i];vSet(v,'laugh');v.p.skin.emissive.setHex(0);});
   bubble(SPOTS[4].p,'חה חה חה!','evil');
   if(score>(+LS.get('shomer_best',0)||0))LS.set('shomer_best',score);}
@@ -669,7 +704,7 @@ function update(dt){
     if(endT>1.9&&endT<50){endT=99;onWinScreen();}
   }else if(state==='lose'){
     endT+=dt;active().forEach(v=>updateVillain(v,dt));
-    if(endT>1.8&&endT<50){endT=99;$('loseP').innerHTML='הספקת '+hits+' מכות מתוך '+need+'. יש לך <b>'+score+'</b> נקודות.<br>נסה שוב את נר '+ORD[level-1]+'.';$('laughRow').innerHTML=roster.map(v=>'<img src="'+IMG[v.ti]+'" alt="">').filter((x,i,a)=>a.indexOf(x)===i).join('');show('loseOv');}
+    if(endT>1.8&&endT<50){endT=99;$('loseP').innerHTML=(mode?'<b>'+esc(PL().n)+'</b>: ':'')+'הספקת '+hits+' מכות מתוך '+need+'. יש '+(mode?'לו':'לך')+' <b>'+score+'</b> נקודות.<br><span class="hearts big">'+heartsHTML(lives,lives+1)+'</span><br>'+(lives>0?'נשאר'+(lives===1?' לב אחד':'ו '+lives+' לבבות')+'.':'נגמרו הלבבות!');$('retryBtn').textContent=nextLabel();$('laughRow').innerHTML=roster.map(v=>'<img src="'+IMG[v.ti]+'" alt="">').filter((x,i,a)=>a.indexOf(x)===i).join('');show('loseOv');}
   }
 }
 function drawPortrait(ti){const c=$('newVc'),x=c.getContext('2d'),th=VT[ti],hex=n=>'#'+n.toString(16).padStart(6,'0');x.clearRect(0,0,128,128);
@@ -686,11 +721,10 @@ function drawPortrait(ti){const c=$('newVc'),x=c.getContext('2d'),th=VT[ti],hex=
 function onWinScreen(){
   $('newV').style.display='none';
   $('starsRow').innerHTML=[0,1,2].map(i=>'<div class="star'+(i<lastStars?' on':'')+'"></div>').join('');
-  if(level===8&&world===3)record();
-  if(level===8&&world===3){$('finalP').innerHTML='סך הכול <b>'+score+'</b> נקודות.';show('finalOv');return;}
-  if(level===8){$('winT').textContent='עולם '+(world+1)+' הושלם!';$('winP').innerHTML='ניצחת את '+VT[world].name+' הענק! בונוס עולם: <b>+50</b> נקודות. יש לך <b>'+score+'</b> נקודות.<br>הלאה לעולם '+(world+2)+': '+WORLDS[world+1].name+'.';
-    $('newVi').src=IMG[world+1];$('newVt').innerHTML='<b>מצטרף מפריע חדש: '+VT[world+1].name+'</b><br>'+VT[world+1].desc;$('newV').style.display='flex';$('nextBtn').textContent='לעולם הבא';}
-  else{$('winT').textContent='כל הכבוד!';$('winP').innerHTML='נר '+ORD[level-1]+' נשאר דולק. יש לך <b>'+score+'</b> נקודות.<br>'+(level===7?'בנר הבא מחכה לך הבוס: '+VT[world].name+' הענק!':'בנר הבא צריך '+(need+5)+' מכות.');$('nextBtn').textContent='לנר הבא';}
+  if(level===8&&world===3){$('winT').textContent='סיימת את כל העולמות!';$('winP').innerHTML=(mode?'<b>'+esc(PL().n)+'</b> ':'')+'ניצח את כל המפריעים! סך הכול <b>'+score+'</b> נקודות.';$('nextBtn').textContent=nextLabel();show('winOv');return;}
+  if(level===8){$('winT').textContent='עולם '+(world+1)+' הושלם!';$('winP').innerHTML='ניצחת את '+VT[world].name+' הענק! בונוס עולם: <b>+50</b> נקודות ו<b>לב נוסף</b>. יש לך <b>'+score+'</b> נקודות.<br>הלאה לעולם '+(world+2)+': '+WORLDS[world+1].name+'.';
+    $('newVi').src=IMG[world+1];$('newVt').innerHTML='<b>מצטרף מפריע חדש: '+VT[world+1].name+'</b><br>'+VT[world+1].desc;$('newV').style.display='flex';$('nextBtn').textContent=nextLabel();}
+  else{$('winT').textContent='כל הכבוד!';$('winP').innerHTML='נר '+ORD[level-1]+' נשאר דולק. יש לך <b>'+score+'</b> נקודות.<br>'+(level===7?'בנר הבא מחכה לך הבוס: '+VT[world].name+' הענק!':'בנר הבא צריך '+(need+5)+' מכות.');$('nextBtn').textContent=nextLabel();}
   show('winOv');
 }
 const motes=[];for(let i=0;i<26;i++){const m=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffd890,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.5}));m.scale.setScalar(rnd(.08,.18));m.position.set(rnd(-5,5),rnd(.5,6),rnd(-3,2.5));scene.add(m);motes.push({m,v:rnd(.05,.18),ph:rnd(0,9)});}
@@ -717,7 +751,7 @@ function frameLoop(now){const dt=Math.min((now-last)/1000,.05);last=now;update(d
   renderer.render(scene,camera);requestAnimationFrame(frameLoop);}
 
 /* ---------- menu ---------- */
-function toMenu(){if(state==='win'||state==='lose')record();state='menu';musicOn=false;setWind(0);candles.forEach(c=>{c.lit=true;c.str=1;});level=8;gift.visible=false;turboT=0;freezeT=0;pills();
+function toMenu(){players.forEach(record);state='menu';musicOn=false;setWind(0);candles.forEach(c=>{c.lit=true;c.str=1;});level=8;gift.visible=false;turboT=0;freezeT=0;pills();
   villains.concat(bosses.filter(Boolean)).forEach(v=>{v.g.position.set(0,-20,0);v.st='off';});roster=[];donut.visible=false;cur=null;applyWorld(selWorld);buildWorldRow();buildLvlRow();showBest();show('menu');}
 function chips(row,n,label,get,set,dis){const el=$(row);el.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('button');b.className='chip'+(i===get()?' sel':'');b.type='button';b.innerHTML=label(i);if(dis&&dis(i))b.disabled=true;
   b.addEventListener('click',()=>{set(i);[].forEach.call(el.children,(c,j)=>c.classList.toggle('sel',j===get()));});el.appendChild(b);}}
@@ -730,8 +764,8 @@ function miniStars(n){return '<span class="ms">'+[0,1,2].map(i=>'<i'+(i<n?' clas
 function buildLvlRow(){const sm=starsMap();chips('lvlRow',8,i=>String(i+1)+miniStars(sm[selWorld+'-'+(i+1)]||0),()=>startL-1,i=>{startL=i+1;});}
 function totalStars(){const sm=starsMap();return Object.keys(sm).reduce((a,k)=>a+sm[k],0);}
 function board(){try{return JSON.parse(LS.get('shomer_board','[]'))||[];}catch(e){return [];}}
-function record(){if(recorded||score<=0)return;recorded=true;const b=board(),e={n:($('pname').value||'').trim()||'שחקן',s:score,w:world+1,l:level,t:Date.now()};b.push(e);b.sort((a,c)=>c.s-a.s);const top=b.slice(0,10);LS.set('shomer_board',JSON.stringify(top));lastEntry=e.t;}
-function showBoard(){const b=board(),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function record(p){if(!p||p.rec||p.score<=0)return;p.rec=true;const b=board(),e={n:p.n,s:p.score,w:p.w+1,l:p.l,t:Date.now()};b.push(e);b.sort((a,c)=>c.s-a.s);const top=b.slice(0,10);LS.set('shomer_board',JSON.stringify(top));lastEntry=e.t;}
+function showBoard(){const b=board();
   $('lbBody').innerHTML=b.length?b.map((e,i)=>'<tr'+(e.t===lastEntry?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+esc(e.n)+'</td><td>'+e.s+'</td><td>עולם '+e.w+' · נר '+e.l+'</td></tr>').join(''):'<tr><td></td><td colspan="3">עוד אין שיאים. שחק ותיכנס לטבלה!</td></tr>';show('boardOv');}
 $('pname').value=LS.get('shomer_name','');$('pname').addEventListener('input',()=>LS.set('shomer_name',$('pname').value));
 $('boardBtn').addEventListener('click',showBoard);$('boardBack').addEventListener('click',()=>{showBest();show('menu');});
@@ -740,14 +774,46 @@ buildWorldRow();showBest();
 candles.forEach(c=>{c.lit=true;});level=8;applyWorld(selWorld);
 requestAnimationFrame(frameLoop);
 
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function nextActive(){for(let k=1;k<=players.length;k++){const i=(turn+k)%players.length,p=players[i];if(!p.out&&!p.finished)return i;}return -1;}
+function nextLabel(){const p=PL();if(mode){const n=nextActive();return n<0?'לתוצאות':'התור של '+players[n].n;}
+  if(p.out||p.finished)return 'לסיכום';return state==='lose'?'נסה שוב':(level<8?'לנר הבא':'לעולם הבא');}
+function where(p){return p.finished?'סיים הכול':'עולם '+(p.w+1)+' · נר '+(p.l);}
+function afterLevel(){if(mode){const n=nextActive();if(n<0)showResults();else{turn=n;showTurn();}}else{const p=PL();if(p.out||p.finished)showResults();else go(p.w,p.l);}}
+function showTurn(){const p=PL();state='menu';musicOn=false;setWind(0);villains.concat(bosses.filter(Boolean)).forEach(v=>{v.g.position.set(0,-20,0);v.st='off';});roster=[];candles.forEach(c=>{c.lit=true;c.str=1;});level=8;applyWorld(p.w);
+  $('turnT').textContent='התור של '+p.n;$('turnP').innerHTML=where(p)+' · <b>'+p.score+'</b> נקודות';
+  $('turnBody').innerHTML=players.map((q,i)=>'<tr'+(i===turn?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+esc(q.n)+'</td><td>'+q.score+'</td><td><span class="hearts">'+heartsHTML(q.lives)+'</span></td><td>'+(q.out?'נפסל':q.finished?'סיים':where(q))+'</td></tr>').join('');
+  show('turnOv');}
+function rankPlayers(){return players.slice().sort((a,b)=>b.cleared-a.cleared||b.score-a.score);}
+function showResults(){state='menu';musicOn=false;setWind(0);players.forEach(record);const r=rankPlayers();
+  if(mode){$('resT').textContent='המנצח: '+r[0].n+'!';$('resP').innerHTML='מי שעבר הכי הרבה נרות מנצח. בתיקו מכריעות הנקודות.';}
+  else{$('resT').textContent=r[0].finished?'הצלת את החנוכייה!':'המשחק נגמר';$('resP').innerHTML='סך הכול <b>'+r[0].score+'</b> נקודות.';}
+  $('resBody').innerHTML=r.map((q,i)=>'<tr'+(i===0?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+esc(q.n)+'</td><td>'+q.score+'</td><td>'+q.cleared+'</td><td>'+where(q)+'</td></tr>').join('');
+  sfxWin();show('resOv');}
+function newPlayer(n){return {n:n,w:selWorld,l:startL,score:0,nextTurbo:100,lives:2,cleared:0,out:false,finished:false,rec:false};}
+function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boolean);if(names.length<2){banner('צריך לפחות 2 שחקנים',1300);return;}players=names.map(newPlayer);turn=0;initAudio();showTurn();}
+  else{players=[newPlayer(($('pname').value||'').trim()||'שחקן')];turn=0;go(selWorld,startL);}}
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
-$('startBtn').addEventListener('click',()=>go(selWorld,startL,true));
-$('nextBtn').addEventListener('click',()=>{if(level<8)go(world,level+1,false);else{selWorld=world+1;go(world+1,1,false);}});
-$('retryBtn').addEventListener('click',()=>go(world,level,false));
+$('startBtn').addEventListener('click',startGame);
+$('turnGo').addEventListener('click',()=>{const p=PL();go(p.w,p.l);});$('turnMenu').addEventListener('click',toMenu);
+$('replayBtn').addEventListener('click',()=>{const names=players.map(p=>p.n);players=names.map(newPlayer);turn=0;if(mode)showTurn();else go(selWorld,startL);});
+$('resMenu').addEventListener('click',toMenu);
+function pnames(){try{const a=JSON.parse(LS.get('shomer_players','[]'));return Array.isArray(a)&&a.length>=2?a:['שחקן 1','שחקן 2'];}catch(e){return ['שחקן 1','שחקן 2'];}}
+function savePN(a){LS.set('shomer_players',JSON.stringify(a));}
+function buildPlist(){const a=pnames(),el=$('plist');el.innerHTML='';a.forEach((n,i)=>{const r=document.createElement('div');r.className='prow';
+  const inp=document.createElement('input');inp.value=n;inp.maxLength=14;inp.id='pn'+i;inp.setAttribute('aria-label','שם שחקן '+(i+1));inp.addEventListener('input',()=>{const b=pnames();b[i]=inp.value;savePN(b);});r.appendChild(inp);
+  if(a.length>2){const x=document.createElement('button');x.type='button';x.textContent='הסר';x.addEventListener('click',()=>{const b=pnames();b.splice(i,1);savePN(b);buildPlist();});r.appendChild(x);}
+  el.appendChild(r);});$('addP').style.display=a.length>=6?'none':'';}
+$('addP').addEventListener('click',()=>{const b=pnames();if(b.length<6){b.push('שחקן '+(b.length+1));savePN(b);buildPlist();}});
+function applyMode(){$('playersBox').style.display=mode?'':'none';$('nameRow').style.display=mode?'none':'';$('startBtn').textContent=mode?'התחל תחרות':'התחל לשחק';}
+chips('modeRow',2,i=>['שחקן יחיד','תחרות תור תור'][i],()=>mode,i=>{mode=i;LS.set('shomer_mode',i);applyMode();});
+buildPlist();applyMode();
+$('nextBtn').addEventListener('click',afterLevel);
+$('retryBtn').addEventListener('click',afterLevel);
 $('againBtn').addEventListener('click',toMenu);
 $('menuBtn1').addEventListener('click',toMenu);$('menuBtn2').addEventListener('click',toMenu);
 window.__game={dbg(){return roster.map(v=>v.st+'@'+v.spot+' '+v.g.visible+' '+v.g.position.toArray().map(n=>n.toFixed(1)).join(',')+' s'+v.g.scale.x.toFixed(2)).join(' | ');},get state(){return state;},get vs(){return active().map(v=>v.st);},get score(){return score;},
-  test(w,l){unlocked=4;selWorld=w;go(w,l||8,true);},donut(){cur=donut;donut.visible=true;giftLife=4;donut.position.set(2.5,.32,1.7);eatDonut();},hitAll(){active().forEach(v=>{if(hittable(v))hitVillain(v);});},freeze(){gift.visible=true;gift.position.set(2.5,.32,1.7);startFreeze();}};
+  test(w,l){unlocked=4;selWorld=w;startL=l||8;mode=0;players=[newPlayer('בדיקה')];turn=0;go(w,l||8);},get lives(){return lives;},lose(){if(state==='play')loseLevel();},win(){if(state==='play'){hits=need;winLevel();}},get players(){return players;},donut(){cur=donut;donut.visible=true;giftLife=4;donut.position.set(2.5,.32,1.7);eatDonut();},hitAll(){active().forEach(v=>{if(hittable(v))hitVillain(v);});},freeze(){gift.visible=true;gift.position.set(2.5,.32,1.7);startFreeze();}};
 })();
 </script>
 <script>
