@@ -2,7 +2,15 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#141a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="שומר החנוכייה">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>שומר החנוכייה</title>
 
 <style>
@@ -21,7 +29,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <canvas id="c"></canvas>
 
 <style>
-#hud{position:fixed;top:0;left:0;right:0;padding:10px 14px;display:none;gap:10px;align-items:center;pointer-events:none;z-index:5}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));display:none;gap:10px;align-items:center;pointer-events:none;z-index:5}
 #lvl{font-weight:900;font-size:16px;line-height:1.1;color:var(--gold);text-shadow:0 2px 0 #0008;white-space:nowrap}
 #lvl small{display:block;font-size:12px;font-weight:700;color:var(--cream)}
 #barWrap{flex:1;height:22px;background:#0b0f2a;border:2px solid var(--gold);border-radius:12px;overflow:hidden;position:relative}
@@ -29,7 +37,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #cnt{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 2px #000}
 #mute{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:#0b0f2acc;display:grid;place-items:center;padding:0}
 #mute svg{width:22px;height:22px}
-#hud2{position:fixed;top:62px;left:14px;right:14px;display:none;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:5;font-weight:700;font-size:14px;text-shadow:0 2px 3px #000}
+#hud2{position:fixed;top:calc(62px + env(safe-area-inset-top));left:14px;right:14px;display:none;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:5;font-weight:700;font-size:14px;text-shadow:0 2px 3px #000}
 #mt{display:flex;align-items:center;gap:6px}
 #mt i{display:inline-block;width:5px;height:22px;border-radius:2px;background:linear-gradient(180deg,#e0303f 0 30%,#e8c890 30%);box-shadow:0 1px 2px #0008}
 #mt i.used{opacity:.22}
@@ -39,7 +47,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pill.on{display:inline-block}
 #pTurbo{background:linear-gradient(180deg,#ffe58a,var(--gold2))}
 #pFreeze{background:linear-gradient(180deg,#d6f3ff,var(--ice))}
-#hint{position:fixed;bottom:14px;left:16px;right:16px;text-align:center;font-weight:700;font-size:14px;color:var(--cream);text-shadow:0 2px 4px #000;pointer-events:none;z-index:5;display:none}
+#hint{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;font-weight:700;font-size:14px;color:var(--cream);text-shadow:0 2px 4px #000;pointer-events:none;z-index:5;display:none}
 #frost{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 90px 30px #7cd4ffaa}
 #frost.on{opacity:1}
 #turboGlow{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 80px 24px #ffb300aa}
@@ -80,7 +88,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="bubbles"></div>
 
 <style>
-.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 18px;text-align:center;z-index:10;background:radial-gradient(ellipse at 50% 40%,#232b63cc,#0a0d24f2);overflow-y:auto;touch-action:pan-y}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));text-align:center;z-index:10;background:radial-gradient(ellipse at 50% 40%,#232b63cc,#0a0d24f2);overflow-y:auto;touch-action:pan-y}
 .ov.on{display:flex}
 .ov{justify-content:flex-start}.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
 .ov h1{margin:0;font-weight:900;font-size:clamp(40px,12vw,84px);line-height:1;background:linear-gradient(180deg,#fff3b0,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #5a2d00) drop-shadow(0 0 24px #ffb30066);text-wrap:balance}
@@ -195,7 +203,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <table class="lb"><thead><tr><th>#</th><th>שם</th><th>נקודות</th><th>הגיע עד</th></tr></thead><tbody id="lbBody"></tbody></table>
   <button class="btn" id="boardBack">חזרה</button>
 </div>
-<div class="ov" id="errOv"><h2 class="bad">המשחק לא נטען</h2><p>צריך חיבור לאינטרנט בפעם הראשונה ודפדפן שתומך בתלת-ממד. נסה לרענן את הדף.</p></div>
+<div class="ov" id="errOv"><h2 class="bad">המשחק לא נטען</h2><p>הדפדפן לא תומך בתלת־ממד, או שהטעינה נקטעה. נסה לרענן את הדף.</p></div>
 
 <script src="three.min.js"></script>
 <script>
@@ -741,6 +749,10 @@ $('menuBtn1').addEventListener('click',toMenu);$('menuBtn2').addEventListener('c
 window.__game={dbg(){return roster.map(v=>v.st+'@'+v.spot+' '+v.g.visible+' '+v.g.position.toArray().map(n=>n.toFixed(1)).join(',')+' s'+v.g.scale.x.toFixed(2)).join(' | ');},get state(){return state;},get vs(){return active().map(v=>v.st);},get score(){return score;},
   test(w,l){unlocked=4;selWorld=w;go(w,l||8,true);},donut(){cur=donut;donut.visible=true;giftLife=4;donut.position.set(2.5,.32,1.7);eatDonut();},hitAll(){active().forEach(v=>{if(hittable(v))hitVillain(v);});},freeze(){gift.visible=true;gift.position.set(2.5,.32,1.7);startFreeze();}};
 })();
+</script>
+<script>
+/* שמירה לשימוש בלי אינטרנט – רק באתר (לא באפליקציית האנדרואיד ולא בתצוגה המקדימה) */
+try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}catch(e){}
 </script>
 </body>
 </html>
