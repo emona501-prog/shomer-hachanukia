@@ -95,6 +95,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="hint">הקש על הראש כדי להכות. נר שכבה? הקש עליו, וזה עולה גפרור. מתנה על השולחן? הקש עליה!</div>
 
 <style>
+#fury{position:fixed;left:12%;right:12%;top:92px;height:30px;border-radius:16px;background:#200a;border:3px solid #ff3a20;display:none;overflow:hidden;z-index:7;pointer-events:none;box-shadow:0 0 18px #ff3a2088}#fury.on{display:block;animation:fz .35s infinite alternate}@keyframes fz{to{transform:scale(1.04)}}#furyFill{position:absolute;top:0;bottom:0;right:0;left:0;background:linear-gradient(90deg,#ffb000,#ff2a00);transform-origin:right center}#furyTxt{position:relative;display:block;text-align:center;font-weight:900;color:#fff;line-height:24px;font-size:16px;text-shadow:0 2px 0 #000}
 #banner{position:fixed;left:0;right:0;top:22%;text-align:center;font-weight:900;font-size:clamp(30px,8.5vw,68px);line-height:1.15;color:var(--gold);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink),0 0 30px #ffb30088;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s cubic-bezier(.2,1.6,.4,1);z-index:6;padding:0 12px}
 #banner.on{opacity:1;transform:scale(1)}
 #banner.ice{color:#d6f3ff;text-shadow:0 5px 0 var(--ink),0 0 30px #7cd4ff}
@@ -104,7 +105,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .bub.pts{background:none;border:0;box-shadow:none;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);font-size:clamp(16px,4.5vw,24px);padding:0}
 @keyframes bub{0%{opacity:0;margin-top:20px;scale:.4}15%{opacity:1;scale:1.15}30%{scale:1}100%{opacity:0;margin-top:-50px}}
 </style>
-<div id="banner"></div>
+<div id="banner"></div><div id="fury"><div id="furyFill"></div><span id="furyTxt"></span></div>
 <img id="pop" alt="">
 <div id="bubbles"></div>
 
@@ -714,6 +715,14 @@ const HD={
    puff:[0xc08040,0x8a5a2a,0xe0b070],pk:0,key:-5,cloth:['#f8fbff','#5a8ad8','#c9d6ee']}
 };
 Object.assign(HD.chanukah,{mode:'blow'});
+const FURY={tubishvat:{fury:['כל הפירות שלייי!','אני רעב!!!','תמרים! תאנים! הכול!'],furyLose:'הוא השתולל על השולחן ולא עצרת אותו!',messLose:'אוי, הם חטפו יותר מדי צלחות!',
+  lostTip:'מפריע שולח ידיים לצלחת? תן לו בראש. לפעמים הוא משתולל וחוטף צלחת אחרי צלחת: תן לו כמה מכות מהר, תעצור אותו ותקבל בחזרה את מה שלקח. לא עצרת בזמן, או שחטפו יותר מדי? נפסלת.'},
+ purim:{fury:['כל המשלוחים שלייי!','ממתקים!!!','הכול בשבילי!'],furyLose:'הוא השתולל על המשלוחים ולא עצרת אותו!',messLose:'אוי, הם חטפו יותר מדי משלוחים!',
+  lostTip:'מפריע שולח ידיים למשלוח? תן לו בראש. לפעמים הוא משתולל וחוטף משלוח אחרי משלוח: תן לו כמה מכות מהר, תעצור אותו ותקבל בחזרה את מה שלקח. לא עצרת בזמן, או שחטפו יותר מדי? נפסלת.'},
+ pesach:{fury:['פירורים בכל מקום!!!','חמץ! שוקו! בלגן!','אני מלכלך הכול!'],furyLose:'הוא השתולל ולכלך את כל הבית!',messLose:'אוי, הבית מלא שוקו ופירורים!',
+  lostTip:'מפריע מטה כוס שוקו? תן לו בראש. לפעמים הוא משתולל, מפורר לחם ושופך שוקו בכל מקום: תן לו כמה מכות מהר ותעצור אותו. לא עצרת בזמן, או שהתלכלך יותר מדי? נפסלת. הספוג מנקה.'},
+ sukkot:{fury:['אני הורס הכול!!!','קישוטים באוויר!','הסוכה שלייי!'],furyLose:'הוא השתולל והרס את הסוכה!',messLose:'אוי, הם תלשו יותר מדי קישוטים!',
+  lostTip:'מפריע מושך קישוט? תן לו בראש. לפעמים הוא משתולל ותולש קישוט אחרי קישוט: תן לו כמה מכות מהר, תעצור אותו ותקבל בחזרה את מה שלקח. לא עצרת בזמן, או שתלשו יותר מדי? נפסלת.'}};
 Object.assign(HD.tubishvat,{mode:'steal',sub:'ערכת שולחן ט״ו בשבט עם פירות יבשים, והמפריעים שולחים ידיים לחטוף צלחות! תן להם בראש לפני שיברחו עם צלחת.',
   lostTip:'מפריע שולח ידיים לצלחת? תן לו בראש לפני שיחטוף אותה. חטפו את כל הצלחות? נפסלת.',res:'צלחות',danger:'',loseT:'אוי, הם חטפו את כל הצלחות!',
   treatTip:'מחזירה לשולחן צלחת אחת שנחטפה.',treatMsg:'קערת פירות! צלחת חזרה לשולחן',happy:['יש! שלי!','ממממ, תמרים!','חה חה, תפסתי!','איזה פירות טעימים!']});
@@ -727,7 +736,7 @@ HD.sukkot={name:'סוכות',title:'שומר הסוכה',icon:'img/hol-sukkot.we
   lostTip:'מפריע מושך קישוט? תן לו בראש לפני שיתלוש אותו. תלשו את כל הקישוטים? נפסלת.',res:'קישוטים',noRes:'',danger:'',loseT:'אוי, הם תלשו את כל הקישוטים!',
   treat:'אתרוג',treatTip:'מחזיר לסוכה קישוט אחד שנתלש.',treatMsg:'אתרוג! קישוט חזר לסוכה',treatImg:'img/treat-sukkot.webp',shieldMsg:'כיפת מגן! הסוכה מוגנת',saved:'הצלת את הסוכה!',done:'הושלם',
   happy:['יש! קישוט בשבילי!','חה חה, תלשתי!','הסוכה שלי!'],puff:[0x2fa85a,0xffc83d],pk:2,key:1,cloth:['#f6f1e2','#2f7a3a','#c8903a']};
-HD.tubishvat.items=15;HD.purim.items=10;HD.pesach.items=8;
+Object.keys(FURY).forEach(k=>Object.assign(HD[k],FURY[k]));HD.tubishvat.items=15;HD.purim.items=10;HD.pesach.items=8;
 /* rooms: every stage a different place */
 const ST={
  pesach:[{name:'מטבח',wall:'#fdf3e1',pat:'tiles',floor:'tiles',props:['window:.5','counter','fridge:.12','stove:.78','plant:.92']},
@@ -853,7 +862,7 @@ const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.
 function heartsHTML(n,max){let h='';for(let i=0;i<Math.max(n,max||0);i++)h+='<img src="img/heart.webp" alt=""'+(i<n?'':' class="gone"')+'>';return h;}
 let mode=+LS.get('shomer_mode',0)||0,players=[],turn=0,lives=2;
 const PL=()=>players[turn];
-let spongeT=0,x2T=0,shieldT=0,swarmT=0,chCool=0,loseReason='',outs=0,recorded=false,lastEntry=-1,state='menu',level=1,hits=0,need=10,score=0,nextTurbo=100,turboT=0,freezeT=0,time=0,introT=0,introLit=0,endT=0,cool=0,shake=0,bannerTO=0,matches=3,matchMax=3,dangerOn=false,danger=0,G=null;
+let furyCool=0,furyIdle=0,spongeT=0,x2T=0,shieldT=0,swarmT=0,chCool=0,loseReason='',outs=0,recorded=false,lastEntry=-1,state='menu',level=1,hits=0,need=10,score=0,nextTurbo=100,turboT=0,freezeT=0,time=0,introT=0,introLit=0,endT=0,cool=0,shake=0,bannerTO=0,matches=3,matchMax=3,dangerOn=false,danger=0,G=null;
 function baseCfg(){const k=(level-1)/7,D=DIFF[diff],s=D.spd,n=roster.length,crowd=n>1?.8:1;
   return{hide:lerp(.6,.2,k)/s,rise:lerp(.2,.11,k)/s,idle:lerp(.35,.08,k)/s,inhale:lerp(.6,.3,k)/s,blow:lerp(1.1,1.0,k),stun:lerp(.4,.2,k)/s,rate:(1.1+.12*level)*D.pow*crowd,grace:D.grace,mh:D.mh,
     feint:diff===3?Math.min(.22+.04*level,.45):level>=3?Math.min(.1+.04*level,.34):0,dash:diff===3?.3+.04*level:level>=4?.2+.03*level:0,hit:diff===3?.5:.74};}
@@ -866,7 +875,7 @@ function banner(txt,ms,cls){const b=$('banner');b.textContent=txt;b.className='o
 function bubble(pos,txt,cls){tv2.copy(pos).project(camera);const d=document.createElement('div');d.className='bub'+(cls?' '+cls:'');d.textContent=txt;
   d.style.left=clamp((tv2.x*.5+.5)*W,60,W-60)+'px';d.style.top=clamp((-tv2.y*.5+.5)*H,70,H-20)+'px';if(cls!=='pts')d.style.rotate=rnd(-10,10)+'deg';$('bubbles').appendChild(d);setTimeout(()=>d.remove(),950);}
 function hud(){$('lvl').innerHTML=STG(level-1)+'<small>'+(mode&&PL()?PL().n+' · ':'')+'עולם '+(world+1)+' · '+(hol==='chanukah'?WORLDS[world].name:stageDef(level).name)+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
-  const m=$('mt');m.textContent=HL().res;const nn=MODE()==='blow'?matchMax:NI();for(let i=0;i<nn;i++){const e=document.createElement('img');e.onerror=function(){this.onerror=null;this.src='img/heart.webp';};e.src='img/res-'+hol+'.webp';e.alt='';if(nn>8){e.style.width=e.style.height=(nn>12?10:13)+'px';}if(MODE()==='blow'?i>=matches:!candles[i].lit)e.className='used';m.appendChild(e);}
+  const m=$('mt');m.textContent=HL().res+(MODE()!=='blow'?' · פסילה ב-'+lostCap():'');m.style.whiteSpace='nowrap';const nn=MODE()==='blow'?matchMax:NI();for(let i=0;i<nn;i++){const e=document.createElement('img');e.onerror=function(){this.onerror=null;this.src='img/heart.webp';};e.src='img/res-'+hol+'.webp';e.alt='';if(nn>8){e.style.width=e.style.height=(nn>12?10:13)+'px';}if(MODE()==='blow'?i>=matches:!candles[i].lit)e.className='used';m.appendChild(e);}
   $('score').textContent=score;}
 function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').innerHTML='<img src="img/turbo.webp" alt="">טורבו '+Math.ceil(turboT);$('pFreeze').className='pill'+(freezeT>0?' on':'');$('pFreeze').innerHTML='<img src="img/freeze.webp" alt="">הקפאה '+Math.ceil(freezeT);
   $('pSp').className='pill'+(spongeT>0?' on':'');$('pSp').textContent='ספוג '+Math.ceil(spongeT);$('spCur').style.display=spongeT>0?'block':'none';
@@ -880,7 +889,7 @@ function startLevel(wi,L,fresh){
   world=wi;level=L;applyWorld(wi);isBoss=L===NST();setRoster(wi,isBoss);outs=0;
   need=isBoss?20+wi*6:10+5*(L-1)+wi*10;$('barWrap').classList.toggle('boss',isBoss);hits=0;G=baseCfg();bpm=126+L*7+wi*4;keyShift=[0,2,-3,5][wi]+HL().key;
   {const p=PL();score=p.score;nextTurbo=p.nextTurbo;lives=p.lives;}
-  turboT=0;freezeT=0;giftT=0;gift.visible=false;donut.visible=false;cur=null;giftNext=rnd(6,10);x2T=0;shieldT=0;spongeT=0;dome.visible=false;clearMinis(false);chCool=4;candles.forEach(c=>c.cl=0);loseReason='';downP.clear();
+  turboT=0;freezeT=0;giftT=0;gift.visible=false;donut.visible=false;cur=null;giftNext=rnd(6,10);x2T=0;shieldT=0;spongeT=0;dome.visible=false;clearMinis(false);chCool=4;furyCool=2.5;furyIdle=0;candles.forEach(c=>c.cl=0);loseReason='';downP.clear();
   candles.forEach(c=>{c.lit=false;c.str=1;});
   roster.forEach((v,i)=>{v.g.position.set(0,-20,0);v.g.rotation.set(0,0,0);v.g.scale.setScalar(v.S);v.st='off';v.squash=0;v.hits=0;v.p.bump.scale.setScalar(.001);v.p.skin.emissive.setHex(0);v.p.bomb.visible=false;v.red=0;v.ch=null;v.tgt=null;v.carry=null;v.p.arms.visible=false;v.p.mug.visible=MODE()==='spill';v.p.mug.rotation.z=0;v.C=vCfg(v);});
   setWind(0);cool=0;introT=0;introLit=0;state='intro';show(null);
@@ -892,7 +901,7 @@ function litCount(){let n=0;for(let i=0;i<NI();i++)if(candles[i].lit)n++;return 
 function extinguish(c){c.lit=false;c.str=0;if(state==='play')outs++;sfxLost();if(MODE()!=='blow'){hud();if(MODE()==='spill'){tv.set(c.x,FLOOR_Y+.1,c.z);burst(tv,10,[0x6b3a1a,0x8a4f28],1);}return;}tv.set(c.x,c.fy+.2,0);for(let i=0;i<4;i++){tv2.set(rnd(-.2,.2),rnd(.6,1.2),0);spawn(1,tv,tv2,0x9aa0b8,.9,.5,0,1.2,.45);}}
 function relight(c){matches--;hud();c.lit=true;c.str=1;cool=1.1;sfxLight();tv.set(c.x,c.fy+.2,.1);burst(tv,6,[0xffd23a,0xfff2a8],0);}
 function active(){return roster;}
-function winLevel(){
+function winLevel(){$('fury').classList.remove('on');
   $('lifes').style.display='none';state='win';endT=0;setWind(0);turboT=0;freezeT=0;pills();gift.visible=false;donut.visible=false;cur=null;
   clearMinis(true);x2T=0;shieldT=0;dome.visible=false;roster.forEach(v=>{v.p.bomb.visible=false;v.red=0;v.p.arms.visible=false;if(v.carry){v.carry.thief=null;v.carry=null;}});candles.forEach(c=>c.thief=null);
   lastStars=outs===0?3:outs<=2?2:1;{const p=PL();p.skill=clamp(p.skill+(lastStars===3?1:lastStars===1?-1:0),0,6);}const sk=SKEY(world+'-'+level),sm=starsMap();if((sm[sk]||0)<lastStars){sm[sk]=lastStars;LS.set('shomer_stars',JSON.stringify(sm));}
@@ -904,7 +913,7 @@ function winLevel(){
   if(score>(+LS.get('shomer_best',0)||0))LS.set('shomer_best',score);
   hud();banner(level===NST()?'עולם הושלם! +1 לב':'בום! ניצחת',1300);
 }
-function loseLevel(){$('lifes').style.display='none';state='lose';endT=0;setWind(0);musicOn=false;turboT=0;freezeT=0;pills();gift.visible=false;donut.visible=false;cur=null;clearMinis(false);x2T=0;shieldT=0;dome.visible=false;roster.forEach(v=>{v.red=0;v.p.arms.visible=false;if(loseReason!=='bomb')v.p.bomb.visible=false;});{const p=PL();p.skill=Math.max(0,p.skill-1);}lives=Math.max(0,lives-1);{const p=PL();p.lives=lives;p.score=score;p.nextTurbo=nextTurbo;if(lives<=0)p.out=true;}hud();sfxLose();sfxLaugh(1);
+function loseLevel(){$('fury').classList.remove('on');$('lifes').style.display='none';state='lose';endT=0;setWind(0);musicOn=false;turboT=0;freezeT=0;pills();gift.visible=false;donut.visible=false;cur=null;clearMinis(false);x2T=0;shieldT=0;dome.visible=false;roster.forEach(v=>{v.red=0;v.p.arms.visible=false;if(loseReason!=='bomb')v.p.bomb.visible=false;});{const p=PL();p.skill=Math.max(0,p.skill-1);}lives=Math.max(0,lives-1);{const p=PL();p.lives=lives;p.score=score;p.nextTurbo=nextTurbo;if(lives<=0)p.out=true;}hud();sfxLose();sfxLaugh(1);
   const tops=[4,2,3,0];active().forEach((v,i)=>{v.from.copy(v.g.position);v.lspot=tops[i];vSet(v,'laugh');v.p.skin.emissive.setHex(0);});
   bubble(SPOTS[4].p,'חה חה חה!','evil');
   if(score>(+LS.get('shomer_best',0)||0))LS.set('shomer_best',score);}
@@ -917,6 +926,7 @@ function chOn(){const p=PL();return !!p&&(level>=5||p.skill>=2);}
 function chChance(){const p=PL();return clamp(.12+.05*p.skill+.03*Math.max(0,level-4)+.04*diff+.02*world,0,.45);}
 function appear(v){const s=pickSpot(v);if(s<0){v.t=0;return;}v.spot=v.last=s;v.hitsThis=0;v.feint=Math.random()<v.C.feint;v.dash=freezeT<=0&&Math.random()<v.C.dash;
   v.ch=null;if(!v.boss&&freezeT<=0&&swarmT<=0&&chCool<=0&&chOn()&&!roster.some(o=>o!==v&&(o.ch||o.st==='bomb'||o.st==='rage'))&&Math.random()<chChance()){v.ch=Math.random()<.5?'bomb':'rage';v.dash=false;v.feint=false;chCool=6;}
+  if(!v.ch&&MODE()!=='blow'&&freezeT<=0&&swarmT<=0&&furyCool<=0&&!roster.some(o=>o!==v&&(o.st==='fury'||o.ch==='fury'))&&(furyIdle>[9,7,6,5][diff]||Math.random()<furyChance())){v.ch='fury';v.dash=false;v.feint=false;}
   v.p.bomb.visible=v.ch==='bomb';vSet(v,'rise');sfxPop();}
 const TAUNTS=['לא תתפוס אותי!','נה נה נה!','אני אכבה הכול!','איטי מדי!','חה חה!'];
 function mouthPos(v,out){return out.copy(v.g.position).add(tv2.set(0,-.3*v.S,.65*v.S));}
@@ -926,20 +936,20 @@ function updateVillain(v,dt){
   const st=v.st,sp=SPOTS[v.spot],P=v.g.position;
   if(st==='hidden'){if(frozen||v.t>C.hide)appear(v);}
   else if(st==='rise'){const p=Math.min(v.t/C.rise,1),e=1-Math.pow(1-p,3)+Math.sin(p*Math.PI)*.08;hidePos(v.spot,hp);P.lerpVectors(hp,sp.p,e);
-    if(p>=1){if(frozen)vSet(v,'stun');else if(v.ch){const c=v.ch;v.ch=null;vSet(v,c);v.bombT=rnd(2.8,4);if(c==='bomb'){bubble(P,'נסה לגעת בי!','evil');tone('square',880,880,.08,.12);}else{bubble(P,'אני מתעצבן...','evil');popImg('img/rage.webp');tone('sawtooth',120,520,1.8,.12);}}else if(v.dash){const s=pickSpot(v,5);if(s>=0){v.spot2=s;vSet(v,'dash');sfxSwish();}else vSet(v,'idle');}else vSet(v,'idle');}}
+    if(p>=1){if(frozen)vSet(v,'stun');else if(v.ch==='fury'){v.ch=null;startFury(v);}else if(v.ch){const c=v.ch;v.ch=null;vSet(v,c);v.bombT=rnd(2.8,4);if(c==='bomb'){bubble(P,'נסה לגעת בי!','evil');tone('square',880,880,.08,.12);}else{bubble(P,'אני מתעצבן...','evil');popImg('img/rage.webp');tone('sawtooth',120,520,1.8,.12);}}else if(v.dash){const s=pickSpot(v,5);if(s>=0){v.spot2=s;vSet(v,'dash');sfxSwish();}else vSet(v,'idle');}else vSet(v,'idle');}}
   else if(st==='dash'){const p=Math.min(v.t/.2,1);P.lerpVectors(sp.p,SPOTS[v.spot2].p,p*p*(3-2*p));P.y+=Math.sin(p*Math.PI)*.5;if(p>=1){v.spot=v.last=v.spot2;vSet(v,'idle');}}
   else if(st==='idle'){P.copy(sp.p);P.y+=Math.sin(v.t*14)*.05;if(v.t>C.idle){if(v.feint){vSet(v,'taunt');bubble(P,pick(TAUNTS),'evil');}else vSet(v,'inhale');}}
   else if(st==='taunt'){P.copy(sp.p);P.y+=Math.abs(Math.sin(v.t*16))*.18;if(v.t>.55){v.from.copy(P);vSet(v,'duck');}}
   else if(st==='inhale'&&MODE()!=='blow'){P.copy(sp.p);if(v.tgt==null||v.tgt<0){v.tgt=pickTarget(v);if(v.tgt<0){v.from.copy(P);vSet(v,'duck');return;}}
     const c=candles[v.tgt];if(!c.lit){v.tgt=null;v.p.arms.visible=false;v.from.copy(P);vSet(v,'duck');}
-    else{const q=Math.min(1,v.t/(C.inhale*1.2));const e=q*q*(3-2*q);
+    else{const q=Math.min(1,v.t/(C.inhale*.9));const e=q*q*(3-2*q);
       if(MODE()==='steal'){tv.set(c.x-.15,c.fy+.25,(c.z||0)+.25);tv2.set(c.x+.15,c.fy+.25,(c.z||0)+.25);av.set(P.x-.55*v.S,P.y-.5*v.S,P.z+.3*v.S);bv.set(P.x+.55*v.S,P.y-.5*v.S,P.z+.3*v.S);av.lerp(tv,e);bv.lerp(tv2,e);placeArms(v,av,bv);}
       else{v.p.mug.rotation.z=-e*1.1;P.x+=(c.x>P.x?1:-1)*.0;}
       if(q>=1){vSet(v,'blow');v.puffT=0;if(MODE()==='steal')tone('square',300,600,.12,.12);}}}
   else if(st==='inhale'){P.copy(sp.p);P.z-=v.t/C.inhale*.15;if(v.t>C.inhale){vSet(v,'blow');v.puffT=0;}}
   else if(st==='blow'&&MODE()!=='blow'){P.copy(sp.p);const c=candles[v.tgt];
     if(!c||!c.lit){v.tgt=null;v.p.arms.visible=false;v.from.copy(P);vSet(v,'duck');}
-    else{if(shieldT<=0)c.str-=C.rate*.42*dt;
+    else{if(shieldT<=0)c.str-=C.rate*.62*dt;
       if(MODE()==='steal'){const j=Math.sin(v.t*30)*.04;tv.set(c.x-.15+j,c.fy+.2,(c.z||0)+.25);tv2.set(c.x+.15-j,c.fy+.2,(c.z||0)+.25);placeArms(v,tv,tv2);if(Math.floor(v.t*5)!==Math.floor((v.t-dt)*5))tone('square',220+Math.random()*80,180,.05,.06);}
       else{v.p.mug.rotation.z=-1.9+Math.sin(v.t*20)*.05;v.puffT-=dt;if(v.puffT<=0&&shieldT<=0){v.puffT=.03;v.p.mug.getWorldPosition(tv);tv.y+=.1;const t=.42,gv=9;tv2.set((c.x+rnd(-.2,.2)-tv.x)/t,(FLOOR_Y-tv.y+.5*gv*t*t)/t,((c.z||0)+rnd(-.2,.2)-tv.z)/t);spawn(1,tv,tv2,pick([0x6b3a1a,0x8a4f28,0x5a2e12]),t,.45,gv,0,1);}}
       if(c.str<=0){extinguish(c);bubble(P,pick(HL().happy),'evil');sfxLaugh(v.th.pitch*1.2);
@@ -959,12 +969,13 @@ function updateVillain(v,dt){
   else if(st==='rage'){P.copy(sp.p);const R1=1.8,R2=3.4,R3=4.0;v.red=v.t<R1?v.t/R1:v.t<R2?1:Math.max(0,1-(v.t-R2)/(R3-R2));P.x+=rnd(-1,1)*.04*v.red;P.y+=rnd(-1,1)*.03*v.red;
     if(v.red>=.85&&Math.random()<.25){tv.copy(P);tv.y+=.9;tv2.set(rnd(-.4,.4),rnd(.6,1.2),0);spawn(1,tv,tv2,0xff6040,.5,.35,0,.8,.45);}
     if(v.t>R3){v.red=0;vSet(v,'inhale');}}
+  else if(st==='fury'){furyStep(v,dt,P);}
   else if(st==='duck'){const p=Math.min(v.t/.14,1);hidePos(v.spot,hp);P.lerpVectors(v.from,hp,p*p);if(p>=1)vSet(v,'hidden');}
   else if(st==='flyoff'){P.x+=v.spin*7*dt;P.y+=(9-v.t*6)*dt;v.g.rotation.z+=v.spin*-16*dt;v.g.scale.setScalar(Math.max(.05,v.S*(1-v.t*.45)));}
   else if(st==='laugh'){const p=Math.min(v.t/.35,1);P.lerpVectors(v.from,SPOTS[v.lspot].p,p);P.y+=Math.abs(Math.sin(v.t*13+v.ti))*.25*p;}
 
   /* face */
-  const s2=v.st,p=v.p;let cheek=1,hs=1;if(!((s2==='inhale'||s2==='blow')&&MODE()==='steal')&&s2!=='flee')p.arms.visible=false;if(MODE()==='spill'&&s2!=='inhale'&&s2!=='blow')p.mug.rotation.z=lerp(p.mug.rotation.z,0,.2);if(p.msp)p.msp.material.rotation=p.mug.rotation.z;if(s2!=='inhale'&&s2!=='blow'&&s2!=='flee')v.tgt=null;
+  const s2=v.st,p=v.p;let cheek=1,hs=1;if(!((s2==='inhale'||s2==='blow')&&MODE()==='steal')&&s2!=='flee'&&s2!=='fury')p.arms.visible=false;if(MODE()==='spill'&&s2!=='inhale'&&s2!=='blow'&&s2!=='fury')p.mug.rotation.z=lerp(p.mug.rotation.z,0,.2);if(p.msp)p.msp.material.rotation=p.mug.rotation.z;if(s2!=='inhale'&&s2!=='blow'&&s2!=='flee'&&s2!=='fury')v.tgt=null;
   if(s2==='inhale'&&MODE()==='blow'){const q=v.t/C.inhale;cheek=1+q*1.15;hs=1+q*.2;}
   if(s2==='blow'&&MODE()==='blow')cheek=.75+Math.sin(time*45)*.08;
   p.chL.scale.setScalar(cheek);p.chR.scale.setScalar(cheek);
@@ -974,10 +985,10 @@ function updateVillain(v,dt){
   if(MODE()!=='blow'&&(s2==='inhale'||s2==='blow'||s2==='flee'))p.tongue.visible=true;
   p.mouthO.visible=oMouth;p.mouthO.scale.set(s2==='stun'?1.5:1,s2==='stun'?1.7:1,.35);p.grin.visible=!oMouth;p.tooth.visible=!oMouth;
   p.tongue.visible=s2==='taunt'||s2==='laugh'||s2==='bomb'||(MODE()!=='blow'&&(s2==='inhale'||s2==='blow'||s2==='flee'));
-  if(s2!=='rage')v.red=Math.max(0,v.red-dt*2);
+  if(s2!=='rage'&&s2!=='fury')v.red=Math.max(0,v.red-dt*2);
   const dizzy=s2==='stun'||s2==='flyoff';
   const shiver=frozen&&s2==='stun'?Math.sin(time*60)*.03:0;
-  if(s2!=='flyoff')v.g.rotation.z=s2==='stun'?(frozen?shiver:Math.sin(v.t*24)*.3):(s2==='taunt'||s2==='laugh'||s2==='bomb')?Math.sin(v.t*22)*.14:s2==='rage'?Math.sin(v.t*50)*.05*v.red:0;
+  if(s2!=='flyoff')v.g.rotation.z=s2==='stun'?(frozen?shiver:Math.sin(v.t*24)*.3):(s2==='taunt'||s2==='laugh'||s2==='bomb')?Math.sin(v.t*22)*.14:s2==='rage'?Math.sin(v.t*50)*.05*v.red:s2==='fury'?Math.sin(v.t*40)*.12:0;
   v.g.rotation.y=(s2==='inhale'||s2==='blow')&&MODE()==='blow'?clamp(-P.x*.18,-.5,.5):0;
   v.g.rotation.x=MODE()!=='blow'?0:s2==='blow'?.18:s2==='inhale'?-.22*Math.min(v.t/C.inhale,1):0;
   p.stars.visible=dizzy&&!frozen;p.stars.rotation.y+=dt*11;
@@ -991,7 +1002,39 @@ function updateVillain(v,dt){
   else if(v.red>=.85){p.skin.emissive.setHex(0xff1a00);p.skin.emissiveIntensity=.35+.35*Math.abs(Math.sin(time*14));}
   else{p.skin.emissive.setHex(0);p.skin.emissiveIntensity=.55;}
 }
-function hittable(v){return v.g.visible&&['rise','dash','idle','taunt','inhale','blow','stun','bomb','rage','flee'].indexOf(v.st)>=0;}
+function lostCap(){return Math.max(2,Math.round(NI()*[.55,.45,.35,.28][diff]));}
+function furyChance(){return Math.min(.7,.16+.06*(level-1)+.06*diff+(isBoss?.1:0));}
+function furyPos(v,c,out){const k=v.S/VS;if(MODE()==='spill')return out.set(c.x,FLOOR_Y+1.15*k,(c.z||0)+.35);if(hol==='sukkot')return out.set(c.x,c.fy-.2,(c.z||0)+1.1);return out.set(c.x,c.fy+.75*k,(c.z||0)+.55);}
+function startFury(v){const P=v.g.position;v.fT=0;v.fh=0;v.fP=0;v.fItems=[];v.fr=[2,3,3,4][diff]+(v.boss?1:0)+(level>=6?1:0);v.fq=Math.max(3,[6.5,5.5,4.6,3.8][diff]-level*.12);
+  vSet(v,'fury');v.red=1;furyNext(v);bubble(P,pick(HL().fury||['בלגןןן!']),'evil');banner('הוא משתולל! עצור אותו!',1300);popImg('img/rage.webp');tone('sawtooth',110,640,.7,.16);sfxLaugh(v.th.pitch*.8);shake=.35;}
+function furyNext(v){v.p.arms.visible=false;v.from.copy(v.g.position);v.ph='hop';v.pt=0;v.tgt=pickTarget(v);if(v.tgt>=0)furyPos(v,candles[v.tgt],v.to||(v.to=new V3()));else{v.to=(v.to||new V3()).copy(SPOTS[v.spot].p);v.to.x+=rnd(-2,2);}}
+function furyStep(v,dt,P){
+  if(state!=='play'){v.p.arms.visible=false;v.from.copy(P);vSet(v,'duck');return;}
+  const hold=freezeT>0||shieldT>0;if(!hold)v.fT+=dt;v.red=.8+.2*Math.abs(Math.sin(time*14));
+  if(v.fT>v.fq){loseReason='fury';loseLevel();return;}
+  if(Math.random()<.2){tv.copy(P);tv.y+=.9*v.S/VS;tv2.set(rnd(-.5,.5),rnd(.8,1.4),0);spawn(1,tv,tv2,0xff5030,.5,.35,0,.8,.45);}
+  if(v.fP>0){v.fP-=dt;P.x+=rnd(-.06,.06);return;}
+  if(freezeT>0)return;
+  const FH=Math.max(.16,.3-diff*.04),FG=[.75,.6,.5,.42][diff]*(level>=5?.85:1);
+  if(v.ph==='hop'){v.pt+=dt;const p=Math.min(v.pt/FH,1);P.lerpVectors(v.from,v.to,p*p*(3-2*p));P.y+=Math.sin(p*Math.PI)*.9;if(p>=1){v.ph='grab';v.pt=0;if(v.tgt<0)furyNext(v);}return;}
+  v.pt+=dt;const c=candles[v.tgt];P.copy(v.to);P.x+=rnd(-.04,.04);P.y+=Math.abs(Math.sin(v.t*20))*.08;
+  if(v.tgt==null||v.tgt<0||!c||!c.lit){furyNext(v);return;}
+  if(MODE()==='steal'){const j=Math.sin(v.t*34)*.05;tv.set(c.x-.15+j,c.fy+.2,(c.z||0)+.25);tv2.set(c.x+.15-j,c.fy+.2,(c.z||0)+.25);placeArms(v,tv,tv2);if(Math.floor(v.pt*8)!==Math.floor((v.pt-dt)*8))tone('square',240+Math.random()*120,180,.04,.06);}
+  else{v.p.mug.rotation.z=-1.9+Math.sin(v.t*24)*.08;v.puffT=(v.puffT||0)-dt;if(v.puffT<=0&&shieldT<=0){v.puffT=.025;v.p.mug.getWorldPosition(tv);tv.y+=.1;const t=.38,gv=9;tv2.set((c.x+rnd(-.3,.3)-tv.x)/t,(FLOOR_Y-tv.y+.5*gv*t*t)/t,((c.z||0)+rnd(-.3,.3)-tv.z)/t);spawn(1,tv,tv2,pick([0x6b3a1a,0x8a4f28,0x5a2e12]),t,.45,gv,0,1);
+      tv.copy(P);tv.y-=.2;tv2.set(rnd(-2.5,2.5),rnd(1,3),rnd(-1,1.5));spawn(1,tv,tv2,pick([0xe0b26a,0xf3d79a,0xc98b3e]),.9,.22,9,0,1);}}
+  if(v.pt>=FG&&shieldT<=0){extinguish(c);v.fItems.push(c);tv.set(c.x,c.fy+.3,c.z||0);burst(tv,10,MODE()==='spill'?[0xe0b26a,0x6b3a1a,0xf3d79a]:[0xffd23a,0xff7a3a,0x7be07b],1);
+    if(Math.random()<.5)bubble(P,pick(HL().fury||HL().happy),'evil');furyNext(v);}}
+function furyHit(v,amt){v.fh+=Math.max(1,amt);v.tgt=null;
+  if(v.fh<v.fr){v.fP=.24;v.ph='hop';v.pt=0;v.from.copy(v.g.position);v.to=(v.to||new V3()).copy(v.g.position);tv.copy(v.g.position);tv.y+=1.3*v.S/VS;bubble(tv,'עוד '+(v.fr-v.fh)+'!','pts');return true;}
+  endFury(v,true);return false;}
+function endFury(v,stopped){v.red=0;furyCool=[5,4,3.2,2.6][diff];furyIdle=0;
+  if(stopped){let back=0;if(MODE()==='steal')(v.fItems||[]).forEach(c=>{if(!c.lit){c.lit=true;c.str=1;c.vis=.3;outs=Math.max(0,outs-1);back++;}});score+=30;
+    banner(back?'עצרת אותו! '+back+' חזרו':'עצרת אותו! +30',1200);tone('triangle',520,1560,.35,.22);hud();}
+  v.fItems=[];}
+function furyUI(){const b=$('fury');let f=null;roster.forEach(v=>{if(v.st==='fury'&&(!f||v.fT>f.fT))f=v;});
+  if(!f||state!=='play'){b.classList.remove('on');return;}b.classList.add('on');$('furyFill').style.transform='scaleX('+Math.max(0,1-f.fT/f.fq)+')';
+  $('furyTxt').textContent='עצור אותו! עוד '+Math.max(1,f.fr-f.fh)+' מכות';}
+function hittable(v){return v.g.visible&&['rise','dash','idle','taunt','inhale','blow','stun','bomb','rage','flee','fury'].indexOf(v.st)>=0;}
 function hitVillain(v){
   const frozen=freezeT>0;
   if(v.st==='stun'&&v.hitsThis>=G.mh&&!frozen)return;
@@ -1001,7 +1044,7 @@ function hitVillain(v){
   if(v.st==='dash')v.spot=v.last=v.spot2;
   if(v.st==='flee'&&v.carry){const c=v.carry;c.thief=null;c.lit=true;c.str=1;c.vis=.3;outs=Math.max(0,outs-1);v.carry=null;tv.copy(v.g.position);bubble(tv,'הוחזר!','pts');tone('triangle',660,1320,.15,.2);v.g.position.copy(SPOTS[v.spot].p);hud();}
   v.p.arms.visible=false;v.tgt=null;
-  vSet(v,'stun');v.squash=1;shake=turboT>0?.45:.3;
+  if(v.st==='fury'&&furyHit(v,amt)){v.squash=1;}else{vSet(v,'stun');v.squash=1;}shake=turboT>0?.45:.3;
   sfxBonk();sfxOuch(v.th.pitch*(v.boss?.68:1)*rnd(.92,1.1)+hits/need*.2);if(turboT>0){tone('square',180,90,.15,.25,.05);sfxBonk();}
   tv.copy(v.g.position);tv.y+=.9*v.S/VS;bubble(tv,pick(v.th.ouch));
   tv2.copy(v.g.position);tv2.y+=.2;tv2.x+=.7;bubble(tv2,'+10'+(turboT>0?' ×5':'')+(x2T>0?' ×2':''),'pts');
@@ -1106,7 +1149,7 @@ function update(dt){
   }else if(state==='play'){
     cool=Math.max(0,cool-dt);
     if(turboT>0)turboT=Math.max(0,turboT-dt);
-    chCool=Math.max(0,chCool-dt);
+    chCool=Math.max(0,chCool-dt);furyCool=Math.max(0,furyCool-dt);if(!roster.some(o=>o.st==='fury'))furyIdle+=dt;
     if(x2T>0){x2T=Math.max(0,x2T-dt);if(x2T===0)lifeUI();}
     if(spongeT>0){spongeT=Math.max(0,spongeT-dt);if(spongeT===0)lifeUI();}
     if(shieldT>0){shieldT=Math.max(0,shieldT-dt);dome.visible=shieldT>1.2||Math.sin(time*30)>0;if(shieldT===0){dome.visible=false;lifeUI();}}
@@ -1121,14 +1164,14 @@ function update(dt){
     if(cur){giftLife-=dt;cur.position.y=.32+Math.abs(Math.sin(time*4))*.15;cur.rotation.y+=dt*1.5;cur.visible=giftLife>1.2||Math.sin(time*30)>0;if(giftLife<=0){cur.visible=false;cur=null;}}
     else if(freezeT<=0){giftNext-=dt;if(giftNext<=0){giftNext=rnd(8,13);giftLife=4.5;const needy=litCount()<level||matches<matchMax;cur=needy&&Math.random()<.45?donut:gift;
       cur.position.set(pick([-3.4,-2.5,2.5,3.4]),.32,1.7);cur.visible=true;sfxGiftAppear();}}
-    if(litCount()===0&&MODE()!=='blow'){loseLevel();}
+    furyUI();if(MODE()!=='blow'&&NI()-litCount()>=lostCap()){loseReason='mess';loseLevel();}
     else if(litCount()===0){if(matches<=0)loseLevel();else if(!dangerOn){dangerOn=true;danger=G.grace;banner(HL().danger,G.grace*1000);}else{danger-=dt;if(danger<=0)loseLevel();}}else if(dangerOn){dangerOn=false;$('banner').classList.remove('on');}
   }else if(state==='win'){
     endT+=dt;active().forEach(v=>updateVillain(v,dt));
     if(endT>1.9&&endT<50){endT=99;onWinScreen();}
   }else if(state==='lose'){
     endT+=dt;active().forEach(v=>updateVillain(v,dt));
-    if(endT>1.8&&endT<50){endT=99;$('loseT').textContent=loseReason==='bomb'?'בום! נגעת בפצצה':HL().loseT;$('loseP').innerHTML=(mode?'<b>'+esc(PL().n)+'</b>: ':'')+'הספקת '+hits+' מכות מתוך '+need+'. יש '+(mode?'לו':'לך')+' <b>'+score+'</b> נקודות.<br><span class="hearts big">'+heartsHTML(lives,lives+1)+'</span><br>'+(lives>0?'נשאר'+(lives===1?' לב אחד':'ו '+lives+' לבבות')+'.':'נגמרו הלבבות!');$('retryBtn').textContent=nextLabel();$('laughRow').innerHTML=roster.map(v=>'<img src="'+IMG[v.ti]+'" alt="">').filter((x,i,a)=>a.indexOf(x)===i).join('');show('loseOv');}
+    if(endT>1.8&&endT<50){endT=99;$('loseT').textContent=loseReason==='bomb'?'בום! נגעת בפצצה':loseReason==='fury'?HL().furyLose:loseReason==='mess'?(HL().messLose||HL().loseT):HL().loseT;$('loseP').innerHTML=(mode?'<b>'+esc(PL().n)+'</b>: ':'')+'הספקת '+hits+' מכות מתוך '+need+'. יש '+(mode?'לו':'לך')+' <b>'+score+'</b> נקודות.<br><span class="hearts big">'+heartsHTML(lives,lives+1)+'</span><br>'+(lives>0?'נשאר'+(lives===1?' לב אחד':'ו '+lives+' לבבות')+'.':'נגמרו הלבבות!');$('retryBtn').textContent=nextLabel();$('laughRow').innerHTML=roster.map(v=>'<img src="'+IMG[v.ti]+'" alt="">').filter((x,i,a)=>a.indexOf(x)===i).join('');show('loseOv');}
   }
 }
 function drawPortrait(ti){const c=$('newVc'),x=c.getContext('2d'),th=VT[ti],hex=n=>'#'+n.toString(16).padStart(6,'0');x.clearRect(0,0,128,128);
@@ -1221,7 +1264,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='2.3.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='2.4.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
@@ -1266,7 +1309,7 @@ $('retryBtn').addEventListener('click',afterLevel);
 $('againBtn').addEventListener('click',toMenu);
 $('menuBtn1').addEventListener('click',toMenu);$('menuBtn2').addEventListener('click',toMenu);
 window.__game={dbg(){return roster.map(v=>v.st+'@'+v.spot+' '+v.g.visible+' '+v.g.position.toArray().map(n=>n.toFixed(1)).join(',')+' s'+v.g.scale.x.toFixed(2)).join(' | ');},get state(){return state;},get vs(){return active().map(v=>v.st);},get score(){return score;},
-  test(w,l){unlocked=4;selWorld=w;startL=l||8;mode=0;players=[newPlayer('בדיקה')];turn=0;go(w,l||8);},get lives(){return lives;},lose(){if(state==='play')loseLevel();},ch(t){const v=roster[0];v.ch=t;v.p.bomb.visible=t==='bomb';vSet(v,'rise');v.spot=0;},splitNow(){split(roster[0]);},tapV0(){const v=roster[0];if(v.st==='bomb')explode(v);else if(v.st==='rage'&&v.red>=.85)split(v);else if(hittable(v))hitVillain(v);},give(){const p=PL();p.x2=2;p.sh=2;p.spg=2;lifeUI();},sponge(){spongeT=10;},cleanAll(){let n=0;for(let i=0;i<NI();i++){const c=candles[i];sp2.set(c.x,FLOOR_Y,c.z||0).project(camera);n+=cleanAt((sp2.x*.5+.5)*W,(-sp2.y*.5+.5)*H);}return n;},get swarm(){return minis.filter(m=>m.alive).length;},popAt(x,y){return popMinisAt(x,y);},minisScreen(){return minis.filter(m=>m.alive).map(m=>{sp2.copy(m.pos).project(camera);return [(sp2.x*.5+.5)*W,(-sp2.y*.5+.5)*H];});},win(){if(state==='play'){hits=need;winLevel();}},get players(){return players;},donut(){cur=donut;donut.visible=true;giftLife=4;donut.position.set(2.5,.32,1.7);eatDonut();},hitAll(){active().forEach(v=>{if(hittable(v))hitVillain(v);});},freeze(){gift.visible=true;gift.position.set(2.5,.32,1.7);startFreeze();}};
+  fury(){startFury(roster[0]);},get fz(){const v=roster[0];return {st:v.st,fT:v.fT,fq:v.fq,fh:v.fh,fr:v.fr,lit:litCount(),cap:lostCap(),state,reason:loseReason};},tapFury(){const v=roster.find(o=>o.st==='fury');if(v)hitVillain(v);},test(w,l){unlocked=4;selWorld=w;startL=l||8;mode=0;players=[newPlayer('בדיקה')];turn=0;go(w,l||8);},get lives(){return lives;},lose(){if(state==='play')loseLevel();},ch(t){const v=roster[0];v.ch=t;v.p.bomb.visible=t==='bomb';vSet(v,'rise');v.spot=0;},splitNow(){split(roster[0]);},tapV0(){const v=roster[0];if(v.st==='bomb')explode(v);else if(v.st==='rage'&&v.red>=.85)split(v);else if(hittable(v))hitVillain(v);},give(){const p=PL();p.x2=2;p.sh=2;p.spg=2;lifeUI();},sponge(){spongeT=10;},cleanAll(){let n=0;for(let i=0;i<NI();i++){const c=candles[i];sp2.set(c.x,FLOOR_Y,c.z||0).project(camera);n+=cleanAt((sp2.x*.5+.5)*W,(-sp2.y*.5+.5)*H);}return n;},get swarm(){return minis.filter(m=>m.alive).length;},popAt(x,y){return popMinisAt(x,y);},minisScreen(){return minis.filter(m=>m.alive).map(m=>{sp2.copy(m.pos).project(camera);return [(sp2.x*.5+.5)*W,(-sp2.y*.5+.5)*H];});},win(){if(state==='play'){hits=need;winLevel();}},get players(){return players;},donut(){cur=donut;donut.visible=true;giftLife=4;donut.position.set(2.5,.32,1.7);eatDonut();},hitAll(){active().forEach(v=>{if(hittable(v))hitVillain(v);});},freeze(){gift.visible=true;gift.position.set(2.5,.32,1.7);startFreeze();}};
 })();
 </script>
 <script>
