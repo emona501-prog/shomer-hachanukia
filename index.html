@@ -135,6 +135,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .brand{font-weight:900;font-size:clamp(20px,6vw,28px);letter-spacing:.5px;color:var(--cream);text-shadow:0 2px 0 #0008}
 .small{font-size:13px;opacity:.7;font-weight:500}
 #best{color:var(--gold);font-weight:700;min-height:1.2em}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0b0f2aee;color:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px;z-index:20;display:none;max-width:90vw;text-align:center}
+#toast.on{display:block}
 .newV{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:16px;padding:10px 16px;max-width:26em}
 .newV img{width:80px;height:80px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 8px #000a)}
 .cast{display:flex;justify-content:center;gap:4px;margin:-4px 0 2px}
@@ -215,7 +217,8 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <div class="pick"><div class="lab" id="lvlLab">מאיזה נר להתחיל</div><div class="row l" id="lvlRow"></div></div>
   <div id="best"></div>
   <button class="btn" id="startBtn">התחל לשחק</button>
-  <div class="menuBtns"><button class="btn2" id="boardBtn">טבלת שיאים</button></div>
+  <div class="menuBtns"><button class="btn2" id="boardBtn">טבלת שיאים</button><button class="btn2" id="updBtn">בדיקת עדכון</button></div>
+  <div class="small" id="verLbl"></div>
   <div class="small">חי אפליקציות</div>
 </div>
 <div class="ov" id="winOv">
@@ -263,6 +266,15 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <table class="lb"><thead><tr><th>#</th><th>שם</th><th>נקודות</th><th>הגיע עד</th></tr></thead><tbody id="lbBody"></tbody></table>
   <button class="btn" id="boardBack">חזרה</button>
 </div>
+<div class="ov" id="updOv">
+  <img class="heroM" src="img/menorah.webp" alt="">
+  <h2 id="updT">גרסה חדשה!</h2>
+  <p id="updP" style="white-space:pre-line;max-height:38vh;overflow:auto;text-align:right"></p>
+  <button class="btn" id="updGo">עדכן עכשיו</button>
+  <button class="btn2" id="updLater">אחר כך</button>
+  <p class="small">הנקודות, השיאים והעולמות שפתחת נשמרים בעדכון.</p>
+</div>
+<div id="toast"></div>
 <div class="ov" id="errOv"><h2 class="bad">המשחק לא נטען</h2><p>הדפדפן לא תומך בתלת־ממד, או שהטעינה נקטעה. נסה לרענן את הדף.</p></div>
 
 <script src="three.min.js"></script>
@@ -860,7 +872,7 @@ function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').in
   $('pSp').className='pill'+(spongeT>0?' on':'');$('pSp').textContent='ספוג '+Math.ceil(spongeT);$('spCur').style.display=spongeT>0?'block':'none';
   $('pX2').className='pill'+(x2T>0?' on':'');$('pX2').textContent='פטיש כפול '+Math.ceil(x2T);$('pSh').className='pill'+(shieldT>0?' on':'');$('pSh').textContent='מגן '+Math.ceil(shieldT);
   $('frost').classList.toggle('on',freezeT>0);$('turboGlow').classList.toggle('on',turboT>0&&freezeT<=0);}
-const OVS=['menu','winOv','loseOv','finalOv','boardOv','turnOv','resOv'];
+const OVS=['menu','winOv','loseOv','finalOv','boardOv','turnOv','resOv','updOv'];
 function show(id){OVS.forEach(o=>$(o).classList.toggle('on',o===id));const play=!id;$('hud').style.display=play?'flex':'none';$('hud2').style.display=play?'flex':'none';$('lifes').style.display=play?'flex':'none';if(!play)$('hint').style.display='none';}
 function showBest(){const b=+LS.get('shomer_best',0)||0,st=typeof totalStars==='function'?totalStars():0;$('best').textContent=(b?'השיא שלך: '+b+' נקודות':'')+(st?' · כוכבים: '+st+' מתוך 96':'');}
 
@@ -1208,6 +1220,34 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
   else{players=[newPlayer(($('pname').value||'').trim()||'שחקן')];turn=0;go(selWorld,startL);}}
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
+/* ---------- עדכון גרסה ---------- */
+const APP_VER='2.3.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
+function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
+const UPD=natP('Updater');
+let toastTO=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastTO);toastTO=setTimeout(()=>e.classList.remove('on'),2600);}
+function verGt(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
+$('verLbl').textContent='גרסה '+APP_VER;
+let updShown=false;
+function showUpd(v,notes,go){updShown=true;$('updT').textContent='גרסה חדשה: '+v;$('updP').textContent=String(notes||'').replace(/[#*`]/g,'').trim();$('updGo').disabled=false;$('updGo').textContent='עדכן עכשיו';$('updGo').onclick=go;show('updOv');}
+$('updLater').addEventListener('click',()=>{showBest();show('menu');});
+async function nativeInstall(url,v){const b=$('updGo');if(!UPD||!UPD.download){location.href=url;return;}b.disabled=true;b.textContent='מוריד… 0%';let L=null;
+  try{L=await UPD.addListener('progress',p=>{if(p&&p.pct>=0)b.textContent='מוריד… '+p.pct+'%';});}catch(e){}
+  try{const d=await UPD.download({url:url,version:v});try{L&&L.remove();}catch(e){}b.textContent='פותח התקנה…';const i=await UPD.install({path:d.path});
+    if(i&&i.needPermission){b.disabled=false;b.textContent='התקן עכשיו';toast('אשרו "התרת התקנה מהמקור הזה", חזרו ולחצו "התקן עכשיו"');b.onclick=()=>UPD.install({path:d.path}).catch(()=>toast('ההתקנה לא נפתחה'));}}
+  catch(e){try{L&&L.remove();}catch(x){}toast('ההורדה נכשלה – פותח בדפדפן');location.href=url;}}
+async function webUpdate(){const b=$('updGo');b.disabled=true;b.textContent='מעדכן…';try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r){await r.update();}}catch(e){}
+  try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(e){}location.reload();}
+async function checkUpdate(manual){const web=/github\.io$/.test(location.hostname);
+  if(!NAT&&!web){if(manual)toast('העדכון עובד באפליקציה המותקנת ובאתר המשחק');return;}
+  try{if(NAT){const r=await fetch(REL_API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();const v=String(j.tag_name||'').replace(/^v/,'').split('-')[0];const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));
+      if(!v||!a||!verGt(v,APP_VER)){if(manual)toast('יש לך את הגרסה האחרונה ('+APP_VER+')');return;}showUpd(v,j.body,()=>nativeInstall(a.browser_download_url,v));}
+    else{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+      if(!verGt(j.version,APP_VER)){if(manual)toast('יש לך את הגרסה האחרונה ('+APP_VER+')');return;}let notes='';try{const n=await fetch('RELEASE_NOTES.md?t='+Date.now(),{cache:'no-store'});if(n.ok)notes=await n.text();}catch(e){}showUpd(j.version,notes,webUpdate);}}
+  catch(e){if(manual)toast('אין חיבור לבדיקת עדכונים');}}
+$('updBtn').addEventListener('click',()=>checkUpdate(true));
+setTimeout(()=>{if(state==='menu'&&!updShown)checkUpdate(false);},5000);
+if(NAT)setTimeout(()=>{try{UPD&&UPD.cleanup&&UPD.cleanup();}catch(e){}},12000);
 $('turnGo').addEventListener('click',()=>{const p=PL();go(p.w,p.l);});$('turnMenu').addEventListener('click',toMenu);
 $('replayBtn').addEventListener('click',()=>{const names=players.map(p=>p.n);players=names.map(newPlayer);turn=0;if(mode)showTurn();else go(selWorld,startL);});
 $('resMenu').addEventListener('click',toMenu);
