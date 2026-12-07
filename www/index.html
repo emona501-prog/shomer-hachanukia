@@ -1071,13 +1071,14 @@ function explode(v){v.p.bomb.visible=false;tv.copy(v.g.position);tv.y+=1;
 /* swarm of tiny villains */
 const miniRed=std(0xff4a2a,{roughness:.4,emissive:0x661000}),minis=[],miniEye=std(0xffffff,{roughness:.3}),miniPup=std(0x1a0f33),miniMats=VT.map(t=>std(t.skin,{roughness:.45}));
 const miniBody=new T.SphereGeometry(.17,14,10),miniEyeG=new T.SphereGeometry(.055,8,6),miniPupG=new T.SphereGeometry(.028,6,5),miniEarG=new T.ConeGeometry(.05,.16,6);
-function makeMini(){const g=new T.Group();scene.add(g);g.visible=false;const b=new T.Mesh(miniBody,miniMats[0]);g.add(b);
+const miniSpr=[];for(let i=1;i<=14;i++)new T.TextureLoader().load('img/mini-'+i+'.webp',t=>{t.encoding=T.sRGBEncoding;miniSpr.push(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false}));});
+function makeMini(){const g=new T.Group();scene.add(g);g.visible=false;const sp=new T.Sprite();sp.scale.setScalar(1.0);sp.visible=false;g.add(sp);g.userData.sp=sp;const b=new T.Mesh(miniBody,miniMats[0]);g.add(b);
   [-1,1].forEach(s=>{const e=new T.Mesh(miniEyeG,miniEye);e.position.set(s*.06,.04,.14);g.add(e);const pp=new T.Mesh(miniPupG,miniPup);pp.position.set(s*.06,.03,.19);g.add(pp);const ear=new T.Mesh(miniEarG,miniMats[0]);ear.position.set(s*.17,.04,0);ear.rotation.z=-s*1.2;g.add(ear);});
   return {g,b,alive:false,pos:new V3(),vel:new V3(),tgt:0,ph:0,age:0};}
 function retarget(m){const lit=[];for(let i=0;i<NI();i++)if(candles[i].lit)lit.push(i);m.tgt=lit.length?pick(lit):Math.floor(Math.random()*NI());}
 function split(v,fz){fz=true;v.red=0;const P=v.g.position.clone();v.from.copy(v.g.position);vSet(v,'duck');v.t=0;furySwarm=!!fz;
   const n=fz?clamp(16+3*level+4*diff+2*world+(isBoss?6:0),16,48):clamp(14+3*level+4*world,14,40);while(minis.length<n)minis.push(makeMini());
-  for(let i=0;i<n;i++){const m=minis[i];m.alive=true;m.g.visible=true;m.age=0;m.ph=Math.random()*9;m.b.material=miniRed;m.g.children.forEach(c=>{if(c.geometry===miniEarG)c.material=miniRed;});m.sc=rnd(1.1,1.45);
+  for(let i=0;i<n;i++){const m=minis[i];m.alive=true;m.g.visible=true;m.age=0;m.ph=Math.random()*9;m.b.material=miniRed;m.g.children.forEach(c=>{if(c.geometry===miniEarG)c.material=miniRed;});m.sc=rnd(1.1,1.45);{const sp=m.g.userData.sp,ok=miniSpr.length>0;m.g.children.forEach(c=>{c.visible=ok?c===sp:c!==sp;});if(ok){sp.material=pick(miniSpr);m.sc=rnd(.95,1.3);}}
     m.pos.copy(P);m.pos.y+=.3;m.vel.set(rnd(-1,1),rnd(.3,1.2),rnd(-.3,.8)).normalize().multiplyScalar(rnd(3,6));m.g.position.copy(m.pos);retarget(m);}
   swarmT=fz?Math.max(4.5,[9.5,8.5,7.5,6.5][diff]-level*.2):6;furyTot=swarmT;shake=.6;banner(HL().furyB||'נגעת בו כשהיה אדום! החליקו מהר!',1500);bubble(P,pick(HL().fury||['בלגןןן!']),'evil');popImg('img/swarm.webp');for(let i=0;i<8;i++)tone('square',rnd(500,1400),rnd(300,900),.08,.06,i*.04);
   tv.copy(P);burst(tv,20,[0xff3020,0xffd040,0xffffff],0);}
@@ -1257,7 +1258,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='2.6.1',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='2.7.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
