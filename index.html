@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </div>
 <div id="lifes">
   <button class="life" id="bX2" type="button" aria-label="פטיש כפול"><img src="img/hammer.webp" alt=""><span class="x">×2</span><span class="cnt" id="cX2">0</span></button>
-  <button class="life" id="bSh" type="button" aria-label="כיפת מגן"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38a18 18 0 0 1 36 0z" fill="#9fe6ff55" stroke="#d6f6ff" stroke-width="2.5"/><path d="M13 30a12 12 0 0 1 9-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="4" y="37" width="40" height="5" rx="2" fill="#ffc83d"/></svg><span class="cnt" id="cSh">0</span></button>
+  <button class="life" id="bSh" type="button" aria-label="כיפת מגן"><img src="img/dome.webp" alt=""><span class="cnt" id="cSh">0</span></button>
 </div>
 <div id="hint">הקש על הראש כדי להכות. נר שכבה? הקש עליו, וזה עולה גפרור. מתנה על השולחן? הקש עליה!</div>
 
@@ -161,6 +161,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hearts{display:inline-flex;gap:2px;align-items:center}
 .hearts svg{width:20px;height:20px;fill:#ff4f6d;stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 1px 2px #0008)}
 .hearts.big svg{width:30px;height:30px}
+.hearts img{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}.hearts.big img{width:34px;height:34px}.hearts img.gone{filter:grayscale(1) brightness(.6);opacity:.45}td .hearts img{width:15px;height:15px}
+#mt img{width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}#mt img.used{opacity:.22;filter:grayscale(1)}
 .hearts svg.gone{fill:#ffffff22;stroke:#ffffff55}
 #hudL{display:flex;align-items:center;gap:10px}
 .plist{display:grid;gap:6px}
@@ -194,9 +196,9 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
     <li><img src="img/turbo.webp" alt=""><span><b>כל 100 נקודות</b> מקבלים טורבו: 5 שניות שבהן כל מכה היא 5 פטישים.</span></li>
     <li><img src="img/freeze.webp" alt=""><span><b>קופסת שעון</b> על השולחן? הקש עליה והמפריעים קופאים ל־5 שניות.</span></li>
     <li><img src="img/donut.webp" alt="" id="liTreatI"><span id="liTreatT"></span></li>
-    <li><span class="hearts big" style="flex:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.2 4 6.3 4c2.3 0 3.9 1.3 5.7 3.4C13.8 5.3 15.4 4 17.7 4 21.8 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z"/></svg></span><span><b>מתחילים עם 2 לבבות.</b> כל פסילה מורידה לב, וכל עולם שמסיימים מוסיף לב. נגמרו הלבבות? המשחק נגמר.</span></li>
+    <li><img src="img/heart.webp" alt=""><span><b>מתחילים עם 2 לבבות.</b> כל פסילה מורידה לב, וכל עולם שמסיימים מוסיף לב. נגמרו הלבבות? המשחק נגמר.</span></li>
     <li><img src="img/hammer.webp" alt=""><span><b>גלגלי הצלה:</b> כל 250 נקודות מקבלים <b>פטיש כפול</b> (כל מכה שווה 2, ואפשר להכות עם כמה אצבעות), וכל 400 נקודות <b>כיפת מגן</b> ששומרת על הנרות. הכפתורים למטה.</span></li>
-    <li><span style="flex:none;display:grid"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:40px;height:40px"><circle cx="21" cy="29" r="14" fill="#1c1c24"/><circle cx="16" cy="24" r="3.5" fill="#fff" opacity=".7"/><rect x="18" y="12" width="8" height="5" rx="1.5" fill="#6a6a78"/><path d="M24 13c2-5 7-6 10-3" fill="none" stroke="#c9a46a" stroke-width="2.5"/><circle cx="35" cy="9" r="4" fill="#ffb030"/><circle cx="35" cy="9" r="2" fill="#fff6c0"/></svg></span><span><b>אתגרי אלופים</b> (מהנר החמישי, או כשמשחקים מצוין): מפריע עם <b>פצצה</b> על הראש – אסור לגעת בו! ומפריע ש<b>מאדים</b> – אם נוגעים בו כשהוא אדום לגמרי, הוא מתפצל לעשרות קטנים. מחליקים עליהם עם האצבע!</span></li>
+    <li><img src="img/bomb.webp" alt=""><span><b>אתגרי אלופים</b> (מהנר החמישי, או כשמשחקים מצוין): מפריע עם <b>פצצה</b> על הראש – אסור לגעת בו! ומפריע ש<b>מאדים</b> – אם נוגעים בו כשהוא אדום לגמרי, הוא מתפצל לעשרות קטנים. מחליקים עליהם עם האצבע!</span></li>
     <li><img src="img/nashpan.webp" alt=""><span id="liWorlds"></span></li>
   </ul>
   <div class="pick"><div class="lab">מצב משחק</div><div class="row w" id="modeRow"></div></div>
@@ -241,7 +243,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <button class="btn2" id="turnMenu">לתפריט</button>
 </div>
 <div class="ov" id="resOv">
-  <img class="heroM" src="img/menorah.webp" alt="">
+  <img class="heroM" src="img/trophy.webp" alt="">
   <h2 id="resT"></h2>
   <p id="resP"></p>
   <table class="lb"><thead><tr><th>#</th><th>שם</th><th>נקודות</th><th id="thSt">נרות</th><th>הגיע עד</th></tr></thead><tbody id="resBody"></tbody></table>
@@ -249,6 +251,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <button class="btn2" id="resMenu">לתפריט</button>
 </div>
 <div class="ov" id="boardOv">
+  <img class="heroM" src="img/trophy.webp" alt="" style="width:90px;height:90px">
   <h2>טבלת שיאים</h2>
   <p class="small" style="opacity:.8">השיאים נשמרים בטלפון הזה.</p>
   <table class="lb"><thead><tr><th>#</th><th>שם</th><th>נקודות</th><th>הגיע עד</th></tr></thead><tbody id="lbBody"></tbody></table>
@@ -452,7 +455,8 @@ mesh(new T.CylinderGeometry(.62,.5,.06,28),std(0xffffff,{roughness:.3}),-2.9,.04
   Object.keys(decorG).forEach(k=>decorG[k].visible=k==='chanukah');})();
 
 /* ---------- villains ---------- */
-const VS=1.12,RED=new T.Color(0xff1e1e);
+const VS=1.12,RED=new T.Color(0xff1e1e);const bombMat=new T.SpriteMaterial({transparent:true,depthWrite:false});let bombReady=false;
+new T.TextureLoader().load('img/bomb.webp',t=>{t.encoding=T.sRGBEncoding;bombMat.map=t;bombMat.needsUpdate=true;bombReady=true;});
 const IMG=['nashpan','tzafzafan','noshvon','karchon'].map(n=>'img/'+n+'.webp');
 function popImg(src){const p=$('pop');p.src=src;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');}
 const VT=[
@@ -494,7 +498,7 @@ function makeVillain(ti,boss){
   const sm=new T.MeshBasicMaterial({color:0xffe14a});
   for(let i=0;i<4;i++){const a=i*Math.PI/2;mesh(new T.OctahedronGeometry(.1),sm,Math.cos(a)*.6,0,Math.sin(a)*.6,st).castShadow=false;}
   st.visible=false;
-  const bomb=new T.Group();bomb.position.set(0,1.02,.05);g.add(bomb);p.bomb=bomb;
+  const bomb=new T.Group();bomb.position.set(0,1.02,.05);g.add(bomb);p.bomb=bomb;const bsp=new T.Sprite(bombMat);bsp.scale.set(.9,.9,1);bsp.position.y=.12;bomb.add(bsp);p.bsp=bsp;
   mesh(new T.SphereGeometry(.3,20,16),std(0x1c1c24,{roughness:.25,metalness:.4}),0,0,0,bomb);
   mesh(new T.CylinderGeometry(.09,.09,.08,12),std(0x6a6a78,{roughness:.4,metalness:.6}),0,.3,0,bomb);
   const fuse=mesh(new T.CylinderGeometry(.025,.025,.22,6),std(0xc9a46a,{roughness:.9}),.05,.42,0,bomb);fuse.rotation.z=-.4;
@@ -658,7 +662,7 @@ function applyHoliday(){const h=HL();men.visible=hol==='chanukah';shelf.visible=
   $('lvlLab').textContent=h.stage==='נר'?'מאיזה נר להתחיל':'מאיזה שלב להתחיל';$('thSt').textContent=h.stages;
   unlocked=clamp(+LS.get(WKEY(),1)||1,1,4);selWorld=Math.min(selWorld,unlocked-1);}
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.2 4 6.3 4c2.3 0 3.9 1.3 5.7 3.4C13.8 5.3 15.4 4 17.7 4 21.8 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z"/></svg>';
-function heartsHTML(n,max){let h='';for(let i=0;i<Math.max(n,max||0);i++)h+=HEART.replace('<svg','<svg'+(i<n?'':' class="gone"'));return h;}
+function heartsHTML(n,max){let h='';for(let i=0;i<Math.max(n,max||0);i++)h+='<img src="img/heart.webp" alt=""'+(i<n?'':' class="gone"')+'>';return h;}
 let mode=+LS.get('shomer_mode',0)||0,players=[],turn=0,lives=2;
 const PL=()=>players[turn];
 let x2T=0,shieldT=0,swarmT=0,chCool=0,loseReason='',outs=0,recorded=false,lastEntry=-1,state='menu',level=1,hits=0,need=10,score=0,nextTurbo=100,turboT=0,freezeT=0,time=0,introT=0,introLit=0,endT=0,cool=0,shake=0,bannerTO=0,matches=3,matchMax=3,dangerOn=false,danger=0,G=null;
@@ -674,7 +678,7 @@ function banner(txt,ms,cls){const b=$('banner');b.textContent=txt;b.className='o
 function bubble(pos,txt,cls){tv2.copy(pos).project(camera);const d=document.createElement('div');d.className='bub'+(cls?' '+cls:'');d.textContent=txt;
   d.style.left=clamp((tv2.x*.5+.5)*W,60,W-60)+'px';d.style.top=clamp((-tv2.y*.5+.5)*H,70,H-20)+'px';if(cls!=='pts')d.style.rotate=rnd(-10,10)+'deg';$('bubbles').appendChild(d);setTimeout(()=>d.remove(),950);}
 function hud(){$('lvl').innerHTML=STG(level-1)+'<small>'+(mode&&PL()?PL().n+' · ':'')+'עולם '+(world+1)+' · '+WORLDS[world].name+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
-  const m=$('mt');m.textContent=HL().res;for(let i=0;i<matchMax;i++){const e=document.createElement('i');if(i>=matches)e.className='used';m.appendChild(e);}
+  const m=$('mt');m.textContent=HL().res;for(let i=0;i<matchMax;i++){const e=document.createElement('img');e.src='img/res-'+hol+'.webp';e.alt='';if(i>=matches)e.className='used';m.appendChild(e);}
   $('score').textContent=score;}
 function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').innerHTML='<img src="img/turbo.webp" alt="">טורבו '+Math.ceil(turboT);$('pFreeze').className='pill'+(freezeT>0?' on':'');$('pFreeze').innerHTML='<img src="img/freeze.webp" alt="">הקפאה '+Math.ceil(freezeT);
   $('pX2').className='pill'+(x2T>0?' on':'');$('pX2').textContent='פטיש כפול '+Math.ceil(x2T);$('pSh').className='pill'+(shieldT>0?' on':'');$('pSh').textContent='מגן '+Math.ceil(shieldT);
@@ -733,7 +737,7 @@ function updateVillain(v,dt){
   const st=v.st,sp=SPOTS[v.spot],P=v.g.position;
   if(st==='hidden'){if(frozen||v.t>C.hide)appear(v);}
   else if(st==='rise'){const p=Math.min(v.t/C.rise,1),e=1-Math.pow(1-p,3)+Math.sin(p*Math.PI)*.08;hidePos(v.spot,hp);P.lerpVectors(hp,sp.p,e);
-    if(p>=1){if(frozen)vSet(v,'stun');else if(v.ch){const c=v.ch;v.ch=null;vSet(v,c);v.bombT=rnd(2.8,4);if(c==='bomb'){bubble(P,'נסה לגעת בי!','evil');tone('square',880,880,.08,.12);}else{bubble(P,'אני מתעצבן...','evil');tone('sawtooth',120,520,1.8,.12);}}else if(v.dash){const s=pickSpot(v,5);if(s>=0){v.spot2=s;vSet(v,'dash');sfxSwish();}else vSet(v,'idle');}else vSet(v,'idle');}}
+    if(p>=1){if(frozen)vSet(v,'stun');else if(v.ch){const c=v.ch;v.ch=null;vSet(v,c);v.bombT=rnd(2.8,4);if(c==='bomb'){bubble(P,'נסה לגעת בי!','evil');tone('square',880,880,.08,.12);}else{bubble(P,'אני מתעצבן...','evil');popImg('img/rage.webp');tone('sawtooth',120,520,1.8,.12);}}else if(v.dash){const s=pickSpot(v,5);if(s>=0){v.spot2=s;vSet(v,'dash');sfxSwish();}else vSet(v,'idle');}else vSet(v,'idle');}}
   else if(st==='dash'){const p=Math.min(v.t/.2,1);P.lerpVectors(sp.p,SPOTS[v.spot2].p,p*p*(3-2*p));P.y+=Math.sin(p*Math.PI)*.5;if(p>=1){v.spot=v.last=v.spot2;vSet(v,'idle');}}
   else if(st==='idle'){P.copy(sp.p);P.y+=Math.sin(v.t*14)*.05;if(v.t>C.idle){if(v.feint){vSet(v,'taunt');bubble(P,pick(TAUNTS),'evil');}else vSet(v,'inhale');}}
   else if(st==='taunt'){P.copy(sp.p);P.y+=Math.abs(Math.sin(v.t*16))*.18;if(v.t>.55){v.from.copy(P);vSet(v,'duck');}}
@@ -745,7 +749,7 @@ function updateVillain(v,dt){
     if(v.t>C.blow){v.from.copy(P);vSet(v,'duck');}
   }
   else if(st==='stun'){P.copy(sp.p);if(!frozen&&v.t>C.stun){v.from.copy(P);vSet(v,'duck');}}
-  else if(st==='bomb'){P.copy(sp.p);P.y+=Math.abs(Math.sin(v.t*9))*.12;v.p.spark.scale.setScalar(.35+Math.random()*.35);if(Math.random()<.3){tv.copy(P);tv.y+=1.6*v.S/VS;tv2.set(rnd(-1,1),rnd(1,2),rnd(-.5,.5));spawn(0,tv,tv2,0xffc040,.35,.35,3);}
+  else if(st==='bomb'){v.p.bomb.children.forEach(ch=>{ch.visible=ch===v.p.bsp?bombReady:!bombReady;});P.copy(sp.p);P.y+=Math.abs(Math.sin(v.t*9))*.12;v.p.spark.scale.setScalar(.35+Math.random()*.35);if(Math.random()<.3){tv.copy(P);tv.y+=1.6*v.S/VS;tv2.set(rnd(-1,1),rnd(1,2),rnd(-.5,.5));spawn(0,tv,tv2,0xffc040,.35,.35,3);}
     if(Math.floor(v.t*4)!==Math.floor((v.t-dt)*4))tone('square',1200,1200,.03,.05);
     if(v.t>v.bombT){v.p.bomb.visible=false;tv.copy(P);tv.y+=1.2;for(let i=0;i<6;i++){tv2.set(rnd(-.4,.4),rnd(.5,1.2),0);spawn(1,tv,tv2,0x9aa0b8,.8,.5,0,1.2,.5);}tone('sine',300,120,.25,.15);vSet(v,'inhale');}}
   else if(st==='rage'){P.copy(sp.p);const R1=1.8,R2=3.4,R3=4.0;v.red=v.t<R1?v.t/R1:v.t<R2?1:Math.max(0,1-(v.t-R2)/(R3-R2));P.x+=rnd(-1,1)*.04*v.red;P.y+=rnd(-1,1)*.03*v.red;
@@ -830,7 +834,7 @@ function split(v){v.red=0;const P=v.g.position.clone();v.from.copy(v.g.position)
   const n=clamp(14+3*level+4*world,14,40);while(minis.length<n)minis.push(makeMini());
   for(let i=0;i<n;i++){const m=minis[i];m.alive=true;m.g.visible=true;m.age=0;m.ph=Math.random()*9;m.b.material=miniMats[v.ti];m.g.children.forEach(c=>{if(c.geometry===miniEarG)c.material=miniMats[v.ti];});
     m.pos.copy(P);m.pos.y+=.3;m.vel.set(rnd(-1,1),rnd(.3,1.2),rnd(-.3,.8)).normalize().multiplyScalar(rnd(3,6));m.g.position.copy(m.pos);retarget(m);}
-  swarmT=6;shake=.6;banner('הוא התפצל! החליקו עם האצבע!',1500);for(let i=0;i<8;i++)tone('square',rnd(500,1400),rnd(300,900),.08,.06,i*.04);
+  swarmT=6;shake=.6;banner('הוא התפצל! החליקו עם האצבע!',1500);popImg('img/swarm.webp');for(let i=0;i<8;i++)tone('square',rnd(500,1400),rnd(300,900),.08,.06,i*.04);
   tv.copy(P);burst(tv,20,[0xff3020,0xffd040,0xffffff],0);}
 function popMini(m){m.alive=false;m.g.visible=false;burst(m.pos,5,[0xffe14a,0xffffff,0xff6040],0);score+=5;tone('sine',rnd(700,1300),rnd(1400,2200),.07,.12);
   if(Math.random()<.35)bubble(m.pos,'+5','pts');hud();checkBonus();}
