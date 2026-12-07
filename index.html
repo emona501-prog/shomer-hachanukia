@@ -1394,7 +1394,7 @@ function liveRender(){const on=!!LIVE.code,ps=livePlayers().sort((a,b)=>(b.s||0)
   $('lvGo').style.display=host&&act.length>=2&&(LIVE.phase==='lobby'||allOut)?'':'none';$('lvGo').textContent=res?'משחק חוזר':'התחל משחק';$('lvShare').style.display=res?'none':'';}
 // chat
 const QUICK=['נראה אותך!','חה חה חה!','אני מוביל!','מפריעונים בדרך אליך!','תפוס ערפל!','לא תעקוף אותי!','כל הכבוד!','עוד משחק?'];
-const STK=['nashpan','tzafzafan','noshvon','karchon','rage','bomb','trophy','hammer'].concat(Array.from({length:14},(_,i)=>'mini-'+(i+1))).concat(Array.from({length:16},(_,i)=>'stk-'+(i+1)));
+const STK=Array.from({length:16},(_,i)=>'stk-'+(i+1)).concat(['nashpan','tzafzafan','noshvon','karchon','rage','bomb','trophy','hammer']).concat(Array.from({length:14},(_,i)=>'mini-'+(i+1)));
 const stkSrc=n=>'img/'+n+'.webp';
 function chatSend(o){if(!LIVE.code)return;dbSet(RB()+'/chat',Object.assign({from:pid,n:myName(),t:Date.now()},o),'POST').catch(()=>toast('ההודעה לא נשלחה'));}
 function auOk(a){return typeof a==='string'&&a.length<90000&&/^data:audio\/[\w.+-]+(;codecs=[\w.,+-]+)?;base64,[A-Za-z0-9+\/=]+$/.test(a);}
@@ -1456,7 +1456,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='3.1.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='3.1.1',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
