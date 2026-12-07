@@ -197,6 +197,7 @@ td .hearts svg{width:14px;height:14px}
 #chatQ{display:flex;gap:6px;overflow:auto}#chatQ button{white-space:nowrap}#chatR{display:flex;gap:6px}#chatI{flex:1;min-width:0;border-radius:999px;border:2px solid #ffc83d88;background:#141a3a;color:var(--cream);padding:8px 12px;font-size:15px}#chatRec.on{background:#d63a1e;color:#fff;border-color:#d63a1e}
 #chatPop{position:fixed;left:50%;transform:translateX(-50%);top:calc(128px + env(safe-area-inset-top));display:none;z-index:38;background:#0b0f2aee;border:2px solid var(--gold);border-radius:999px;padding:4px 14px 4px 4px;color:var(--cream);font-weight:700;font-size:15px;align-items:center;gap:4px;max-width:90%;pointer-events:none}#chatPop.on{display:flex}
 #lvCode{width:9em;text-align:center;font-size:20px;letter-spacing:.2em;border-radius:999px;border:2px solid #ffc83d88;background:#141a3a;color:var(--cream);padding:8px}
+img.av.hudAv{width:40px;height:40px;float:right;margin:2px 0 0 8px}
 img.av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);vertical-align:middle;background:#2a3166;margin-inline-end:6px}
 .chal{width:100%;max-width:26em;border:1px solid #ffc83d55;border-radius:14px;padding:10px;margin:6px 0;text-align:right}
 table.lb{border-collapse:collapse;width:100%;max-width:26em;font-size:16px}
@@ -929,7 +930,7 @@ function vSet(v,s){v.st=s;v.t=0;}
 function banner(txt,ms,cls){const b=$('banner');b.textContent=txt;b.className='on'+(cls?' '+cls:'');clearTimeout(bannerTO);bannerTO=setTimeout(()=>b.classList.remove('on'),ms||1100);}
 function bubble(pos,txt,cls){tv2.copy(pos).project(camera);const d=document.createElement('div');d.className='bub'+(cls?' '+cls:'');d.textContent=txt;
   d.style.left=clamp((tv2.x*.5+.5)*W,60,W-60)+'px';d.style.top=clamp((-tv2.y*.5+.5)*H,70,H-20)+'px';if(cls!=='pts')d.style.rotate=rnd(-10,10)+'deg';$('bubbles').appendChild(d);setTimeout(()=>d.remove(),950);}
-function hud(){$('lvl').innerHTML=STG(level-1)+'<small>'+(mode&&PL()?PL().n+' · ':'')+'עולם '+(world+1)+' · '+(hol==='chanukah'?WORLDS[world].name:stageDef(level).name)+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
+function hud(){const me=PL();$('lvl').innerHTML=(!mode&&me?'<img class="av hudAv" src="'+avSrc(LS.get('shomer_pic',''))+'" alt="">':'')+STG(level-1)+'<small>'+(me?esc(me.n)+' · ':'')+'עולם '+(world+1)+' · '+(hol==='chanukah'?WORLDS[world].name:stageDef(level).name)+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
   const m=$('mt');m.textContent=HL().res+(MODE()!=='blow'?' · פסילה ב-'+lostCap():'');m.style.whiteSpace='nowrap';const nn=MODE()==='blow'?matchMax:NI();for(let i=0;i<nn;i++){const e=document.createElement('img');e.onerror=function(){this.onerror=null;this.src='img/heart.webp';};e.src='img/res-'+hol+'.webp';e.alt='';if(nn>8){e.style.width=e.style.height=(nn>12?10:13)+'px';}if(MODE()==='blow'?i>=matches:!candles[i].lit)e.className='used';m.appendChild(e);}
   $('score').textContent=score;}
 function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').innerHTML='<img src="img/turbo.webp" alt="">טורבו '+Math.ceil(turboT);$('pFreeze').className='pill'+(freezeT>0?' on':'');$('pFreeze').innerHTML='<img src="img/freeze.webp" alt="">הקפאה '+Math.ceil(freezeT);
@@ -1456,7 +1457,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='3.1.1',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='3.1.2',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
