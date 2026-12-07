@@ -1,6 +1,6 @@
 {
   "appId": "com.chaiapps.shomer",
-  "appName": "שומר החנוכייה",
+  "appName": "שומרי החגים",
   "webDir": "www",
   "android": { "backgroundColor": "#141a3a" },
   "plugins": {

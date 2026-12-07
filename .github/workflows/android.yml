@@ -1,4 +1,4 @@
-# בונה APK חתום של "שומר החנוכייה" ומפרסם אותו בעמוד ההורדות (Releases).
+# בונה APK חתום של "שומרי החגים" ומפרסם אותו בעמוד ההורדות (Releases).
 # רץ בכל העלאה לענף main, או בלחיצה ידנית (Actions ← Build APK ← Run workflow).
 name: Build APK
 on:
@@ -53,12 +53,12 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk ../shomer-hachanukia.apk
+          cp app/build/outputs/apk/release/app-release.apk ../shomrei-hachagim.apk
       - name: פרסום בעמוד ההורדות
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.v }}-${{ github.run_number }}
-          name: שומר החנוכייה ${{ steps.ver.outputs.v }}
+          name: שומרי החגים ${{ steps.ver.outputs.v }}
           body_path: RELEASE_NOTES.md
-          files: shomer-hachanukia.apk
+          files: shomrei-hachagim.apk
           make_latest: true

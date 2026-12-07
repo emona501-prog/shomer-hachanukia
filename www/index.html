@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="שומר החנוכייה">
+<meta name="apple-mobile-web-app-title" content="שומרי החגים">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>שומר החנוכייה</title>
+<title>שומרי החגים</title>
 
 <style>
 /* עולמות לילה כחולים-סגולים, זהב חם של נרות. HUD צף מעל במת תלת-ממד במסך מלא */
@@ -128,6 +128,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .chip img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px}
 .chip.sel{background:linear-gradient(180deg,#ffe58a,var(--gold2));color:#3a1d00;border-color:#fff3b0}
 .chip:disabled{opacity:.35;cursor:not-allowed}
+.brand{font-weight:900;font-size:clamp(20px,6vw,28px);letter-spacing:.5px;color:var(--cream);text-shadow:0 2px 0 #0008}
 .small{font-size:13px;opacity:.7;font-weight:500}
 #best{color:var(--gold);font-weight:700;min-height:1.2em}
 .newV{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:16px;padding:10px 16px;max-width:26em}
@@ -186,6 +187,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
 .newV div{text-align:right;font-size:15px;line-height:1.4}
 </style>
 <div class="ov on" id="menu">
+  <div class="brand">שומרי החגים</div>
   <div class="pick"><div class="lab">בחר חג</div><div class="row d" id="holRow"></div></div>
   <img class="heroM" id="heroM" src="img/menorah.webp" alt="">
   <h1 id="ttl">שומר החנוכייה</h1>
@@ -707,7 +709,7 @@ function applyHoliday(){const h=HL();men.visible=hol==='chanukah';shelf.visible=
   runner.material.map=clothTexs[hol];runner.material.needsUpdate=true;
   candles.forEach((c,i)=>{if(ch){c.fy=c.fy0;c.x=c.x0;c.z=0;}else if(hol==='pesach'){const g=slotG.pesach.s[i].g;c.x=g.position.x;c.fy=FLOOR_Y+.1;c.z=g.position.z;}else{c.fy=SHELF_Y+h.fy*SLOT_S;c.x=c.x0*SPREAD;c.z=slotG[hol].s[i].home.z;}c.thief=null;});
   camY=ch?2.8:h.mode==='steal'?7.4:4.8;lookY=ch?2.0:h.mode==='steal'?1.1:.6;
-  document.title=h.title;$('ttl').textContent=h.title;$('sub').textContent=h.sub;$('liLost').innerHTML='<b>הקש על הראש</b> כדי להכות. כל מכה 10 נקודות. '+h.lostTip;
+  document.title='שומרי החגים';$('ttl').textContent=h.title;$('sub').textContent=h.sub;$('liLost').innerHTML='<b>הקש על הראש</b> כדי להכות. כל מכה 10 נקודות. '+h.lostTip;
   $('liTreatT').innerHTML='<b>'+h.treat+'</b> על השולחן? הקש עליה: '+h.treatTip;setImg($('liTreatI'),h.treatImg);setImg($('heroM'),h.icon);
   $('liWorlds').innerHTML='<b>4 עולמות</b> של 8 '+h.stages+'. בכל עולם מצטרף מפריע חדש, וב'+(h.stage==='נר'?'נר השמיני':'שלב השמיני')+' מגיע בוס ענק. סיום עולם: 50 נקודות.';
   $('lvlLab').textContent=h.stage==='נר'?'מאיזה נר להתחיל':'מאיזה שלב להתחיל';$('thSt').textContent=h.stages;
