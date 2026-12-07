@@ -808,7 +808,7 @@ const bgCache={};let bgKey='';
 function setStage(L){if(hol==='chanukah'){bgPlane.visible=false;return;}const d=stageDef(L),k=hol+L;bgKey=k;
   if(!bgCache[k]){bgCache[k]=canvasTex(640,960,(x,w,hh)=>paintRoom(x,w,hh,d));const idx=((L-1)%ST[hol].length)+1;new T.TextureLoader().load('img/bg-'+hol+'-'+idx+'.webp',t=>{t.encoding=T.sRGBEncoding;bgCache[k]=t;if(bgKey===k)showBg(t);},undefined,()=>{});}
   showBg(bgCache[k]);floorMat.map=floorTex[d.floor]||floorTex.wood;floorMat.needsUpdate=true;floorMat.shininess=(d.floor==='tiles'||d.floor==='bluetiles')?60:20;}
-function showBg(t){bgMat.map=t;bgMat.needsUpdate=true;const im=t.image,a=im&&im.width?im.height/im.width:1.5,Wd=11.5,Hd=Wd*a;bgPlane.scale.set(Wd,Hd,1);bgPlane.position.set(0,FLOOR_Y-1.2+Hd/2,-4.9);bgPlane.visible=true;}
+function showBg(t){bgMat.map=t;bgMat.needsUpdate=true;const im=t.image,a=im&&im.width?im.height/im.width:1.5,Hd=16,Wd=Math.max(10.8,Hd/a);bgPlane.scale.set(Wd,Hd,1);bgPlane.position.set(0,FLOOR_Y-1.2+Hd/2,-4.9);bgPlane.visible=true;}
 const MODE=()=>HD[hol].mode;
 const HOLS=Object.keys(HD);let hol=LS.get('shomer_hol','chanukah');if(!HD[hol])hol='chanukah';const HL=()=>HD[hol];
 const STG=i=>HL().stage+' '+ORD[i];
