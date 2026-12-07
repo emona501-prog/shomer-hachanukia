@@ -1258,7 +1258,7 @@ candles.forEach(c=>{c.lit=true;});level=8;applyWorld(selWorld);
 requestAnimationFrame(frameLoop);
 
 // ---------- shared leaderboard, profile and challenges ----------
-const DB_URL=(window.__DB||'').replace(/\/$/,''),SITE='https://emona501-prog.github.io/shomer-hachanukia/',NET=!!DB_URL;
+const DB_URL=(window.__DB||'https://shomrei-hachagim-default-rtdb.firebaseio.com').replace(/\/$/,''),SITE='https://emona501-prog.github.io/shomer-hachanukia/',NET=!!DB_URL;
 let lastE=null,lbTab=0,lbH=0,activeChal=null,myPic=LS.get('shomer_pic',''),pid=LS.get('shomer_pid','');
 if(!pid){pid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set('shomer_pid',pid);}
 const dbu=p=>DB_URL+'/'+p+'.json';
