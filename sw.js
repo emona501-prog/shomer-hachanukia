@@ -1,5 +1,5 @@
 // שומר החנוכייה – שמירה לשימוש בלי אינטרנט
-const CACHE='shomer-v1.6';
+const CACHE='shomer-v1.7';
 const FILES=['./','index.html','three.min.js','manifest.webmanifest',
  'img/nashpan.webp','img/tzafzafan.webp','img/noshvon.webp','img/karchon.webp','img/menorah.webp','img/hammer.webp','img/freeze.webp','img/donut.webp','img/turbo.webp',
  'img/icon-192.png','img/icon-512.png','img/apple-touch-icon.png'];

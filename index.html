@@ -125,6 +125,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .row.d{grid-template-columns:repeat(4,1fr)}.row.l{grid-template-columns:repeat(8,1fr)}.row.w{grid-template-columns:repeat(2,1fr)}
 .chip{border:2px solid #ffc83d66;background:#0b0f2a;color:var(--cream);border-radius:12px;padding:9px 0;font-weight:700;font-size:16px;line-height:1.2}
 .chip small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.chip img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px}
 .chip.sel{background:linear-gradient(180deg,#ffe58a,var(--gold2));color:#3a1d00;border-color:#fff3b0}
 .chip:disabled{opacity:.35;cursor:not-allowed}
 .small{font-size:13px;opacity:.7;font-weight:500}
@@ -183,26 +184,27 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
 .newV div{text-align:right;font-size:15px;line-height:1.4}
 </style>
 <div class="ov on" id="menu">
-  <img class="heroM" src="img/menorah.webp" alt="">
-  <h1>שומר החנוכייה</h1>
+  <div class="pick"><div class="lab">בחר חג</div><div class="row d" id="holRow"></div></div>
+  <img class="heroM" id="heroM" src="img/menorah.webp" alt="">
+  <h1 id="ttl">שומר החנוכייה</h1>
   <div class="cast" id="cast"></div>
-  <p>המפריעים רוצים לכבות לך את הנרות. תן להם בראש עם הפטיש לפני שיספיקו!</p>
+  <p id="sub">המפריעים רוצים לכבות לך את הנרות. תן להם בראש עם הפטיש לפני שיספיקו!</p>
   <ul>
-    <li><img src="img/hammer.webp" alt=""><span><b>הקש על הראש</b> כדי להכות. כל מכה 10 נקודות. נר שכבה? הקש עליו להדליק מחדש, וזה עולה גפרור.</span></li>
+    <li><img src="img/hammer.webp" alt=""><span id="liLost"></span></li>
     <li><img src="img/turbo.webp" alt=""><span><b>כל 100 נקודות</b> מקבלים טורבו: 5 שניות שבהן כל מכה היא 5 פטישים.</span></li>
     <li><img src="img/freeze.webp" alt=""><span><b>קופסת שעון</b> על השולחן? הקש עליה והמפריעים קופאים ל־5 שניות.</span></li>
-    <li><img src="img/donut.webp" alt=""><span><b>סופגנייה</b> על השולחן? הקש עליה: כל הנרות נדלקים ומקבלים גפרור.</span></li>
+    <li><img src="img/donut.webp" alt="" id="liTreatI"><span id="liTreatT"></span></li>
     <li><span class="hearts big" style="flex:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.2 4 6.3 4c2.3 0 3.9 1.3 5.7 3.4C13.8 5.3 15.4 4 17.7 4 21.8 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z"/></svg></span><span><b>מתחילים עם 2 לבבות.</b> כל פסילה מורידה לב, וכל עולם שמסיימים מוסיף לב. נגמרו הלבבות? המשחק נגמר.</span></li>
     <li><img src="img/hammer.webp" alt=""><span><b>גלגלי הצלה:</b> כל 250 נקודות מקבלים <b>פטיש כפול</b> (כל מכה שווה 2, ואפשר להכות עם כמה אצבעות), וכל 400 נקודות <b>כיפת מגן</b> ששומרת על הנרות. הכפתורים למטה.</span></li>
     <li><span style="flex:none;display:grid"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:40px;height:40px"><circle cx="21" cy="29" r="14" fill="#1c1c24"/><circle cx="16" cy="24" r="3.5" fill="#fff" opacity=".7"/><rect x="18" y="12" width="8" height="5" rx="1.5" fill="#6a6a78"/><path d="M24 13c2-5 7-6 10-3" fill="none" stroke="#c9a46a" stroke-width="2.5"/><circle cx="35" cy="9" r="4" fill="#ffb030"/><circle cx="35" cy="9" r="2" fill="#fff6c0"/></svg></span><span><b>אתגרי אלופים</b> (מהנר החמישי, או כשמשחקים מצוין): מפריע עם <b>פצצה</b> על הראש – אסור לגעת בו! ומפריע ש<b>מאדים</b> – אם נוגעים בו כשהוא אדום לגמרי, הוא מתפצל לעשרות קטנים. מחליקים עליהם עם האצבע!</span></li>
-    <li><img src="img/nashpan.webp" alt=""><span><b>4 עולמות</b> של 8 נרות. בכל עולם מצטרף מפריע חדש, ובנר השמיני מגיע בוס ענק. סיום עולם: 50 נקודות.</span></li>
+    <li><img src="img/nashpan.webp" alt=""><span id="liWorlds"></span></li>
   </ul>
   <div class="pick"><div class="lab">מצב משחק</div><div class="row w" id="modeRow"></div></div>
   <div class="pick" id="playersBox" style="display:none"><div class="lab">השחקנים, לפי סדר התורות (2 עד 6)</div><div class="plist" id="plist"></div><button class="btn2" id="addP" type="button">הוסף שחקן</button></div>
   <div class="nameRow" id="nameRow"><label for="pname">השם שלך</label><input id="pname" maxlength="14" autocomplete="off" placeholder="לטבלת השיאים"></div>
   <div class="pick"><div class="lab">עולם</div><div class="row w" id="worldRow"></div></div>
   <div class="pick"><div class="lab">רמת קושי</div><div class="row d" id="diffRow"></div></div>
-  <div class="pick"><div class="lab">מאיזה נר להתחיל</div><div class="row l" id="lvlRow"></div></div>
+  <div class="pick"><div class="lab" id="lvlLab">מאיזה נר להתחיל</div><div class="row l" id="lvlRow"></div></div>
   <div id="best"></div>
   <button class="btn" id="startBtn">התחל לשחק</button>
   <div class="menuBtns"><button class="btn2" id="boardBtn">טבלת שיאים</button></div>
@@ -242,7 +244,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <img class="heroM" src="img/menorah.webp" alt="">
   <h2 id="resT"></h2>
   <p id="resP"></p>
-  <table class="lb"><thead><tr><th>#</th><th>שם</th><th>נקודות</th><th>נרות</th><th>הגיע עד</th></tr></thead><tbody id="resBody"></tbody></table>
+  <table class="lb"><thead><tr><th>#</th><th>שם</th><th>נקודות</th><th id="thSt">נרות</th><th>הגיע עד</th></tr></thead><tbody id="resBody"></tbody></table>
   <button class="btn" id="replayBtn">משחק חוזר</button>
   <button class="btn2" id="resMenu">לתפריט</button>
 </div>
@@ -379,15 +381,75 @@ function makeCandle(x,y,color,isSham){
 }
 CX.forEach((x,i)=>candles.push(makeCandle(x,ARM_Y,CANDLE_COL[i],false)));
 const sham=makeCandle(0,2.28,0xffffff,true);
+candles.forEach(c=>{c.fy0=c.fy;c.x0=c.x;});
+const SPREAD=1.55,SLOT_S=1.5;
+const SHELF_Y=1.62;
+const shelf=new T.Group();scene.add(shelf);shelf.visible=false;
+const shelfMat=std(0x9a6232,{roughness:.6});
+mesh(new T.BoxGeometry(6.9,.12,.95),shelfMat,0,1.56,0,shelf);[-3.25,3.25].forEach(x=>mesh(new T.BoxGeometry(.16,1.5,.6),shelfMat,x,.75,0,shelf));
+const slotG={};
+function slotSet(h){const g=new T.Group();scene.add(g);g.visible=false;slotG[h]={g,s:[]};return slotG[h];}
+(function(){
+  const FR=[0x7a3b1a,0xd9822b,0x5a2a12,0xe8c070,0xb0482a,0x8a5a2a,0xf0a040];
+  let S=slotSet('tubishvat');
+  CX.forEach((x,i)=>{const g=new T.Group();g.position.set(x*SPREAD,SHELF_Y,0);g.scale.setScalar(SLOT_S);S.g.add(g);g.rotation.x=.5;g.position.z=.1;const plate=new T.Group();g.add(plate);
+    mesh(new T.CylinderGeometry(.21,.16,.035,24),std(0xffffff,{roughness:.25}),0,.02,0,plate);
+    const rim=mesh(new T.TorusGeometry(.2,.013,6,28),std([0x2f8f4f,0xffc83d][i%2],{roughness:.3}),0,.04,0,plate);rim.rotation.x=Math.PI/2;
+    const fr=[];for(let k=0;k<7;k++){const a=k/6*Math.PI*2,r=k===0?0:.11;const m=mesh(new T.SphereGeometry(k===0?.07:.055,10,8),std(FR[(k+i)%FR.length],{roughness:.7}),Math.cos(a)*r,.08+(k===0?.03:0),Math.sin(a)*r*.8,plate);m.scale.y=.75;fr.push(m);}
+    S.s.push({g,plate,fr});});
+  let c0=new T.Group();c0.position.set(0,SHELF_Y,0);c0.scale.setScalar(1.4);S.g.add(c0);mesh(new T.CylinderGeometry(.13,.1,.2,16),std(0xb5532a),0,.1,0,c0);mesh(new T.CylinderGeometry(.025,.035,.55,8),std(0x6a4020),0,.45,0,c0);
+  for(let k=0;k<10;k++)mesh(new T.SphereGeometry(.07,8,6),std(k%3?0xffc0d8:0xffffff,{roughness:.6}),rnd(-.2,.2),.7+rnd(-.1,.14),rnd(-.1,.1),c0);
+  const PC=[0xff5a7a,0xffd23a,0x4fd1ff,0x7be07b,0xc58bff,0xff9a3d];
+  S=slotSet('purim');
+  CX.forEach((x,i)=>{const g=new T.Group();g.position.set(x*SPREAD,SHELF_Y,0);g.scale.setScalar(SLOT_S);S.g.add(g);const bk=new T.Group();g.add(bk);
+    mesh(new T.CylinderGeometry(.18,.13,.2,16,1,true),std(0xc8904a,{roughness:.8,side:T.DoubleSide}),0,.1,0,bk);mesh(new T.CylinderGeometry(.13,.13,.02,16),std(0xa8703a),0,.01,0,bk);
+    mesh(new T.TorusGeometry(.17,.016,6,20,Math.PI),std(0xc8904a),0,.2,0,bk);const rb=mesh(new T.TorusGeometry(.18,.022,6,24),std(PC[i%6],{roughness:.4}),0,.19,0,bk);rb.rotation.x=Math.PI/2;
+    const fr=[];for(let k=0;k<6;k++){const a=k/6*Math.PI*2;const m=k===5?mesh(new T.CylinderGeometry(.03,.03,.2,8),std(0x7a2aa8,{roughness:.2}),.02,.27,-.03,bk):mesh(new T.SphereGeometry(.055,10,8),std(PC[(k+i)%6],{roughness:.25}),Math.cos(a)*.08,.22+(k%2)*.04,Math.sin(a)*.07,bk);fr.push(m);}
+    S.s.push({g,bk,fr});});
+  c0=new T.Group();c0.position.set(0,SHELF_Y,0);c0.scale.setScalar(1.4);S.g.add(c0);mesh(new T.CylinderGeometry(.03,.03,.5,8),std(0x8a5a2a),0,.25,0,c0);mesh(new T.BoxGeometry(.28,.2,.12),std(0xff5a7a,{roughness:.4}),.12,.5,0,c0);mesh(new T.BoxGeometry(.05,.24,.16),std(0xffd23a),.27,.5,0,c0);
+  S=slotSet('pesach');
+  CX.forEach((x,i)=>{const g=new T.Group();g.position.set(x*SPREAD,SHELF_Y,0);g.scale.setScalar(SLOT_S);S.g.add(g);const cup=new T.Group();g.add(cup);
+    const mat=new T.MeshPhongMaterial({color:0xd8dce8,specular:0xffffff,shininess:120});
+    mesh(new T.CylinderGeometry(.05,.1,.03,18),mat,0,.015,0,cup);mesh(new T.CylinderGeometry(.02,.02,.14,10),mat,0,.1,0,cup);mesh(new T.CylinderGeometry(.12,.07,.2,20),mat,0,.27,0,cup);
+    const fr=[];for(let k=0;k<7;k++){const m=mesh(new T.BoxGeometry(rnd(.035,.06),rnd(.02,.04),rnd(.035,.06)),std(pick([0xc08040,0x8a5a2a,0xe0b070]),{roughness:.9}),rnd(-.13,.13),k<3?.38:rnd(.12,.33),rnd(.08,.13),cup);m.rotation.set(rnd(0,3),rnd(0,3),0);fr.push(m);}
+    const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffffff,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));sp.position.set(.08,.36,.12);sp.scale.set(.25,.25,1);cup.add(sp);
+    S.s.push({g,cup,fr,mat,sp});});
+  c0=new T.Group();c0.position.set(0,SHELF_Y,0);c0.scale.setScalar(1.4);S.g.add(c0);for(let i=0;i<3;i++){const m=mesh(new T.BoxGeometry(.36,.02,.36),std(0xe8cf98,{roughness:.9}),0,.02+i*.025,0,c0);m.rotation.y=i*.3;}
+})();
+const CLEAN=new T.Color(0xd8dce8),DIRTY=new T.Color(0x7a5230);
+function renderSlots(){const S=slotG[hol].s;let lit=0;const blowing=active().some(v=>v.st==='blow');
+  S.forEach((o,i)=>{const c=candles[i],act=i<level||state==='menu',on=act&&c.lit?1:0;c.vis=lerp(c.vis,on,.15);if(!blowing)c.lean=lerp(c.lean,0,.1);
+    const dmg=act&&c.lit?(1-c.str):0,wob=Math.sin(time*28+c.ph)*dmg;
+    if(hol==='tubishvat'){const fall=act?1-c.vis:0;o.plate.visible=fall<.97;o.plate.position.set(-c.lean*dmg*.12,-fall*1.4,fall*.7);o.plate.rotation.set(fall*2.4,0,wob*.3+fall*1.6);o.fr.forEach(f=>f.visible=act);}
+    else if(hol==='purim'){o.bk.rotation.z=wob*.22;const n=act?Math.ceil(c.vis*(c.lit?c.str:0)*o.fr.length-.001):0;o.fr.forEach((f,k)=>f.visible=k<n);}
+    else{const dirt=act?(c.lit?Math.max(dmg,1-c.vis):1):0;o.cup.rotation.set(act?0:Math.PI,0,wob*.15);o.cup.position.y=act?0:.4;o.fr.forEach((f,k)=>f.visible=act&&dirt>k/o.fr.length);o.mat.color.copy(CLEAN).lerp(DIRTY,dirt*.85);o.sp.visible=act&&c.lit&&dmg<.05;o.sp.material.opacity=.35+.4*Math.sin(time*5+c.ph);}
+    if(on)lit++;});
+  return lit;}
 
 /* decor */
-const dreidel=new T.Group();dreidel.position.set(2.9,.42,1.45);scene.add(dreidel);
+const decorG={chanukah:new T.Group(),tubishvat:new T.Group(),purim:new T.Group(),pesach:new T.Group()};Object.values(decorG).forEach(g=>scene.add(g));
+const dreidel=new T.Group();dreidel.position.set(2.9,.42,1.45);decorG.chanukah.add(dreidel);
 mesh(new T.BoxGeometry(.34,.3,.34),std(0x3d7bff,{roughness:.35}),0,0,0,dreidel);
 const dc=mesh(new T.ConeGeometry(.24,.26,4),std(0x3d7bff,{roughness:.35}),0,-.28,0,dreidel);dc.rotation.x=Math.PI;dc.rotation.y=Math.PI/4;
 mesh(new T.CylinderGeometry(.04,.04,.26,8),std(0xffc83d),0,.27,0,dreidel);
-mesh(new T.CylinderGeometry(.62,.5,.06,28),std(0xffffff,{roughness:.3}),-2.9,.04,1.45).receiveShadow=true;
-[[-3.1,1.5],[-2.7,1.3],[-2.88,1.72]].forEach(p=>{const s=mesh(new T.SphereGeometry(.2,18,14),std(0xd18a3a,{roughness:.8}),p[0],.19,p[1]);s.scale.y=.68;
-  const w=mesh(new T.SphereGeometry(.15,14,10),std(0xfff7ee,{roughness:1}),p[0],.25,p[1]);w.scale.y=.45;mesh(new T.SphereGeometry(.05,10,8),std(0xd4143c,{roughness:.3}),p[0],.33,p[1]);});
+mesh(new T.CylinderGeometry(.62,.5,.06,28),std(0xffffff,{roughness:.3}),-2.9,.04,1.45,decorG.chanukah).receiveShadow=true;
+[[-3.1,1.5],[-2.7,1.3],[-2.88,1.72]].forEach(p=>{const s=mesh(new T.SphereGeometry(.2,18,14),std(0xd18a3a,{roughness:.8}),p[0],.19,p[1],decorG.chanukah);s.scale.y=.68;
+  const w=mesh(new T.SphereGeometry(.15,14,10),std(0xfff7ee,{roughness:1}),p[0],.25,p[1],decorG.chanukah);w.scale.y=.45;mesh(new T.SphereGeometry(.05,10,8),std(0xd4143c,{roughness:.3}),p[0],.33,p[1],decorG.chanukah);});
+/* decor for the other holidays */
+(function(){const T1=decorG.tubishvat;
+  mesh(new T.CylinderGeometry(.5,.4,.18,24),std(0x8a5a2a,{roughness:.6}),-2.9,.09,1.45,T1);
+  [0x7a3b1a,0xd9822b,0x5a2a12,0xe8c070,0xb0482a,0xf0a040,0x8a5a2a,0xc0a060].forEach((c,i)=>{const a=i/8*Math.PI*2;mesh(new T.SphereGeometry(.12,10,8),std(c,{roughness:.7}),-2.9+Math.cos(a)*.25,.24,1.45+Math.sin(a)*.22,T1);});
+  mesh(new T.CylinderGeometry(.2,.15,.3,16),std(0xb5532a),2.9,.15,1.45,T1);mesh(new T.CylinderGeometry(.03,.045,.6,8),std(0x6a4020),2.9,.6,1.45,T1);
+  for(let k=0;k<12;k++)mesh(new T.SphereGeometry(.08,8,6),std(k%3?0x5fae3e:0x3d8a2a,{roughness:.7}),2.9+rnd(-.25,.25),.85+rnd(-.12,.18),1.45+rnd(-.15,.15),T1);
+  const P=decorG.purim;const gr=new T.Group();gr.position.set(-2.9,.3,1.45);gr.rotation.z=.5;P.add(gr);
+  mesh(new T.CylinderGeometry(.04,.04,.6,8),std(0x8a5a2a),0,0,0,gr);mesh(new T.BoxGeometry(.34,.22,.14),std(0xff5a7a,{roughness:.4}),.15,.2,0,gr);mesh(new T.BoxGeometry(.06,.26,.18),std(0xffd23a),.32,.2,0,gr);
+  const cr=new T.Group();cr.position.set(2.9,.02,1.45);P.add(cr);mesh(new T.CylinderGeometry(.3,.3,.22,24,1,true),std(0xffc83d,{roughness:.3,metalness:.5,side:T.DoubleSide}),0,.11,0,cr);
+  for(let i=0;i<7;i++){const a=i/7*Math.PI*2;mesh(new T.ConeGeometry(.06,.18,6),std(0xffc83d,{roughness:.3,metalness:.5}),Math.cos(a)*.29,.3,Math.sin(a)*.29,cr);mesh(new T.SphereGeometry(.04,8,6),std(CANDLE_COL[i],{roughness:.2}),Math.cos(a)*.3,.12,Math.sin(a)*.3,cr);}
+  const Z=decorG.pesach;for(let i=0;i<4;i++){const m=mesh(new T.BoxGeometry(.62,.025,.62),std(0xe8cf98,{roughness:.9}),-2.9,.02+i*.03,1.45,Z);m.rotation.y=i*.25;}
+  const cup=new T.MeshPhongMaterial({color:0xd8dce8,specular:0xffffff,shininess:120});
+  mesh(new T.CylinderGeometry(.06,.14,.04,18),cup,2.9,.02,1.45,Z);mesh(new T.CylinderGeometry(.03,.03,.25,10),cup,2.9,.16,1.45,Z);mesh(new T.CylinderGeometry(.17,.1,.3,20),cup,2.9,.43,1.45,Z);
+  mesh(new T.CylinderGeometry(.155,.155,.02,20),std(0x7a0a24,{roughness:.2}),2.9,.54,1.45,Z);
+  Object.keys(decorG).forEach(k=>decorG[k].visible=k==='chanukah');})();
 
 /* ---------- villains ---------- */
 const VS=1.12,RED=new T.Color(0xff1e1e);
@@ -476,14 +538,22 @@ const gift=new T.Group();scene.add(gift);gift.visible=false;
   const gl=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0x7cd4ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.set(1.8,1.8,1);gl.position.y=.2;gift.add(gl);
 })();
 const donut=new T.Group();scene.add(donut);donut.visible=false;
-(function(){const b=mesh(new T.SphereGeometry(.34,24,18),std(0xd98a3a,{roughness:.75}),0,0,0,donut);b.scale.y=.72;
-  const pw=mesh(new T.SphereGeometry(.3,20,14,0,Math.PI*2,0,Math.PI/2.6),std(0xfffaf2,{roughness:1}),0,.04,0,donut);pw.scale.y=.75;
-  mesh(new T.SphereGeometry(.09,12,10),std(0xd4143c,{roughness:.25}),0,.24,.05,donut);
-  const gl=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffb040,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.set(1.8,1.8,1);donut.add(gl);})();
+const treatG={chanukah:new T.Group(),tubishvat:new T.Group(),purim:new T.Group(),pesach:new T.Group()};Object.keys(treatG).forEach(k=>{donut.add(treatG[k]);treatG[k].visible=false;
+  const gl=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffb040,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gl.scale.set(1.8,1.8,1);treatG[k].add(gl);});
+(function(){const D=treatG.chanukah;const b=mesh(new T.SphereGeometry(.34,24,18),std(0xd98a3a,{roughness:.75}),0,0,0,D);b.scale.y=.72;
+  const pw=mesh(new T.SphereGeometry(.3,20,14,0,Math.PI*2,0,Math.PI/2.6),std(0xfffaf2,{roughness:1}),0,.04,0,D);pw.scale.y=.75;
+  mesh(new T.SphereGeometry(.09,12,10),std(0xd4143c,{roughness:.25}),0,.24,.05,D);
+  const B=treatG.tubishvat;mesh(new T.SphereGeometry(.32,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),std(0x9a5a2a,{roughness:.6,side:T.DoubleSide}),0,.12,0,B);
+  [0x7a3b1a,0xd9822b,0x5a2a12,0xe8c070,0xb0482a,0xf0a040,0x8a5a2a].forEach((c,i)=>{const a=i/7*Math.PI*2;mesh(new T.SphereGeometry(.09,10,8),std(c,{roughness:.7}),Math.cos(a)*.17,.16+(i%2)*.05,Math.sin(a)*.17,B);});
+  const P=treatG.purim;[[-.16,0,0],[.16,0,0],[0,.06,.12]].forEach(q=>{const h=mesh(new T.CylinderGeometry(.16,.16,.06,3),std(0xd9963a,{roughness:.7}),q[0],q[1],q[2],P);h.rotation.y=Math.PI/2;mesh(new T.SphereGeometry(.06,10,8),std(0x4a1040,{roughness:.3}),q[0],q[1]+.04,q[2],P);});
+  const Z=treatG.pesach;mesh(new T.BoxGeometry(.42,.13,.26),std(0xffd23a,{roughness:.9}),0,0,0,Z);mesh(new T.BoxGeometry(.42,.05,.26),std(0x2fa85a,{roughness:.8}),0,.09,0,Z);
+  for(let i=0;i<5;i++)mesh(new T.SphereGeometry(rnd(.04,.08),10,8),new T.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.55,shininess:120}),rnd(-.18,.18),rnd(.14,.3),rnd(-.1,.1),Z);
+})();
 const texL=new T.TextureLoader();
-function spriteFor(group,src,size,y){texL.load(src,t=>{t.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true}));sp.scale.set(size,size,1);sp.position.y=y;
+function spriteFor(group,src,size,y){texL.load(src,t=>{if(!t.image||!t.image.width)return;t.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true}));sp.scale.set(size,size,1);sp.position.y=y;
   group.children.slice().forEach(c=>{if(c.isMesh)group.remove(c);else if(c.isSprite&&c.material.map!==glowTex)group.remove(c);});group.add(sp);});}
-spriteFor(gift,'img/freeze.webp',.95,.15);spriteFor(donut,'img/donut.webp',.85,.05);
+spriteFor(gift,'img/freeze.webp',.95,.15);spriteFor(treatG.chanukah,'img/donut.webp',.85,.05);
+spriteFor(treatG.tubishvat,'img/treat-tubishvat.webp',.9,.05);spriteFor(treatG.purim,'img/treat-purim.webp',.9,.05);spriteFor(treatG.pesach,'img/treat-pesach.webp',.9,.05);
 let giftT=0,giftLife=0,giftNext=8,cur=null;
 
 /* particles */
@@ -551,6 +621,42 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidd
 /* ---------- game state ---------- */
 const DIFF=[{n:'קל',spd:.8,pow:.75,grace:2.2,m:5,mh:3},{n:'רגיל',spd:1,pow:1,grace:1.6,m:3,mh:2},{n:'קשה',spd:1.3,pow:1.35,grace:1.1,m:2,mh:2},{n:'אלוף',spd:1.65,pow:1.8,grace:.7,m:1,mh:1}];
 let diff=clamp(+LS.get('shomer_diff',1)||0,0,3),startL=1,world=0,unlocked=clamp(+LS.get('shomer_worlds',1)||1,1,4),selWorld=Math.min(unlocked,4)-1;
+const HD={
+ chanukah:{name:'חנוכה',title:'שומר החנוכייה',icon:'img/menorah.webp',sub:'המפריעים רוצים לכבות לך את הנרות. תן להם בראש עם הפטיש לפני שיספיקו!',stage:'נר',stages:'נרות',fy:0,
+   lostTip:'נר שכבה? הקש עליו להדליק מחדש, וזה עולה גפרור.',res:'גפרורים',noRes:'נגמרו הגפרורים!',danger:'מהר! הדלק נר!',loseT:'אוי, הם כיבו הכול!',
+   treat:'סופגנייה',treatTip:'כל הנרות נדלקים ומקבלים גפרור.',treatMsg:'סופגנייה! כל הנרות דולקים',treatImg:'img/donut.webp',shieldMsg:'כיפת מגן! הנרות מוגנים',saved:'הצלת את החנוכייה!',done:'נשאר דולק',
+   puff:[0xe8f2ff],pk:1,key:0,cloth:['#f4f1ff','#2f55d4','#ffc83d']},
+ tubishvat:{name:'ט״ו בשבט',title:'שומר השולחן',icon:'img/hol-tubishvat.webp',sub:'ערכת שולחן ט״ו בשבט, והמפריעים מושכים את המפה ומפילים את הצלחות. תן להם בראש לפני שיפילו הכול!',stage:'שלב',stages:'שלבים',fy:.12,
+   lostTip:'צלחת נפלה? הקש על המקום שלה להחזיר אותה, וזה עולה צלחת רזרבה.',res:'צלחות',noRes:'נגמרו הצלחות!',danger:'מהר! החזר צלחת!',loseT:'אוי, הם הפילו הכול!',
+   treat:'קערת פירות',treatTip:'כל הצלחות חוזרות למקומן ומקבלים צלחת רזרבה.',treatMsg:'קערת פירות! השולחן ערוך מחדש',treatImg:'img/treat-tubishvat.webp',shieldMsg:'כיפת מגן! השולחן מוגן',saved:'הצלת את שולחן ט״ו בשבט!',done:'הושלם',
+   puff:[0x6ab04c,0xa0d468,0xc8a050,0x3d8a2a],pk:2,key:-2,cloth:['#f3f8ea','#3d8a2a','#c8903a']},
+ purim:{name:'פורים',title:'שומר המשלוחים',icon:'img/hol-purim.webp',sub:'הכנת משלוחי מנות, והמפריעים חוטפים לך את הממתקים. תן להם בראש לפני שירוקנו את הסלים!',stage:'שלב',stages:'שלבים',fy:.22,
+   lostTip:'סל התרוקן? הקש עליו למלא מחדש, וזה עולה שקית ממתקים.',res:'ממתקים',noRes:'נגמרו הממתקים!',danger:'מהר! מלא סל!',loseT:'אוי, הם רוקנו הכול!',
+   treat:'אוזני המן',treatTip:'כל הסלים מתמלאים ומקבלים שקית ממתקים.',treatMsg:'אוזני המן! כל הסלים מלאים',treatImg:'img/treat-purim.webp',shieldMsg:'כיפת מגן! המשלוחים מוגנים',saved:'הצלת את משלוחי המנות!',done:'הושלם',
+   puff:[0xff5a7a,0xffd23a,0x4fd1ff,0x7be07b,0xc58bff],pk:2,key:3,cloth:['#f6efff','#7a2aa8','#ffc83d']},
+ pesach:{name:'פסח',title:'שומר הניקיון',icon:'img/hol-pesach.webp',sub:'ניקית הכול לפסח, והמפריעים זורקים פירורי חמץ על הכוסות. תן להם בראש לפני שילכלכו הכול!',stage:'שלב',stages:'שלבים',fy:.3,
+   lostTip:'כוס התלכלכה בחמץ? הקש עליה לנקות, וזה עולה ספוג.',res:'ספוגים',noRes:'נגמרו הספוגים!',danger:'מהר! נקה כוס!',loseT:'אוי, הכול מלא חמץ!',
+   treat:'ספוג קסם',treatTip:'כל הכוסות מבריקות ומקבלים ספוג.',treatMsg:'ספוג קסם! הכול נקי לפסח',treatImg:'img/treat-pesach.webp',shieldMsg:'כיפת מגן! הכוסות מוגנות',saved:'הצלת את ניקיון הפסח!',done:'הושלם',
+   puff:[0xc08040,0x8a5a2a,0xe0b070],pk:0,key:-5,cloth:['#f8fbff','#5a8ad8','#c9d6ee']}
+};
+const HOLS=Object.keys(HD);let hol=LS.get('shomer_hol','chanukah');if(!HD[hol])hol='chanukah';const HL=()=>HD[hol];
+const STG=i=>HL().stage+' '+ORD[i];
+const NEXTS=()=>HL().stage==='נר'?'בנר הבא':'בשלב הבא';
+const SKEY=k=>(hol==='chanukah'?'':hol+':')+k;
+const WKEY=()=>hol==='chanukah'?'shomer_worlds':'shomer_worlds_'+hol;
+const clothTexs={};HOLS.forEach(h=>{const c=HD[h].cloth;clothTexs[h]=canvasTex(256,256,(x,w,hh)=>{x.fillStyle=c[0];x.fillRect(0,0,w,hh);x.fillStyle=c[1];x.fillRect(0,18,w,16);x.fillRect(0,222,w,16);x.fillStyle=c[2];x.fillRect(0,40,w,5);x.fillRect(0,211,w,5);
+  x.fillStyle=c[1]+'33';for(let i=0;i<8;i++){x.beginPath();x.arc(16+i*32,128,7,0,7);x.fill();}});clothTexs[h].wrapS=T.RepeatWrapping;clothTexs[h].repeat.set(5,1);});
+function sfxLost(){if(hol==='tubishvat'){noise(.25,.5,'highpass',2500);tone('triangle',1800,600,.2,.15);}else if(hol==='purim'){noise(.2,.3,'bandpass',1600);tone('sine',900,300,.2,.12);}else if(hol==='pesach'){noise(.3,.4,'lowpass',600);tone('sine',200,90,.2,.2);}else sfxOut();}
+function setImg(el,src){el.style.display='';el.onerror=()=>{el.style.display='none';};el.src=src;}
+function applyHoliday(){const h=HL();men.visible=hol==='chanukah';shelf.visible=hol!=='chanukah';Object.keys(slotG).forEach(k=>slotG[k].g.visible=k===hol);
+  Object.keys(decorG).forEach(k=>decorG[k].visible=k===hol);Object.keys(treatG).forEach(k=>treatG[k].visible=k===hol);
+  runner.material.map=clothTexs[hol];runner.material.needsUpdate=true;
+  candles.forEach(c=>{c.fy=hol==='chanukah'?c.fy0:SHELF_Y+h.fy*SLOT_S;c.x=hol==='chanukah'?c.x0:c.x0*SPREAD;});
+  document.title=h.title;$('ttl').textContent=h.title;$('sub').textContent=h.sub;$('liLost').innerHTML='<b>הקש על הראש</b> כדי להכות. כל מכה 10 נקודות. '+h.lostTip;
+  $('liTreatT').innerHTML='<b>'+h.treat+'</b> על השולחן? הקש עליה: '+h.treatTip;setImg($('liTreatI'),h.treatImg);setImg($('heroM'),h.icon);
+  $('liWorlds').innerHTML='<b>4 עולמות</b> של 8 '+h.stages+'. בכל עולם מצטרף מפריע חדש, וב'+(h.stage==='נר'?'נר השמיני':'שלב השמיני')+' מגיע בוס ענק. סיום עולם: 50 נקודות.';
+  $('lvlLab').textContent=h.stage==='נר'?'מאיזה נר להתחיל':'מאיזה שלב להתחיל';$('thSt').textContent=h.stages;
+  unlocked=clamp(+LS.get(WKEY(),1)||1,1,4);selWorld=Math.min(selWorld,unlocked-1);}
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2.2 4 6.3 4c2.3 0 3.9 1.3 5.7 3.4C13.8 5.3 15.4 4 17.7 4 21.8 4 23.7 8.4 22 11.8 19.5 16.4 12 21 12 21z"/></svg>';
 function heartsHTML(n,max){let h='';for(let i=0;i<Math.max(n,max||0);i++)h+=HEART.replace('<svg','<svg'+(i<n?'':' class="gone"'));return h;}
 let mode=+LS.get('shomer_mode',0)||0,players=[],turn=0,lives=2;
@@ -567,8 +673,8 @@ function vSet(v,s){v.st=s;v.t=0;}
 function banner(txt,ms,cls){const b=$('banner');b.textContent=txt;b.className='on'+(cls?' '+cls:'');clearTimeout(bannerTO);bannerTO=setTimeout(()=>b.classList.remove('on'),ms||1100);}
 function bubble(pos,txt,cls){tv2.copy(pos).project(camera);const d=document.createElement('div');d.className='bub'+(cls?' '+cls:'');d.textContent=txt;
   d.style.left=clamp((tv2.x*.5+.5)*W,60,W-60)+'px';d.style.top=clamp((-tv2.y*.5+.5)*H,70,H-20)+'px';if(cls!=='pts')d.style.rotate=rnd(-10,10)+'deg';$('bubbles').appendChild(d);setTimeout(()=>d.remove(),950);}
-function hud(){$('lvl').innerHTML='נר '+ORD[level-1]+'<small>'+(mode&&PL()?PL().n+' · ':'')+'עולם '+(world+1)+' · '+WORLDS[world].name+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
-  const m=$('mt');m.textContent='גפרורים';for(let i=0;i<matchMax;i++){const e=document.createElement('i');if(i>=matches)e.className='used';m.appendChild(e);}
+function hud(){$('lvl').innerHTML=STG(level-1)+'<small>'+(mode&&PL()?PL().n+' · ':'')+'עולם '+(world+1)+' · '+WORLDS[world].name+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
+  const m=$('mt');m.textContent=HL().res;for(let i=0;i<matchMax;i++){const e=document.createElement('i');if(i>=matches)e.className='used';m.appendChild(e);}
   $('score').textContent=score;}
 function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').innerHTML='<img src="img/turbo.webp" alt="">טורבו '+Math.ceil(turboT);$('pFreeze').className='pill'+(freezeT>0?' on':'');$('pFreeze').innerHTML='<img src="img/freeze.webp" alt="">הקפאה '+Math.ceil(freezeT);
   $('pX2').className='pill'+(x2T>0?' on':'');$('pX2').textContent='פטיש כפול '+Math.ceil(x2T);$('pSh').className='pill'+(shieldT>0?' on':'');$('pSh').textContent='מגן '+Math.ceil(shieldT);
@@ -579,7 +685,7 @@ function showBest(){const b=+LS.get('shomer_best',0)||0,st=typeof totalStars==='
 
 function startLevel(wi,L,fresh){
   world=wi;level=L;applyWorld(wi);isBoss=L===8;setRoster(wi,isBoss);outs=0;
-  need=isBoss?20+wi*6:10+5*(L-1)+wi*10;$('barWrap').classList.toggle('boss',isBoss);hits=0;G=baseCfg();bpm=126+L*7+wi*4;keyShift=[0,2,-3,5][wi];
+  need=isBoss?20+wi*6:10+5*(L-1)+wi*10;$('barWrap').classList.toggle('boss',isBoss);hits=0;G=baseCfg();bpm=126+L*7+wi*4;keyShift=[0,2,-3,5][wi]+HL().key;
   {const p=PL();score=p.score;nextTurbo=p.nextTurbo;lives=p.lives;}
   turboT=0;freezeT=0;giftT=0;gift.visible=false;donut.visible=false;cur=null;giftNext=rnd(6,10);x2T=0;shieldT=0;dome.visible=false;clearMinis(false);chCool=4;loseReason='';downP.clear();
   candles.forEach(c=>{c.lit=false;c.str=1;});
@@ -587,20 +693,20 @@ function startLevel(wi,L,fresh){
   setWind(0);cool=0;introT=0;introLit=0;state='intro';show(null);
   matches=matchMax=DIFF[diff].m+Math.floor((L-1)/2)+wi;dangerOn=false;
   $('hint').style.display=(L===1&&wi===0)?'block':'none';hud();pills();lifeUI();
-  banner('נר '+ORD[L-1],1200);musicOn=true;
+  banner(STG(L-1),1200);musicOn=true;$('hint').textContent='הקש על הראש כדי להכות. '+HL().lostTip+' מתנה על השולחן? הקש עליה!';
 }
 function litCount(){let n=0;for(let i=0;i<level;i++)if(candles[i].lit)n++;return n;}
-function extinguish(c){c.lit=false;c.str=0;if(state==='play')outs++;sfxOut();tv.set(c.x,c.fy+.2,0);for(let i=0;i<4;i++){tv2.set(rnd(-.2,.2),rnd(.6,1.2),0);spawn(1,tv,tv2,0x9aa0b8,.9,.5,0,1.2,.45);}}
+function extinguish(c){c.lit=false;c.str=0;if(state==='play')outs++;sfxLost();tv.set(c.x,c.fy+.2,0);for(let i=0;i<4;i++){tv2.set(rnd(-.2,.2),rnd(.6,1.2),0);spawn(1,tv,tv2,0x9aa0b8,.9,.5,0,1.2,.45);}}
 function relight(c){matches--;hud();c.lit=true;c.str=1;cool=1.1;sfxLight();tv.set(c.x,c.fy+.2,.1);burst(tv,6,[0xffd23a,0xfff2a8],0);}
 function active(){return roster;}
 function winLevel(){
   $('lifes').style.display='none';state='win';endT=0;setWind(0);turboT=0;freezeT=0;pills();gift.visible=false;donut.visible=false;cur=null;
   clearMinis(true);x2T=0;shieldT=0;dome.visible=false;roster.forEach(v=>{v.p.bomb.visible=false;v.red=0;});
-  lastStars=outs===0?3:outs<=2?2:1;{const p=PL();p.skill=clamp(p.skill+(lastStars===3?1:lastStars===1?-1:0),0,6);}const sk=world+'-'+level,sm=starsMap();if((sm[sk]||0)<lastStars){sm[sk]=lastStars;LS.set('shomer_stars',JSON.stringify(sm));}
+  lastStars=outs===0?3:outs<=2?2:1;{const p=PL();p.skill=clamp(p.skill+(lastStars===3?1:lastStars===1?-1:0),0,6);}const sk=SKEY(world+'-'+level),sm=starsMap();if((sm[sk]||0)<lastStars){sm[sk]=lastStars;LS.set('shomer_stars',JSON.stringify(sm));}
   active().forEach(v=>{vSet(v,'flyoff');v.spin=v.g.position.x>0?1:-1;v.p.skin.emissive.setHex(0);});
   sfxWin();tone('sine',900,200,.9,.2,.1);
   for(let i=0;i<70;i++){tv.set(rnd(-4,4),rnd(5,8),rnd(-1,2));tv2.set(rnd(-1,1),rnd(-1,2),rnd(-.5,.5));spawn(2,tv,tv2,CANDLE_COL[i%8],rnd(1.6,2.6),rnd(.9,1.6),5);}
-  if(level===8){score+=50;lives++;if(world+1>=unlocked&&world<3){unlocked=world+2;LS.set('shomer_worlds',unlocked);}}
+  if(level===8){score+=50;lives++;if(world+1>=unlocked&&world<3){unlocked=world+2;LS.set(WKEY(),unlocked);}}
   {const p=PL();p.cleared++;p.score=score;p.nextTurbo=nextTurbo;p.lives=lives;if(level<8)p.l=level+1;else if(world<3){p.w=world+1;p.l=1;}else p.finished=true;}
   if(score>(+LS.get('shomer_best',0)||0))LS.set('shomer_best',score);
   hud();banner(level===8?'עולם הושלם! +1 לב':'בום! ניצחת',1300);
@@ -635,7 +741,7 @@ function updateVillain(v,dt){
   else if(st==='blow'){
     P.copy(sp.p);P.x+=rnd(-.02,.02);
     for(let i=0;i<level;i++){const c=candles[i];if(!c.lit||shieldT>0)continue;const w=clamp(1.25-Math.abs(c.x-sp.p.x)/(3.5*C.wide),.25,1);c.str-=C.rate*w*dt;c.lean=lerp(c.lean,(c.x>=sp.p.x?-1:1)*.9,.25);if(c.str<=0)extinguish(c);}
-    v.puffT-=dt;if(v.puffT<=0){v.puffT=.035;mouthPos(v,tv);tv2.set(rnd(-1.6,1.6),2.4+rnd(-.5,.6),rnd(-.3,.3)).sub(tv).normalize().multiplyScalar(rnd(6,9));spawn(1,tv,tv2,v.ti===3?0xcfefff:0xe8f2ff,.5,(rnd(.5,.9)+level*.05)*(v.boss?1.6:1),0,2.2,.4);}
+    v.puffT-=dt;if(v.puffT<=0){v.puffT=.035;mouthPos(v,tv);tv2.set(rnd(-1.6,1.6),2.4+rnd(-.5,.6),rnd(-.3,.3)).sub(tv).normalize().multiplyScalar(rnd(6,9));if(hol==='chanukah')spawn(1,tv,tv2,v.ti===3?0xcfefff:0xe8f2ff,.5,(rnd(.5,.9)+level*.05)*(v.boss?1.6:1),0,2.2,.4);else{v.puffT=.05;spawn(HL().pk,tv,tv2.multiplyScalar(.8),pick(HL().puff),.7,(rnd(.5,.9))*(v.boss?1.5:1),HL().pk===0?5:2,0,1);}}
     if(v.t>C.blow){v.from.copy(P);vSet(v,'duck');}
   }
   else if(st==='stun'){P.copy(sp.p);if(!frozen&&v.t>C.stun){v.from.copy(P);vSet(v,'duck');}}
@@ -705,7 +811,7 @@ function checkBonus(){const p=PL();
   lifeUI();}
 function lifeUI(){const p=PL();if(!p)return;$('cX2').textContent=p.x2;$('cSh').textContent=p.sh;$('bX2').disabled=!(p.x2>0&&x2T<=0);$('bSh').disabled=!(p.sh>0&&shieldT<=0);}
 $('bX2').addEventListener('click',()=>{const p=PL();if(state!=='play'||!p||p.x2<=0||x2T>0)return;p.x2--;x2T=8;sfxTurbo();banner('פטיש כפול! הכו עם כמה אצבעות',1300);popImg('img/hammer.webp');lifeUI();});
-$('bSh').addEventListener('click',()=>{const p=PL();if(state!=='play'||!p||p.sh<=0||shieldT>0)return;p.sh--;shieldT=6;dome.visible=true;sfxFreeze();banner('כיפת מגן! הנרות מוגנים',1300,'ice');
+$('bSh').addEventListener('click',()=>{const p=PL();if(state!=='play'||!p||p.sh<=0||shieldT>0)return;p.sh--;shieldT=6;dome.visible=true;sfxFreeze();banner(HL().shieldMsg,1300,'ice');
   for(let i=0;i<level;i++){const c=candles[i];if(c.lit)c.str=1;}lifeUI();});
 function sfxBoom(){noise(1.2,1.2,'lowpass',500);noise(.5,.8,'lowpass',1800);tone('sine',120,30,1,.9);tone('sawtooth',80,25,.8,.4);}
 function explode(v){v.p.bomb.visible=false;tv.copy(v.g.position);tv.y+=1;
@@ -751,7 +857,7 @@ function startFreeze(){popImg('img/freeze.webp');freezeT=5;gift.visible=false;cu
 function eatDonut(){const d=cur;donut.visible=false;cur=null;tv.copy(d.position);burst(tv,14,[0xffd23a,0xfff2a8,0xd18a3a],1);
   tone('triangle',523,1047,.2,.25);tone('triangle',784,1568,.25,.2,.12);
   for(let i=0;i<level;i++){const c=candles[i];if(!c.lit){c.lit=true;c.str=1;tv.set(c.x,c.fy+.2,.1);burst(tv,5,[0xffd23a,0xfff2a8],0);}else c.str=1;}
-  if(matches<matchMax)matches++;dangerOn=false;hud();banner('סופגנייה! כל הנרות דולקים',1100);popImg('img/donut.webp');}
+  if(matches<matchMax)matches++;dangerOn=false;hud();banner(HL().treatMsg,1100);popImg(HL().treatImg);}
 /* ---------- input ---------- */
 const ray=new T.Raycaster(),ndc=new T.Vector2(),downP=new Set();
 $('c').addEventListener('pointermove',e=>{if(state!=='play'||swarmT<=0)return;if(!downP.has(e.pointerId)&&!(e.buttons&1))return;popMinisAt(e.clientX,e.clientY);});
@@ -762,7 +868,7 @@ $('c').addEventListener('pointerdown',e=>{
   if(swarmT>0&&popMinisAt(e.clientX,e.clientY)>0){downP.add(e.pointerId);return;}
   downP.add(e.pointerId);
   if(cur&&cur.visible){tv.copy(cur.position);tv.y+=.15;if(r.distanceSqToPoint(tv)<.4){if(cur===gift)startFreeze();else eatDonut();return;}}
-  for(let i=0;i<level;i++){const c=candles[i];if(c.lit)continue;tv.set(c.x,c.fy+.1,0);if(r.distanceSqToPoint(tv)<.2){if(matches<=0){tv.y+=.5;bubble(tv,'נגמרו הגפרורים!','evil');sfxSwish();}else if(cool<=0)relight(c);else sfxSwish();return;}}
+  for(let i=0;i<level;i++){const c=candles[i];if(c.lit)continue;tv.set(c.x,c.fy+.1,0);if(r.distanceSqToPoint(tv)<.2){if(matches<=0){tv.y+=.5;bubble(tv,HL().noRes,'evil');sfxSwish();}else if(cool<=0)relight(c);else sfxSwish();return;}}
   let best=null,bd=1e9;const lim=(freezeT>0?Math.max(G.hit,.8):G.hit)*(x2T>0?1.6:1);
   active().forEach(v=>{if(!hittable(v))return;tv.copy(v.g.position);tv.y+=.2*v.S;const k=v.S/VS,d=r.distanceSqToPoint(tv)/(k*k);if(d<lim&&d<bd){bd=d;best=v;}});
   if(best){if(best.st==='bomb'){explode(best);return;}if(best.st==='rage'&&best.red>=.85){split(best);return;}hitVillain(best);return;}
@@ -795,13 +901,13 @@ function update(dt){
     if(cur){giftLife-=dt;cur.position.y=.32+Math.abs(Math.sin(time*4))*.15;cur.rotation.y+=dt*1.5;cur.visible=giftLife>1.2||Math.sin(time*30)>0;if(giftLife<=0){cur.visible=false;cur=null;}}
     else if(freezeT<=0){giftNext-=dt;if(giftNext<=0){giftNext=rnd(8,13);giftLife=4.5;const needy=litCount()<level||matches<matchMax;cur=needy&&Math.random()<.45?donut:gift;
       cur.position.set(pick([-3.4,-2.5,2.5,3.4]),.32,1.7);cur.visible=true;sfxGiftAppear();}}
-    if(litCount()===0){if(matches<=0)loseLevel();else if(!dangerOn){dangerOn=true;danger=G.grace;banner('מהר! הדלק נר!',G.grace*1000);}else{danger-=dt;if(danger<=0)loseLevel();}}else if(dangerOn){dangerOn=false;$('banner').classList.remove('on');}
+    if(litCount()===0){if(matches<=0)loseLevel();else if(!dangerOn){dangerOn=true;danger=G.grace;banner(HL().danger,G.grace*1000);}else{danger-=dt;if(danger<=0)loseLevel();}}else if(dangerOn){dangerOn=false;$('banner').classList.remove('on');}
   }else if(state==='win'){
     endT+=dt;active().forEach(v=>updateVillain(v,dt));
     if(endT>1.9&&endT<50){endT=99;onWinScreen();}
   }else if(state==='lose'){
     endT+=dt;active().forEach(v=>updateVillain(v,dt));
-    if(endT>1.8&&endT<50){endT=99;$('loseT').textContent=loseReason==='bomb'?'בום! נגעת בפצצה':'אוי, הם כיבו הכול!';$('loseP').innerHTML=(mode?'<b>'+esc(PL().n)+'</b>: ':'')+'הספקת '+hits+' מכות מתוך '+need+'. יש '+(mode?'לו':'לך')+' <b>'+score+'</b> נקודות.<br><span class="hearts big">'+heartsHTML(lives,lives+1)+'</span><br>'+(lives>0?'נשאר'+(lives===1?' לב אחד':'ו '+lives+' לבבות')+'.':'נגמרו הלבבות!');$('retryBtn').textContent=nextLabel();$('laughRow').innerHTML=roster.map(v=>'<img src="'+IMG[v.ti]+'" alt="">').filter((x,i,a)=>a.indexOf(x)===i).join('');show('loseOv');}
+    if(endT>1.8&&endT<50){endT=99;$('loseT').textContent=loseReason==='bomb'?'בום! נגעת בפצצה':HL().loseT;$('loseP').innerHTML=(mode?'<b>'+esc(PL().n)+'</b>: ':'')+'הספקת '+hits+' מכות מתוך '+need+'. יש '+(mode?'לו':'לך')+' <b>'+score+'</b> נקודות.<br><span class="hearts big">'+heartsHTML(lives,lives+1)+'</span><br>'+(lives>0?'נשאר'+(lives===1?' לב אחד':'ו '+lives+' לבבות')+'.':'נגמרו הלבבות!');$('retryBtn').textContent=nextLabel();$('laughRow').innerHTML=roster.map(v=>'<img src="'+IMG[v.ti]+'" alt="">').filter((x,i,a)=>a.indexOf(x)===i).join('');show('loseOv');}
   }
 }
 function drawPortrait(ti){const c=$('newVc'),x=c.getContext('2d'),th=VT[ti],hex=n=>'#'+n.toString(16).padStart(6,'0');x.clearRect(0,0,128,128);
@@ -821,7 +927,7 @@ function onWinScreen(){
   if(level===8&&world===3){$('winT').textContent='סיימת את כל העולמות!';$('winP').innerHTML=(mode?'<b>'+esc(PL().n)+'</b> ':'')+'ניצח את כל המפריעים! סך הכול <b>'+score+'</b> נקודות.';$('nextBtn').textContent=nextLabel();show('winOv');return;}
   if(level===8){$('winT').textContent='עולם '+(world+1)+' הושלם!';$('winP').innerHTML='ניצחת את '+VT[world].name+' הענק! בונוס עולם: <b>+50</b> נקודות ו<b>לב נוסף</b>. יש לך <b>'+score+'</b> נקודות.<br>הלאה לעולם '+(world+2)+': '+WORLDS[world+1].name+'.';
     $('newVi').src=IMG[world+1];$('newVt').innerHTML='<b>מצטרף מפריע חדש: '+VT[world+1].name+'</b><br>'+VT[world+1].desc;$('newV').style.display='flex';$('nextBtn').textContent=nextLabel();}
-  else{$('winT').textContent='כל הכבוד!';$('winP').innerHTML='נר '+ORD[level-1]+' נשאר דולק. יש לך <b>'+score+'</b> נקודות.<br>'+(level===7?'בנר הבא מחכה לך הבוס: '+VT[world].name+' הענק!':'בנר הבא צריך '+(need+5)+' מכות.');$('nextBtn').textContent=nextLabel();}
+  else{$('winT').textContent='כל הכבוד!';$('winP').innerHTML=STG(level-1)+' '+HL().done+'. יש לך <b>'+score+'</b> נקודות.<br>'+(level===7?NEXTS()+' מחכה לך הבוס: '+VT[world].name+' הענק!':NEXTS()+' צריך '+(need+5)+' מכות.');$('nextBtn').textContent=nextLabel();}
   show('winOv');
 }
 const motes=[];for(let i=0;i<26;i++){const m=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffd890,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.5}));m.scale.setScalar(rnd(.08,.18));m.position.set(rnd(-5,5),rnd(.5,6),rnd(-3,2.5));scene.add(m);motes.push({m,v:rnd(.05,.18),ph:rnd(0,9)});}
@@ -833,7 +939,7 @@ function frameLoop(now){const dt=Math.min((now-last)/1000,.05);last=now;update(d
     const s=c.vis*(c.sham?(cool>0?.55:1):(.45+.55*c.str)),f=1+Math.sin(time*17+c.ph)*.07+Math.sin(time*31+c.ph*2)*.04;
     c.flame.visible=c.glow.visible=c.vis>.03;c.flame.scale.set(.34*s*(2-f),.68*s*f,1);c.flame.material.rotation=c.lean+Math.sin(time*9+c.ph)*.05;
     c.glow.scale.setScalar(1.5*s*f);c.glow.material.opacity=.75*c.vis;if(on)lit+=c.sham?.6:1;};
-  candles.forEach((c,i)=>fl(c,i<level||state==='menu'));fl(sham,true);
+  if(hol==='chanukah'){candles.forEach((c,i)=>fl(c,i<level||state==='menu'));fl(sham,true);}else lit=renderSlots()+1;
   const lt=state==='lose'?.12:1;
   glowLight.intensity=lerp(glowLight.intensity,(.35+.2*lit)*lt*(1+Math.sin(time*23)*.04),.1);
   hemi.intensity=lerp(hemi.intensity,state==='lose'?.22:.55,.05);sun.intensity=lerp(sun.intensity,state==='lose'?.25:.75,.05);
@@ -854,28 +960,29 @@ function chips(row,n,label,get,set,dis){const el=$(row);el.innerHTML='';for(let 
   b.addEventListener('click',()=>{set(i);[].forEach.call(el.children,(c,j)=>c.classList.toggle('sel',j===get()));});el.appendChild(b);}}
 function buildCast(){$('cast').innerHTML=IMG.map((src,i)=>'<img src="'+src+'" alt="'+VT[i].name+'" class="'+(i<unlocked?'':'locked')+'">').join('');}
 function buildWorldRow(){buildCast();chips('worldRow',4,i=>(i+1)+'. '+WORLDS[i].name+'<small>'+(i<unlocked?(i===0?'מפריע אחד':(i+1)+' מפריעים'):'נעול: סיים את עולם '+i)+'</small>',()=>selWorld,i=>{selWorld=i;applyWorld(i);buildLvlRow();},i=>i>=unlocked);}
+function buildHolRow(){chips('holRow',4,i=>'<img src="'+HD[HOLS[i]].icon+'" alt="" onerror="this.remove()">'+HD[HOLS[i]].name,()=>HOLS.indexOf(hol),i=>{hol=HOLS[i];LS.set('shomer_hol',hol);applyHoliday();applyWorld(selWorld);buildWorldRow();buildLvlRow();showBest();});}
 chips('diffRow',4,i=>DIFF[i].n,()=>diff,i=>{diff=i;LS.set('shomer_diff',i);});
 function starsMap(){try{return JSON.parse(LS.get('shomer_stars','{}'))||{};}catch(e){return {};}}
 let lastStars=0;
 function miniStars(n){return '<span class="ms">'+[0,1,2].map(i=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</span>';}
-function buildLvlRow(){const sm=starsMap();chips('lvlRow',8,i=>String(i+1)+miniStars(sm[selWorld+'-'+(i+1)]||0),()=>startL-1,i=>{startL=i+1;});}
-function totalStars(){const sm=starsMap();return Object.keys(sm).reduce((a,k)=>a+sm[k],0);}
+function buildLvlRow(){const sm=starsMap();chips('lvlRow',8,i=>String(i+1)+miniStars(sm[SKEY(selWorld+'-'+(i+1))]||0),()=>startL-1,i=>{startL=i+1;});}
+function totalStars(){const sm=starsMap();return Object.keys(sm).filter(k=>hol==='chanukah'?k.indexOf(':')<0:k.indexOf(hol+':')===0).reduce((a,k)=>a+sm[k],0);}
 function board(){try{return JSON.parse(LS.get('shomer_board','[]'))||[];}catch(e){return [];}}
-function record(p){if(!p||p.rec||p.score<=0)return;p.rec=true;const b=board(),e={n:p.n,s:p.score,w:p.w+1,l:p.l,t:Date.now()};b.push(e);b.sort((a,c)=>c.s-a.s);const top=b.slice(0,10);LS.set('shomer_board',JSON.stringify(top));lastEntry=e.t;}
+function record(p){if(!p||p.rec||p.score<=0)return;p.rec=true;const b=board(),e={n:p.n,s:p.score,w:p.w+1,l:p.l,h:hol,t:Date.now()};b.push(e);b.sort((a,c)=>c.s-a.s);const top=b.slice(0,10);LS.set('shomer_board',JSON.stringify(top));lastEntry=e.t;}
 function showBoard(){const b=board();
-  $('lbBody').innerHTML=b.length?b.map((e,i)=>'<tr'+(e.t===lastEntry?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+esc(e.n)+'</td><td>'+e.s+'</td><td>עולם '+e.w+' · נר '+e.l+'</td></tr>').join(''):'<tr><td></td><td colspan="3">עוד אין שיאים. שחק ותיכנס לטבלה!</td></tr>';show('boardOv');}
+  $('lbBody').innerHTML=b.length?b.map((e,i)=>'<tr'+(e.t===lastEntry?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+esc(e.n)+'</td><td>'+e.s+'</td>'+'<td>'+(e.h&&HD[e.h]?HD[e.h].name+' · ':'')+'עולם '+e.w+' · '+(e.h&&e.h!=='chanukah'?'שלב':'נר')+' '+e.l+'</td></tr>').join(''):'<tr><td></td><td colspan="3">עוד אין שיאים. שחק ותיכנס לטבלה!</td></tr>';show('boardOv');}
 $('pname').value=LS.get('shomer_name','');$('pname').addEventListener('input',()=>LS.set('shomer_name',$('pname').value));
 $('boardBtn').addEventListener('click',showBoard);$('boardBack').addEventListener('click',()=>{showBest();show('menu');});
 buildLvlRow();
-buildWorldRow();showBest();
+applyHoliday();buildHolRow();buildWorldRow();showBest();
 candles.forEach(c=>{c.lit=true;});level=8;applyWorld(selWorld);
 requestAnimationFrame(frameLoop);
 
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function nextActive(){for(let k=1;k<=players.length;k++){const i=(turn+k)%players.length,p=players[i];if(!p.out&&!p.finished)return i;}return -1;}
 function nextLabel(){const p=PL();if(mode){const n=nextActive();return n<0?'לתוצאות':'התור של '+players[n].n;}
-  if(p.out||p.finished)return 'לסיכום';return state==='lose'?'נסה שוב':(level<8?'לנר הבא':'לעולם הבא');}
-function where(p){return p.finished?'סיים הכול':'עולם '+(p.w+1)+' · נר '+(p.l);}
+  if(p.out||p.finished)return 'לסיכום';return state==='lose'?'נסה שוב':(level<8?(HL().stage==='נר'?'לנר הבא':'לשלב הבא'):'לעולם הבא');}
+function where(p){return p.finished?'סיים הכול':'עולם '+(p.w+1)+' · '+HL().stage+' '+(p.l);}
 function afterLevel(){if(mode){const n=nextActive();if(n<0)showResults();else{turn=n;showTurn();}}else{const p=PL();if(p.out||p.finished)showResults();else go(p.w,p.l);}}
 function showTurn(){const p=PL();state='menu';musicOn=false;setWind(0);villains.concat(bosses.filter(Boolean)).forEach(v=>{v.g.position.set(0,-20,0);v.st='off';});roster=[];candles.forEach(c=>{c.lit=true;c.str=1;});level=8;applyWorld(p.w);
   $('turnT').textContent='התור של '+p.n;$('turnP').innerHTML=where(p)+' · <b>'+p.score+'</b> נקודות';
@@ -883,8 +990,8 @@ function showTurn(){const p=PL();state='menu';musicOn=false;setWind(0);villains.
   show('turnOv');}
 function rankPlayers(){return players.slice().sort((a,b)=>b.cleared-a.cleared||b.score-a.score);}
 function showResults(){state='menu';musicOn=false;setWind(0);players.forEach(record);const r=rankPlayers();
-  if(mode){$('resT').textContent='המנצח: '+r[0].n+'!';$('resP').innerHTML='מי שעבר הכי הרבה נרות מנצח. בתיקו מכריעות הנקודות.';}
-  else{$('resT').textContent=r[0].finished?'הצלת את החנוכייה!':'המשחק נגמר';$('resP').innerHTML='סך הכול <b>'+r[0].score+'</b> נקודות.';}
+  if(mode){$('resT').textContent='המנצח: '+r[0].n+'!';$('resP').innerHTML='מי שעבר הכי הרבה '+HL().stages+' מנצח. בתיקו מכריעות הנקודות.';}
+  else{$('resT').textContent=r[0].finished?HL().saved:'המשחק נגמר';$('resP').innerHTML='סך הכול <b>'+r[0].score+'</b> נקודות.';}
   $('resBody').innerHTML=r.map((q,i)=>'<tr'+(i===0?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+esc(q.n)+'</td><td>'+q.score+'</td><td>'+q.cleared+'</td><td>'+where(q)+'</td></tr>').join('');
   sfxWin();show('resOv');}
 function newPlayer(n){return {n:n,w:selWorld,l:startL,score:0,nextTurbo:100,lives:2,cleared:0,out:false,finished:false,rec:false,x2:0,sh:0,nextX2:250,nextSh:400,skill:0,proShown:false};}
