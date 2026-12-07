@@ -481,6 +481,8 @@ mesh(new T.CylinderGeometry(.62,.5,.06,28),std(0xffffff,{roughness:.3}),-2.9,.04
 
 /* ---------- villains ---------- */
 const VS=1.12,RED=new T.Color(0xff1e1e);const ARM_G=new T.CylinderGeometry(.06,.06,1,8);const UPV=new V3(0,1,0),av=new V3(),bv=new V3(),cv=new V3();
+let mugTex=null;function useMug(p){p.msp.material.map=mugTex;p.msp.material.needsUpdate=true;p.mug.children.forEach(c=>c.visible=c===p.msp);}
+new T.TextureLoader().load('img/mug.webp',t=>{t.encoding=T.sRGBEncoding;mugTex=t;villains.concat(bosses.filter(Boolean)).forEach(v=>useMug(v.p));},undefined,()=>{});
 function setArm(cyl,a,b){cv.copy(b).sub(a);const L=cv.length();cyl.position.copy(a).addScaledVector(cv,.5);cyl.quaternion.setFromUnitVectors(UPV,cv.normalize());cyl.scale.set(1,Math.max(.01,L),1);}
 function placeArms(v,tl,tr){const P=v.g.position,S=v.S;av.set(P.x-.55*S,P.y-.5*S,P.z+.25*S);bv.set(P.x+.55*S,P.y-.5*S,P.z+.25*S);v.p.handL.position.copy(tl);v.p.handR.position.copy(tr);setArm(v.p.armLc,av,tl);setArm(v.p.armRc,bv,tr);v.p.arms.visible=true;}
 function pickTarget(v){let best=-1,bd=1e9;for(let i=0;i<level;i++){const c=candles[i];if(!c.lit||roster.some(o=>o!==v&&o.tgt===i))continue;const d=Math.abs(c.x-v.g.position.x)+Math.abs((c.z||0)-v.g.position.z)*.3;if(d<bd){bd=d;best=i;}}return best;}const bombMat=new T.SpriteMaterial({transparent:true,depthWrite:false});let bombReady=false;
@@ -538,6 +540,7 @@ function makeVillain(ti,boss){
   const mug=new T.Group();mug.position.set(.72,-.55,.35);g.add(mug);p.mug=mug;mug.visible=false;
   mesh(new T.CylinderGeometry(.16,.13,.32,16),std(0xffffff,{roughness:.3}),0,0,0,mug);mesh(new T.CylinderGeometry(.14,.14,.02,16),std(0x6b3a1a,{roughness:.2}),0,.15,0,mug);
   const hd=mesh(new T.TorusGeometry(.08,.025,6,12),std(0xffffff),.17,0,0,mug);hd.rotation.y=Math.PI/2;mesh(new T.CylinderGeometry(.015,.015,.3,6),std(0xff5a7a),-.05,.25,0,mug).rotation.z=.3;
+  const msp=new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false}));msp.scale.set(.62,.62,1);msp.position.y=.04;msp.visible=false;mug.add(msp);p.msp=msp;if(mugTex)useMug(p);
   return {g,p,th,ti,S,red:0,ch:null,boss:!!boss,spots:boss?[9,10,11]:null,st:'off',t:0,spot:0,spot2:0,last:-1,from:new V3(),squash:0,hitsThis:0,hits:0,feint:false,dash:false,spin:1,puffT:0,C:null};
 }
 const villains=[];
@@ -823,7 +826,7 @@ function updateVillain(v,dt){
   else if(st==='laugh'){const p=Math.min(v.t/.35,1);P.lerpVectors(v.from,SPOTS[v.lspot].p,p);P.y+=Math.abs(Math.sin(v.t*13+v.ti))*.25*p;}
 
   /* face */
-  const s2=v.st,p=v.p;let cheek=1,hs=1;if(!((s2==='inhale'||s2==='blow')&&MODE()==='steal')&&s2!=='flee')p.arms.visible=false;if(MODE()==='spill'&&s2!=='inhale'&&s2!=='blow')p.mug.rotation.z=lerp(p.mug.rotation.z,0,.2);if(s2!=='inhale'&&s2!=='blow'&&s2!=='flee')v.tgt=null;
+  const s2=v.st,p=v.p;let cheek=1,hs=1;if(!((s2==='inhale'||s2==='blow')&&MODE()==='steal')&&s2!=='flee')p.arms.visible=false;if(MODE()==='spill'&&s2!=='inhale'&&s2!=='blow')p.mug.rotation.z=lerp(p.mug.rotation.z,0,.2);if(p.msp)p.msp.material.rotation=p.mug.rotation.z;if(s2!=='inhale'&&s2!=='blow'&&s2!=='flee')v.tgt=null;
   if(s2==='inhale'&&MODE()==='blow'){const q=v.t/C.inhale;cheek=1+q*1.15;hs=1+q*.2;}
   if(s2==='blow'&&MODE()==='blow')cheek=.75+Math.sin(time*45)*.08;
   p.chL.scale.setScalar(cheek);p.chR.scale.setScalar(cheek);
