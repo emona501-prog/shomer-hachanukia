@@ -462,7 +462,7 @@ function slotSet(h){const g=new T.Group();scene.add(g);g.visible=false;slotG[h]=
     S.s.push({g,pud,sp,ring});});
 })();
 const CLEAN=new T.Color(0xd8dce8),DIRTY=new T.Color(0x7a5230);
-['tubishvat','purim','sukkot'].forEach(h=>{slotG[h].s.forEach((o,i)=>{const src='img/item-'+h+'-'+(i%4+1)+'.webp';new T.TextureLoader().load(src,t=>{if(!t.image||!t.image.width)return;t.encoding=T.sRGBEncoding;
+['tubishvat','purim','sukkot'].forEach(h=>{slotG[h].s.forEach((o,i)=>{const src='img/item-'+h+'-'+(i%(h==='sukkot'?5:4)+1)+'.webp';new T.TextureLoader().load(src,t=>{if(!t.image||!t.image.width)return;t.encoding=T.sRGBEncoding;
   const sp=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true}));sp.scale.set(.62,.62,1);sp.position.y=.2;o.inner.children.forEach(c=>c.visible=false);o.inner.add(sp);o.fr=[];},undefined,()=>{});});});
 function renderSlots(){const S=slotG[hol].s;let lit=0;
   S.forEach((o,i)=>{const c=candles[i],act=i<NI()||state==='menu',on=act&&c.lit?1:0;c.vis=lerp(c.vis,on,.2);
@@ -806,8 +806,11 @@ function paintRoom(x,w,h,d){const HZ=h*.74,F=w/640;const pr=(d.props||[]).map(p=
   if(d.night){x.fillStyle='rgba(10,10,40,.25)';x.fillRect(0,0,w,h);}}
 const bgCache={};let bgKey='';
 function setStage(L){if(hol==='chanukah'){bgPlane.visible=false;return;}const d=stageDef(L),k=hol+L;bgKey=k;
-  if(!bgCache[k]){bgCache[k]=canvasTex(640,960,(x,w,hh)=>paintRoom(x,w,hh,d));const idx=((L-1)%ST[hol].length)+1;new T.TextureLoader().load('img/bg-'+hol+'-'+idx+'.webp',t=>{t.encoding=T.sRGBEncoding;bgCache[k]=t;if(bgKey===k)showBg(t);},undefined,()=>{});}
-  showBg(bgCache[k]);floorMat.map=floorTex[d.floor]||floorTex.wood;floorMat.needsUpdate=true;floorMat.shininess=(d.floor==='tiles'||d.floor==='bluetiles')?60:20;}
+  if(!bgCache[k]){bgCache[k]=canvasTex(640,960,(x,w,hh)=>paintRoom(x,w,hh,d));const idx=((L-1)%ST[hol].length)+1;new T.TextureLoader().load('img/bg-'+hol+'-'+idx+'.webp',t=>{t.encoding=T.sRGBEncoding;t.floorTex=floorFromImg(t.image);bgCache[k]=t;if(bgKey===k){showBg(t);applyFloor(t,d);}},undefined,()=>{});}
+  showBg(bgCache[k]);applyFloor(bgCache[k],d);}
+function floorFromImg(im){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');const sy=im.height*.78,sh=im.height*.2;
+  x.drawImage(im,im.width*.15,sy,im.width*.7,sh,0,0,256,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.repeat.set(3,2);return t;}
+function applyFloor(t,d){floorMat.map=t.floorTex||floorTex[d.floor]||floorTex.wood;floorMat.needsUpdate=true;floorMat.shininess=t.floorTex?15:(d.floor==='tiles'||d.floor==='bluetiles')?60:20;}
 function showBg(t){bgMat.map=t;bgMat.needsUpdate=true;const im=t.image,a=im&&im.width?im.height/im.width:1.5,Hd=16,Wd=Math.max(10.8,Hd/a);bgPlane.scale.set(Wd,Hd,1);bgPlane.position.set(0,FLOOR_Y-1.2+Hd/2,-4.9);bgPlane.visible=true;}
 const MODE=()=>HD[hol].mode;
 const HOLS=Object.keys(HD);let hol=LS.get('shomer_hol','chanukah');if(!HD[hol])hol='chanukah';const HL=()=>HD[hol];
@@ -851,7 +854,7 @@ function banner(txt,ms,cls){const b=$('banner');b.textContent=txt;b.className='o
 function bubble(pos,txt,cls){tv2.copy(pos).project(camera);const d=document.createElement('div');d.className='bub'+(cls?' '+cls:'');d.textContent=txt;
   d.style.left=clamp((tv2.x*.5+.5)*W,60,W-60)+'px';d.style.top=clamp((-tv2.y*.5+.5)*H,70,H-20)+'px';if(cls!=='pts')d.style.rotate=rnd(-10,10)+'deg';$('bubbles').appendChild(d);setTimeout(()=>d.remove(),950);}
 function hud(){$('lvl').innerHTML=STG(level-1)+'<small>'+(mode&&PL()?PL().n+' · ':'')+'עולם '+(world+1)+' · '+(hol==='chanukah'?WORLDS[world].name:stageDef(level).name)+'</small>';$('hearts').innerHTML=heartsHTML(lives);if(isBoss){$('cnt').textContent='חיים של '+VT[world].name+' הענק: '+(need-hits);$('bar').style.width=(100*(need-hits)/need)+'%';}else{$('cnt').textContent=hits+' מתוך '+need;$('bar').style.width=(100*hits/need)+'%';}
-  const m=$('mt');m.textContent=HL().res;const nn=MODE()==='blow'?matchMax:NI();for(let i=0;i<nn;i++){const e=document.createElement('img');e.onerror=function(){this.onerror=null;this.src='img/heart.webp';};e.src='img/res-'+hol+'.webp';e.alt='';if(nn>8){e.style.width=e.style.height=(nn>12?11:13)+'px';}if(MODE()==='blow'?i>=matches:!candles[i].lit)e.className='used';m.appendChild(e);}
+  const m=$('mt');m.textContent=HL().res;const nn=MODE()==='blow'?matchMax:NI();for(let i=0;i<nn;i++){const e=document.createElement('img');e.onerror=function(){this.onerror=null;this.src='img/heart.webp';};e.src='img/res-'+hol+'.webp';e.alt='';if(nn>8){e.style.width=e.style.height=(nn>12?10:13)+'px';}if(MODE()==='blow'?i>=matches:!candles[i].lit)e.className='used';m.appendChild(e);}
   $('score').textContent=score;}
 function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').innerHTML='<img src="img/turbo.webp" alt="">טורבו '+Math.ceil(turboT);$('pFreeze').className='pill'+(freezeT>0?' on':'');$('pFreeze').innerHTML='<img src="img/freeze.webp" alt="">הקפאה '+Math.ceil(freezeT);
   $('pSp').className='pill'+(spongeT>0?' on':'');$('pSp').textContent='ספוג '+Math.ceil(spongeT);$('spCur').style.display=spongeT>0?'block':'none';
@@ -1085,7 +1088,7 @@ function update(dt){
   if(state==='intro'){
     introT+=dt;const ISP=Math.min(.22,1.6/NI()),n=Math.floor((introT-.55)/ISP);
     while(introLit<NI()&&introLit<=n){const c=candles[introLit++];c.lit=true;c.str=1;sfxLight();}
-    if(introLit>=NI()&&introT>.55+NI()*ISP+.7){state='play';active().forEach((v,i)=>{vSet(v,'hidden');v.t=v.boss?v.C.hide-.1:v.C.hide-.25-(i+(isBoss?1:0))*.9;});sfxLaugh(1);
+    if(introLit>=NI()&&introT>.55+NI()*ISP+.7){state='play';hud();active().forEach((v,i)=>{vSet(v,'hidden');v.t=v.boss?v.C.hide-.1:v.C.hide-.25-(i+(isBoss?1:0))*.9;});sfxLaugh(1);
       {const p=PL();if(chOn()&&!p.proShown){p.proShown=true;setTimeout(()=>{if(state==='play')banner(p.skill>=2&&level<5?'אתה אלוף! מתחילים אתגרים':'אתגרי אלופים מתחילים!',1500);},1600);}}
       if(isBoss){banner(VT[world].name+' הענק!',1500);sfxLaugh(.55);popImg(IMG[world]);}else {banner(level===1&&world>0?'מצטרף: '+VT[world].name+'!':need+' מכות בראש!',1300);if(level===1&&world>0)popImg(IMG[world]);}}
   }else if(state==='play'){
