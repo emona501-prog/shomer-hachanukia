@@ -1439,7 +1439,7 @@ const LMODES=['כל אחד לעצמו','קבוצות','כולם ביחד'],TEAMS
 const ACTS={fog:{n:'ערפל',d:'מסתיר את המסך',a:1},minis:{n:'מפריעונים',d:'גל מפריעונים',a:1},extra:{n:'מפריע נוסף',d:'עוד מפריע ל־15 שניות',a:1},red:{n:'מפריע אדום',d:'אל תיגע בו!',a:1},lock:{n:'הקפאת פטיש',d:'3 שניות בלי מכות',a:1},flip:{n:'מסך הפוך',d:'5 שניות הפוך',a:1},steal:{n:'גניבה',d:'לוקח 50 נקודות',a:1},
   heart:{n:'לב',d:'עוד חיים לחבר',a:0},shield:{n:'מגן',d:'5 שניות מוגן',a:0},turbo:{n:'טורבו',d:'5 פטישים',a:0}};
 function setPath(path,val){const ps=path.split('/').filter(Boolean);if(!ps.length){LIVE.room=val||{};return;}let c=LIVE.room;for(let i=0;i<ps.length-1;i++){if(typeof c[ps[i]]!=='object'||!c[ps[i]])c[ps[i]]={};c=c[ps[i]];}if(val===null)delete c[ps[ps.length-1]];else c[ps[ps.length-1]]=val;}
-function livePlayers(){const P=LIVE.room.p||{},now=Date.now();return Object.keys(P).map(k=>Object.assign({k,gone:now-(P[k].ts||0)>20000},P[k])).filter(x=>x&&x.n);}
+function livePlayers(){const P=LIVE.room.p||{},now=Date.now();return Object.keys(P).map(k=>Object.assign({k,gone:k!==pid&&now-(P[k].ts||0)>90000},P[k])).filter(x=>x&&x.n&&(x.k===pid||now-(x.ts||0)<300000));}
 function lMode(){return +((LIVE.room.meta||{}).m)||0;}
 function effHost(){const m=LIVE.room.meta||{},act=livePlayers().filter(x=>!x.gone).sort((a,b)=>(a.j||0)-(b.j||0));if(act.some(x=>x.k===m.host))return m.host;return act[0]?act[0].k:m.host;}
 function myTeam(){const me=(LIVE.room.p||{})[pid];return me?(+me.tm||0):0;}
@@ -1455,7 +1455,7 @@ async function liveOpen(code,create,resume){if(!NET){toast('אין חיבור ל
   try{const path='challenges/R'+code;let r=await dbGet(path);
     if(create){r={meta:{host:pid,h:hol,d:diff,m:0,go:0,t:Date.now()}};await dbSet(path,r);}
     else{if(!r||!r.meta||Date.now()-(r.meta.t||0)>6*3600e3){if(resume)LS.set('shomer_live','');else toast('לא מצאתי חדר עם הקוד הזה');return;}
-      const act=Object.keys(r.p||{}).filter(k=>k!==pid&&Date.now()-(r.p[k].ts||0)<20000);if(act.length>=6&&!(r.p||{})[pid]){toast('החדר מלא (6 שחקנים)');return;}}
+      const act=Object.keys(r.p||{}).filter(k=>k!==pid&&Date.now()-(r.p[k].ts||0)<90000);if(act.length>=6&&!(r.p||{})[pid]){toast('החדר מלא (6 שחקנים)');return;}}
     const prev=(r.p||{})[pid];
     LIVE.code=code;LIVE.room=r;LIVE.done=false;LIVE.joinT=Date.now();LIVE.seen={};LIVE.pend=[];LIVE.seenGo=(r.meta&&r.meta.go)||0;LIVE.unread=0;LIVE.ch=0;LIVE.tgt='all';
     LIVE.keep=prev?{s:+prev.s||0,lv:+prev.lv||0}:null;
@@ -1538,7 +1538,7 @@ function liveRender(){const on=!!LIVE.code,ps=livePlayers().sort((a,b)=>(b.s||0)
       else won=ps[0]&&ps[0].k===pid&&(+ps[0].s||0)>0;
       if(won){stat('lw',1);if(team)stat('tw',1);}}}
   $('lvT').textContent=title;$('lvCodeT').textContent='קוד החדר: '+LIVE.code;
-  $('lvP').textContent=res?'':holName(m.h)+' · רמת '+(DIFF[m.d]||DIFF[1]).n+((m.go?m.tm:(host?tmrSec:0))?' · טיימר '+(m.go?m.tm:tmrSec)+' שנ׳':'')+' · '+LMODES[lm]+' · '+act.length+' שחקנים'+(host?(act.length<2?'. חכה שחבר יצטרף':(lm===1?'. לחץ על שחקן כדי להעביר קבוצה':'')):'. המארח יתחיל את המשחק');
+  $('lvP').textContent=res?'':holName(m.h)+' · רמת '+(DIFF[m.d]||DIFF[1]).n+((m.go?m.tm:(host?tmrSec:0))?' · טיימר '+(m.go?m.tm:tmrSec)+' שנ׳':'')+' · '+LMODES[lm]+' · '+act.length+' שחקנים'+(host?(act.length<2?'. כפתור "התחל משחק" יופיע כאן ברגע שעוד שחקן יתחבר':(lm===1?'. לחץ על שחקן כדי להעביר קבוצה':'')):'. המארח יתחיל את המשחק');
   $('lvModes').style.display=host&&!res?'':'none';if(host&&!res&&$('lvModes')._m!==lm){$('lvModes')._m=lm;chips('lvModes',3,i=>LMODES[i],()=>lm,i=>{dbSet(RB()+'/meta',{m:i},'PATCH').catch(()=>{});});}
   const ch=setH($('lvBody'),ps.map((x,i)=>'<tr data-k="'+esc(x.k)+'"'+(x.k===pid?' class="me"':'')+'><td>'+(i+1)+'</td><td><img class="av" src="'+avSrc(pics[x.k])+'" alt=""'+(lm===1?' style="border-color:'+TCOL[+x.tm||0]+'"':'')+'>'+esc(x.n)+(effHost()===x.k?' (מארח)':'')+(lm===1?' · <b style="color:'+TCOL[+x.tm||0]+'">'+TEAMS[+x.tm||0]+'</b>':'')+'</td><td>'+(res||x.st!=='lobby'?(+x.s||0):'')+'</td><td>'+(x.gone?'התנתק':x.st==='play'?'משחק':x.st==='out'?'סיים':'מוכן')+'</td></tr>').join(''));
   if(ch&&host&&lm===1&&!res)$('lvBody').querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.k,x=(LIVE.room.p||{})[k];if(x)dbSet(RB()+'/p/'+k,{tm:1-(+x.tm||0)},'PATCH').catch(()=>{});});
@@ -1656,7 +1656,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='4.2.2',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='4.2.3',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
