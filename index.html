@@ -185,7 +185,7 @@ td .hearts svg{width:14px;height:14px}
 .nameRow input:focus{outline:none;border-color:var(--gold)}
 .menuBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #liveBar{position:fixed;left:6px;top:calc(150px + env(safe-area-inset-top));display:none;flex-direction:column;gap:5px;z-index:6;pointer-events:none}
-#liveBar .lr{display:flex;align-items:center;gap:4px;background:#0b0f2acc;border:1px solid #ffc83d66;border-radius:999px;padding:2px 8px 2px 2px;font-weight:800;font-size:13px;color:var(--cream)}
+#liveBar .lr{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:4px;background:#0b0f2acc;border:1px solid #ffc83d66;border-radius:999px;padding:2px 8px 2px 2px;font-weight:800;font-size:13px;color:var(--cream)}
 #liveBar .lr.lead{border:2px solid var(--gold);background:#3a2a00dd}#liveBar .lr.out{opacity:.45}#liveBar .lr img.av{width:26px;height:26px;margin:0}#liveBar .lr img.h{width:12px;height:12px}
 #lockO{position:fixed;inset:0;display:none;z-index:7;pointer-events:none;background:radial-gradient(circle,#bfe6ff00 40%,#8fd0ffaa);align-items:flex-end;justify-content:center;padding-bottom:30%}#lockO.on{display:flex}#lockO span{font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 6px #0369}
 #actBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));display:none;z-index:39;border:3px solid #7a6a9a;background:#1a1440dd;color:#cfc6e6;border-radius:999px;padding:10px 20px;font-weight:900;font-size:17px}
@@ -196,6 +196,8 @@ td .hearts svg{width:14px;height:14px}
 #actL{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#actL button{display:flex;flex-direction:column;align-items:center;padding:10px 6px}#actL button small{font-weight:400;color:var(--cream);font-size:12px}#actL button:disabled{opacity:.4}
 #tmr{position:fixed;left:50%;transform:translateX(-50%);top:calc(118px + env(safe-area-inset-top));display:none;z-index:6;pointer-events:none;font-weight:900;font-size:22px;color:var(--cream);background:#0b0f2acc;border:2px solid var(--gold);border-radius:999px;padding:2px 14px}#tmr.low{color:#fff;background:#d63a1ecc;border-color:#ff6a55;animation:fz .4s infinite alternate}
 #cdO{position:fixed;inset:0;display:none;z-index:70;background:#0b0f2ae6;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--cream);text-align:center;padding:20px}#cdO.on{display:flex}#cdW{font-size:24px;font-weight:800;color:var(--gold)}#cdN{font-size:140px;font-weight:900;line-height:1;color:#fff;text-shadow:0 6px 0 #d6541e,0 0 40px #ffc83d88;animation:fz .5s infinite alternate}
+#pInfo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,22em);display:none;z-index:80;flex-direction:column;align-items:center;gap:6px;background:#0b0f2af7;border:2px solid var(--gold);border-radius:20px;padding:14px;color:var(--cream)}#pInfo.on{display:flex}#pInfo img.av{width:70px;height:70px;margin:0}#pInfo #piN{color:var(--gold);font-size:20px}#pInfo td{padding:3px 8px}#pInfo button{border:2px solid var(--gold);background:var(--gold);color:#1a1440;border-radius:999px;padding:7px 22px;font-weight:800}
+#backBtn{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(150px + env(safe-area-inset-bottom));display:none;z-index:90;border:2px solid var(--gold);background:#0b0f2add;color:var(--gold);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
 #fog{position:fixed;inset:0;display:none;z-index:7;pointer-events:none;background:radial-gradient(circle at 50% 45%,#dfe6f2ee,#aab4c8f5);align-items:center;justify-content:center}#fog.on{display:flex;animation:fg 4.2s forwards}#fog span{font-size:40px;font-weight:900;color:#3a4460}@keyframes fg{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 #chatBtn{position:fixed;right:6px;top:calc(150px + env(safe-area-inset-top));display:none;z-index:39;border:2px solid var(--gold);background:#0b0f2add;color:var(--gold);border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
 #chatBtn.new{background:var(--gold);color:#1a1440}
@@ -212,6 +214,7 @@ td .hearts svg{width:14px;height:14px}
 #invPop{position:fixed;left:8px;right:8px;top:calc(10px + env(safe-area-inset-top));display:none;z-index:60;background:#0b0f2af5;border:2px solid var(--gold);border-radius:18px;padding:10px;gap:8px;align-items:center;color:var(--cream)}#invPop.on{display:flex}#invPop>div{flex:1;text-align:right}#invPop button{border:2px solid var(--gold);background:var(--gold);color:#1a1440;border-radius:999px;padding:7px 12px;font-weight:800}#invPop #ivNo{background:transparent;color:var(--gold)}
 #chatL .m .mute{margin-inline-start:auto;font-size:11px;padding:2px 8px;opacity:.7}
 img.av.hudAv{width:40px;height:40px;float:right;margin:2px 0 0 8px}
+.plc{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-weight:900;color:#1a1440}.plc.p1{background:linear-gradient(#ffe27a,#e0a800);box-shadow:0 0 10px #ffd24a}.plc.p2{background:linear-gradient(#f2f2f2,#a9b0bb)}.plc.p3{background:linear-gradient(#f0b27a,#b5651d)}
 img.av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);vertical-align:middle;background:#2a3166;margin-inline-end:6px}
 .chal{width:100%;max-width:26em;border:1px solid #ffc83d55;border-radius:14px;padding:10px;margin:6px 0;text-align:right}
 table.lb{border-collapse:collapse;width:100%;max-width:26em;font-size:16px}
@@ -308,6 +311,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   <button class="btn" id="boardBack">חזרה</button>
 </div>
 <div class="ov" id="liveOv">
+  <img id="lvTro" src="img/trophy.webp" alt="" style="display:none;width:90px;height:90px;object-fit:contain">
   <h2 id="lvT">משחק חי עם חברים</h2>
   <div id="lvA" style="display:flex;flex-direction:column;gap:12px;align-items:center;width:100%">
     <p>עד 6 שחקנים משחקים באותו רגע, כל אחד בטלפון שלו. רואים את הניקוד של כולם, ושולחים הפרעות אחד לשני.</p>
@@ -318,6 +322,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
     <div class="brand" id="lvCodeT"></div>
     <p id="lvP"></p>
     <div class="row" id="lvModes" style="grid-template-columns:repeat(3,1fr);display:none"></div>
+    <p class="small" id="lvModeD" style="display:none;margin:0;opacity:.9;max-width:26em"></p>
     <table class="lb"><tbody id="lvBody"></tbody></table>
     <button class="btn" id="lvGo">התחל משחק</button>
     <button class="btn2" id="lvInv">הזמן חברים</button>
@@ -326,7 +331,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   </div>
   <button class="btn2" id="lvExit">יציאה</button>
 </div>
-<div id="cdO"><div id="cdW"></div><div id="cdN">10</div></div><div id="liveBar"></div><div id="tmr"></div><div id="lockO"><span>הפטיש קפוא!</span></div><button id="actBtn" type="button">פעולה (0)</button>
+<div id="cdO"><div id="cdW"></div><div id="cdN">10</div></div><div id="liveBar"></div><div id="pInfo"><img class="av" id="piAv" alt=""><b id="piN"></b><table class="lb"><tbody id="piL"></tbody></table><button id="piX" type="button">סגור</button></div><button id="backBtn" type="button">חזרה</button><div id="tmr"></div><div id="lockO"><span>הפטיש קפוא!</span></div><button id="actBtn" type="button">פעולה (0)</button>
 <div id="actP"><div id="chatHd"><b>פעולות</b><button id="actX" type="button">סגור</button></div><div id="actH" class="small"></div><div id="actT"></div><div id="actL"></div></div><div id="fog"><span>ערפל!</span></div><div id="chatPop"></div>
 <button id="chatBtn" type="button">צ׳אט</button>
 <div id="chatP"><div id="chatHd"><b>צ׳אט החדר</b><button id="chatX" type="button">סגור</button></div><div id="chatL"></div><div id="chatQ"></div><div id="chatK"></div>
@@ -963,7 +968,7 @@ function pills(){$('pTurbo').className='pill'+(turboT>0?' on':'');$('pTurbo').in
   $('pX2').className='pill'+(x2T>0?' on':'');$('pX2').textContent='פטיש כפול '+Math.ceil(x2T);$('pSh').className='pill'+(shieldT>0?' on':'');$('pSh').textContent='מגן '+Math.ceil(shieldT);
   $('frost').classList.toggle('on',freezeT>0);$('turboGlow').classList.toggle('on',turboT>0&&freezeT<=0);}
 const OVS=['menu','winOv','loseOv','finalOv','boardOv','turnOv','resOv','updOv','chalOv','liveOv','achOv','frOv'];
-function show(id){OVS.forEach(o=>$(o).classList.toggle('on',o===id));const play=!id;$('hud').style.display=play?'flex':'none';$('hud2').style.display=play?'flex':'none';$('lifes').style.display=play?'flex':'none';if(!play)$('hint').style.display='none';}
+function show(id){OVS.forEach(o=>$(o).classList.toggle('on',o===id));$('backBtn').style.display=id==='menu'?'none':'block';$('backBtn')._arm=0;const play=!id;$('hud').style.display=play?'flex':'none';$('hud2').style.display=play?'flex':'none';$('lifes').style.display=play?'flex':'none';if(!play)$('hint').style.display='none';}
 function showBest(){const b=+LS.get('shomer_best',0)||0,st=typeof totalStars==='function'?totalStars():0;$('best').textContent=(b?'השיא שלך: '+b+' נקודות':'')+(st?' · כוכבים: '+st+' מתוך 96':'');}
 
 function startLevel(wi,L,fresh){
@@ -1168,12 +1173,13 @@ function raidStep(v,dt,P){if(freezeT>0)return;const K=crTimes(v);
     if(Math.random()<.45)bubble(P,pick(HL().happy),'evil');
     v.n++;if(Math.random()<K.leave||v.n>=K.max){v.from.copy(P);vSet(v,'duck');}else crNext(v);}}
 function crMiniMat(){const c=1+Math.floor(Math.random()*4),k='m'+hol+c;if(!crMiniMat[k]){const m=new T.SpriteMaterial({transparent:true,depthWrite:false});crMiniMat[k]=m;}const m=crMiniMat[k];if(!m.map){const t=crTx(hol,c,2);if(t){m.map=t;m.needsUpdate=true;}}return m.map?m:null;}
+function HITP(){return Math.round(10*(1+.25*diff)*(1+.08*(level-1)+.15*world));}
 function hittable(v){if(v.st==='raid')return v.g.visible;return v.g.visible&&['rise','dash','idle','taunt','inhale','blow','stun','bomb','rage','flee','fury'].indexOf(v.st)>=0;}
 function hitVillain(v){
   const frozen=freezeT>0;if(v.st==='raid'){v.rp=(v.rp||new V3()).copy(v.g.position);v.wasRaid=true;}
   if(v.st==='stun'&&v.hitsThis>=G.mh&&!frozen)return;
   v.red=0;const amt=(turboT>0?5:1)*(x2T>0?2:1),counts=!isBoss||v.boss;
-  if(counts)hits=Math.min(need,hits+amt);v.hits+=amt;v.hitsThis++;score+=10;
+  if(counts)hits=Math.min(need,hits+amt);v.hits+=amt;v.hitsThis++;score+=HITP();
   if(v.boss){$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');}
   if(v.st==='dash')v.spot=v.last=v.spot2;
   if(v.st==='flee'&&v.carry){const c=v.carry;c.thief=null;c.lit=true;c.str=1;c.vis=.3;outs=Math.max(0,outs-1);v.carry=null;tv.copy(v.g.position);bubble(tv,'הוחזר!','pts');tone('triangle',660,1320,.15,.2);v.g.position.copy(SPOTS[v.spot].p);hud();}
@@ -1181,7 +1187,7 @@ function hitVillain(v){
   if(v.st==='fury'&&furyHit(v,amt)){v.squash=1;}else if(v.boss&&v.st!=='stun'&&(v.bh=(v.bh||0)+amt)<(v.bk||(v.bk=[7,9,11,13][diff]))){v.squash=.55;v.choke=.3;v.g.position.x+=(Math.random()-.5)*.25;if(v.bh===1||Math.random()<.25){tv.copy(v.g.position);tv.y+=1.6*v.S/VS;bubble(tv,pick(['זה הכול?','לא כואב לי!','חה! עוד!','דגדוג!','אני לא זז!']),'evil');}}else{if(v.boss){v.bh=0;v.bk=[7,9,11,13][diff]+Math.floor(Math.random()*3);tv.copy(v.g.position);tv.y+=1.6*v.S/VS;bubble(tv,'אוףףף! זז מפה!','evil');}vSet(v,'stun');v.squash=1;}shake=turboT>0?.45:.3;
   sfxBonk();sfxOuch(v.th.pitch*(v.boss?.68:1)*rnd(.92,1.1)+hits/need*.2);if(turboT>0){tone('square',180,90,.15,.25,.05);sfxBonk();}
   tv.copy(v.g.position);tv.y+=.9*v.S/VS;bubble(tv,pick(v.th.ouch));
-  tv2.copy(v.g.position);tv2.y+=.2;tv2.x+=.7;bubble(tv2,'+10'+(turboT>0?' ×5':'')+(x2T>0?' ×2':''),'pts');
+  tv2.copy(v.g.position);tv2.y+=.2;tv2.x+=.7;bubble(tv2,'+'+HITP()+(turboT>0?' ×5':'')+(x2T>0?' ×2':''),'pts');
   burst(tv,turboT>0?16:8,[0xffe14a,0xffffff,0xff9a3d],0);
   const side=v.g.position.x>0?-1:1,k=v.S/VS;
   const n=turboT>0?5:1;
@@ -1436,6 +1442,7 @@ $('chGo').addEventListener('click',()=>{const c=activeChal;if(c&&HD[c.h]){hol=c.
 // ---------- live rooms: up to 6 players, rivals / teams / together, attacks & help, chat ----------
 const LIVE={code:'',room:{},es:null,phase:'idle',seenGo:0,done:false,joinT:0,seen:{},pend:[],unread:0,ch:0,nextCh:150,keep:null,lockUntil:0,flipUntil:0,tgt:'all'};
 const RB=()=>'challenges/R'+LIVE.code;
+const LMODED=['כל אחד משחק לבד ומתחרה בכולם. מי שצובר הכי הרבה נקודות מנצח, ואפשר לשלוח הפרעות לכל היריבים.','מתחלקים לשתי קבוצות: הכחולים נגד האדומים. הנקודות של כל הקבוצה מתחברות, שולחים הפרעות ליריבים ועזרה (לב, מגן, טורבו) לחברים לקבוצה.','כולם באותה קבוצה מול יעד נקודות משותף. אין יריבים: עוזרים אחד לשני ומנצחים או מפסידים ביחד.'];
 const LMODES=['כל אחד לעצמו','קבוצות','כולם ביחד'],TEAMS=['הכחולים','האדומים'],TCOL=['#5aa8ff','#ff6a55'];
 const ACTS={fog:{n:'ערפל',d:'מסתיר את המסך',a:1},minis:{n:'מפריעונים',d:'גל מפריעונים',a:1},extra:{n:'מפריע נוסף',d:'עוד מפריע ל־15 שניות',a:1},red:{n:'מפריע אדום',d:'אל תיגע בו!',a:1},lock:{n:'הקפאת פטיש',d:'3 שניות בלי מכות',a:1},flip:{n:'מסך הפוך',d:'5 שניות הפוך',a:1},steal:{n:'גניבה',d:'לוקח 50 נקודות',a:1},
   heart:{n:'לב',d:'עוד חיים לחבר',a:0},shield:{n:'מגן',d:'5 שניות מוגן',a:0},turbo:{n:'טורבו',d:'5 פטישים',a:0}};
@@ -1448,7 +1455,7 @@ function isMate(x){const m=lMode();return x.k!==pid&&(m===2||(m===1&&(+x.tm||0)=
 function isRival(x){const m=lMode();return x.k!==pid&&(m===0||(m===1&&(+x.tm||0)!==myTeam()));}
 function liveMe(){const p=players[0],playing=LIVE.phase==='play'&&!LIVE.done,k=LIVE.keep;
   let s=0,lv=2;if(playing){s=score;lv=lives;}else if(LIVE.phase==='res'){s=p?p.score:(k?k.s:0);lv=p?p.lives:(k?k.lv:0);}
-  return {n:myName(),s,lv,st:playing?'play':LIVE.phase==='lobby'?'lobby':'out',ts:Date.now()};}
+  return {n:myName(),s,lv,st:playing?'play':LIVE.phase==='lobby'?'lobby':'out',h:hol,d:diff,w:world,l:level,ts:Date.now()};}
 function liveStream(){if(LIVE.es)LIVE.es.close();const es=LIVE.es=new EventSource(dbu(RB()));
   const on=e=>{try{const d=JSON.parse(e.data);if(e.type==='put')setPath(d.path,d.data);else Object.keys(d.data||{}).forEach(k=>setPath(d.path+'/'+k,d.data[k]));liveChanged();}catch(_){}};
   es.addEventListener('put',on);es.addEventListener('patch',on);}
@@ -1512,11 +1519,25 @@ function liveHit(x){if(LIVE.phase!=='play'||LIVE.done||state!=='play'&&state!=='
 function liveTick(){if(!LIVE.code)return;const p=players[0],now=Date.now();
   if(LIVE.lockUntil&&now>LIVE.lockUntil){LIVE.lockUntil=0;$('lockO').classList.remove('on');}
   if(LIVE.phase==='play'&&!LIVE.done){
-    if(p&&(p.out||p.finished)){LIVE.done=true;$('actP').classList.remove('on');$('retryBtn').style.display='none';setTimeout(()=>{if(LIVE.code&&LIVE.phase==='play'){LIVE.phase='res';$('retryBtn').style.display='';show('liveOv');liveRender();}},2800);}
+    if(p&&(p.out||p.finished)){LIVE.done=true;$('actP').classList.remove('on');$('retryBtn').style.display='none';setTimeout(()=>{if(LIVE.code&&LIVE.done&&LIVE.phase!=='lobby'){LIVE.phase='res';$('retryBtn').style.display='';show('liveOv');liveRender();}},2800);}
     else if(state==='play'){if(score>=LIVE.nextCh){LIVE.nextCh+=500;gainCh('500 נקודות! קיבלת הפרעה לשלוח ליריב');}
       if(LIVE.pend.length&&swarmT<=0){const n=LIVE.pend.shift();split(null,true,12+2*diff);banner(n+' שלח לך מפריעונים!',1800);}}}
+  if(LIVE.phase==='res'&&LIVE.done&&($('loseOv').classList.contains('on')||$('winOv').classList.contains('on')||$('finalOv').classList.contains('on'))){LIVE.ovT=(LIVE.ovT||0)+1;if(LIVE.ovT>=3){LIVE.ovT=0;$('retryBtn').style.display='';show('liveOv');}}else LIVE.ovT=0;
   dbSet(RB()+'/p/'+pid,liveMe(),'PATCH').catch(()=>{});liveRender();}
 setInterval(liveTick,1000);
+function pInfo(k){const x=(LIVE.room.p||{})[k];if(!x)return;const pics=LIVE.room.pic||{},lm=lMode();
+  const st=x.st==='play'?'משחק עכשיו':x.st==='out'?'סיים':'בחדר, מוכן';
+  $('piAv').src=avSrc(pics[k]);$('piN').textContent=String(x.n||'שחקן').slice(0,20);
+  $('piL').innerHTML=[['מצב',st],['חג',holName(x.h)||'-'],['רמת קושי',(DIFF[+x.d]||DIFF[1]).n],['עולם',x.w!=null?(+x.w+1)+(WORLDS[+x.w]?' · '+WORLDS[+x.w].name:''):'-'],['שלב',x.l?STG(+x.l-1):'-'],['נקודות',(+x.s||0).toLocaleString()],['לבבות',+x.lv||0]].concat(lm===1?[['קבוצה',TEAMS[+x.tm||0]]]:[]).map(r=>'<tr><td>'+r[0]+'</td><td><b>'+esc(String(r[1]))+'</b></td></tr>').join('');
+  $('pInfo').classList.add('on');}
+$('liveBar').addEventListener('click',e=>{const el=e.target.closest('.lr[data-k]');if(el)pInfo(el.dataset.k);});
+$('lvBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]');if(tr&&e.target.closest('img.av'))pInfo(tr.dataset.k);});
+$('backBtn').addEventListener('click',()=>{const on=OVS.find(o=>$(o).classList.contains('on'));$('pInfo').classList.remove('on');
+  if(on==='frOv'){show('liveOv');liveRender();return;}
+  if(on==='liveOv'){$('lvExit').click();return;}
+  if(!on||on==='winOv'||on==='loseOv'||on==='turnOv'){const b=$('backBtn');if(state==='play'&&!(b._arm&&Date.now()-b._arm<2500)){b._arm=Date.now();toast('לחץ שוב על "חזרה" כדי לצאת לתפריט');return;}toMenu();return;}
+  show('menu');});
+$('piX').addEventListener('click',()=>$('pInfo').classList.remove('on'));
 function setH(el,h){if(el._h===h)return false;el._h=h;el.innerHTML=h;return true;}
 function goalOf(n,d){return Math.round(400*Math.max(1,n)*(1+(+d||0)*.5)/50)*50;}
 function liveRender(){const on=!!LIVE.code,ps=livePlayers().sort((a,b)=>(b.s||0)-(a.s||0)),pics=LIVE.room.pic||{},m=LIVE.room.meta||{},host=effHost()===pid,lm=lMode();
@@ -1527,26 +1548,26 @@ function liveRender(){const on=!!LIVE.code,ps=livePlayers().sort((a,b)=>(b.s||0)
   if(inGame){let head='';
     if(lm===2){const tot=act.reduce((a,x)=>a+(+x.s||0),0),g=goalOf(act.length,m.d);head='<div class="lr lead"><span>יחד: '+tot+' / '+g+'</span></div>';}
     else if(lm===1){const t=[0,0];act.forEach(x=>t[+x.tm||0]+=(+x.s||0));head='<div class="lr"><span style="color:'+TCOL[0]+'">'+t[0]+'</span>&nbsp;:&nbsp;<span style="color:'+TCOL[1]+'">'+t[1]+'</span></div>';}
-    setH(bar,head+ps.filter(x=>x.k!==pid).map(x=>'<div class="lr'+(lm===0&&ps[0]&&ps[0].k===x.k&&x.s>0?' lead':'')+(x.st!=='play'||x.gone?' out':'')+'"'+(lm===1?' style="border-color:'+TCOL[+x.tm||0]+'"':'')+'><img class="av" src="'+avSrc(pics[x.k])+'" alt=""><span>'+(+x.s||0)+'</span><img class="h" src="img/heart.webp" alt=""><span>'+(+x.lv||0)+'</span></div>').join(''));}
+    setH(bar,head+ps.filter(x=>x.k!==pid).map(x=>'<div class="lr'+(lm===0&&ps[0]&&ps[0].k===x.k&&x.s>0?' lead':'')+(x.st!=='play'||x.gone?' out':'')+'"'+(lm===1?' style="border-color:'+TCOL[+x.tm||0]+'"':'')+' data-k="'+esc(x.k)+'"><img class="av" src="'+avSrc(pics[x.k])+'" alt=""><span>'+(+x.s||0)+'</span><img class="h" src="img/heart.webp" alt=""><span>'+(+x.lv||0)+'</span></div>').join(''));}
   if($('actP').classList.contains('on'))actRender();
   if(!on||!$('liveOv').classList.contains('on'))return;
-  const res=LIVE.phase==='res',allOut=res&&act.every(x=>x.st==='out');
+  const res=LIVE.phase==='res',anyPlay=act.some(x=>x.st==='play'),allOut=res&&!anyPlay;
   let title='חדר משחק חי';
   if(res&&!allOut)title='ממתינים לשאר השחקנים...';
   else if(allOut){if(lm===2){const tot=act.reduce((a,x)=>a+(+x.s||0),0),g=goalOf(act.length,m.d);title=tot>=g?'הצלחתם ביחד! '+tot+' נקודות':'כמעט! '+tot+' מתוך '+g;}
     else if(lm===1){const t=[0,0];act.forEach(x=>t[+x.tm||0]+=(+x.s||0));title=t[0]===t[1]?'תיקו!':TEAMS[t[0]>t[1]?0:1]+' ניצחו! '+Math.max(t[0],t[1])+' מול '+Math.min(t[0],t[1]);}
-    else title=ps[0]?ps[0].n+' ניצח!':'המשחק נגמר';
+    else{const rk=act.filter(x=>x.st==='out').sort((a,b)=>(b.s||0)-(a.s||0));title=rk[0]?rk[0].n+' ניצח!':'המשחק נגמר';}
     if(!LIVE.awd&&act.length>1){LIVE.awd=true;addFriends();let won=false,team=false;
       if(lm===2){won=team=act.reduce((a,x)=>a+(+x.s||0),0)>=goalOf(act.length,m.d);}
       else if(lm===1){const t=[0,0];act.forEach(x=>t[+x.tm||0]+=(+x.s||0));won=team=t[myTeam()]>t[1-myTeam()];}
       else won=ps[0]&&ps[0].k===pid&&(+ps[0].s||0)>0;
       if(won){stat('lw',1);if(team)stat('tw',1);}}}
   $('lvT').textContent=title;$('lvCodeT').textContent='קוד החדר: '+LIVE.code;
-  $('lvP').textContent=res?'':holName(m.h)+' · רמת '+(DIFF[m.d]||DIFF[1]).n+((m.go?m.tm:(host?tmrSec:0))?' · טיימר '+(m.go?m.tm:tmrSec)+' שנ׳':'')+' · '+LMODES[lm]+' · '+act.length+' שחקנים'+(act.length<2?'. כפתור "התחל משחק" יופיע ברגע שעוד שחקן יתחבר':(host&&lm===1?'. לחץ על שחקן כדי להעביר קבוצה':'')+'. כל אחד יכול ללחוץ "התחל משחק"');
-  $('lvModes').style.display=host&&!res?'':'none';if(host&&!res&&$('lvModes')._m!==lm){$('lvModes')._m=lm;chips('lvModes',3,i=>LMODES[i],()=>lm,i=>{dbSet(RB()+'/meta',{m:i},'PATCH').catch(()=>{});});}
-  const ch=setH($('lvBody'),ps.map((x,i)=>'<tr data-k="'+esc(x.k)+'"'+(x.k===pid?' class="me"':'')+'><td>'+(i+1)+'</td><td><img class="av" src="'+avSrc(pics[x.k])+'" alt=""'+(lm===1?' style="border-color:'+TCOL[+x.tm||0]+'"':'')+'>'+esc(x.n)+(effHost()===x.k?' (מארח)':'')+(lm===1?' · <b style="color:'+TCOL[+x.tm||0]+'">'+TEAMS[+x.tm||0]+'</b>':'')+'</td><td>'+(res||x.st!=='lobby'?(+x.s||0):'')+'</td><td>'+(x.gone?'התנתק':x.st==='play'?'משחק':x.st==='out'?'סיים':'מוכן')+'</td></tr>').join(''));
-  if(ch&&host&&lm===1&&!res)$('lvBody').querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.k,x=(LIVE.room.p||{})[k];if(x)dbSet(RB()+'/p/'+k,{tm:1-(+x.tm||0)},'PATCH').catch(()=>{});});
-  $('lvGo').style.display=act.length>=2&&(LIVE.phase==='lobby'||allOut)&&!(LIVE.cdEnd>Date.now())?'':'none';$('lvGo').textContent=res?'משחק חוזר':'התחל משחק';$('lvShare').style.display=res?'none':'';}
+  $('lvP').textContent=res?'':holName(m.h)+' · רמת '+(DIFF[m.d]||DIFF[1]).n+((m.go?m.tm:(host?tmrSec:0))?' · טיימר '+(m.go?m.tm:tmrSec)+' שנ׳':'')+' · '+LMODES[lm]+' · '+act.length+' שחקנים'+(act.length<2?'. כפתור "התחל משחק" יופיע ברגע שעוד שחקן יתחבר':(lm===1?'. לחץ על שחקן כדי להעביר קבוצה':'')+'. כל אחד יכול ללחוץ "התחל משחק"');
+  const canMode=!res||allOut;$('lvModes').style.display=canMode?'':'none';$('lvModeD').style.display=canMode?'':'none';$('lvModeD').textContent=LMODED[lm];$('lvTro').style.display=allOut?'':'none';if(canMode&&$('lvModes')._m!==lm){$('lvModes')._m=lm;chips('lvModes',3,i=>LMODES[i],()=>lm,i=>{dbSet(RB()+'/meta',{m:i},'PATCH').catch(()=>{});});}
+  const ch=setH($('lvBody'),ps.map((x,i)=>'<tr data-k="'+esc(x.k)+'"'+(x.k===pid?' class="me"':'')+'><td>'+(allOut&&lm!==2&&x.st==='out'&&ps.filter(y=>y.st==='out').indexOf(x)<3?'<span class="plc p'+(ps.filter(y=>y.st==='out').indexOf(x)+1)+'">'+(ps.filter(y=>y.st==='out').indexOf(x)+1)+'</span>':(i+1))+'</td><td><img class="av" src="'+avSrc(pics[x.k])+'" alt=""'+(lm===1?' style="border-color:'+TCOL[+x.tm||0]+'"':'')+'>'+esc(x.n)+(effHost()===x.k?' (מארח)':'')+(lm===1?' · <b style="color:'+TCOL[+x.tm||0]+'">'+TEAMS[+x.tm||0]+'</b>':'')+'</td><td>'+(res||x.st!=='lobby'?(+x.s||0):'')+'</td><td>'+(x.gone?'התנתק':x.st==='play'?'משחק':x.st==='out'?'סיים':'מוכן')+'</td></tr>').join(''));
+  if(ch&&lm===1&&(!res||allOut))$('lvBody').querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.k,x=(LIVE.room.p||{})[k];if(x)dbSet(RB()+'/p/'+k,{tm:1-(+x.tm||0)},'PATCH').catch(()=>{});});
+  $('lvGo').style.display=act.length>=2&&(LIVE.phase==='lobby'||allOut)&&!(LIVE.cdEnd>Date.now())?'':'none';$('lvGo').textContent=res?'שחקו שוב':'התחל משחק';$('lvShare').style.display=res?'none':'';}
 function actRender(){const ps=livePlayers().filter(x=>!x.gone&&x.st==='play'&&x.k!==pid),pics=LIVE.room.pic||{},lm=lMode();
   if(LIVE.tgt!=='all'&&!ps.some(x=>x.k===LIVE.tgt))LIVE.tgt='all';
   const c1=setH($('actT'),'<button type="button" data-k="all" class="'+(LIVE.tgt==='all'?'on':'')+'">כולם</button>'+ps.map(x=>'<button type="button" data-k="'+esc(x.k)+'" class="'+(LIVE.tgt===x.k?'on':'')+'"><img class="av" src="'+avSrc(pics[x.k])+'" alt="">'+esc(x.n)+'</button>').join(''));
@@ -1660,7 +1681,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='4.3.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='4.5.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
