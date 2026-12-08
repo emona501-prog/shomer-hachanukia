@@ -195,6 +195,7 @@ td .hearts svg{width:14px;height:14px}
 #actT{display:flex;gap:6px;overflow:auto}#actT button{display:flex;align-items:center;gap:4px;white-space:nowrap;border-radius:999px}#actT button.on{background:var(--gold);color:#1a1440}#actT img.av{width:24px;height:24px;margin:0}
 #actL{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#actL button{display:flex;flex-direction:column;align-items:center;padding:10px 6px}#actL button small{font-weight:400;color:var(--cream);font-size:12px}#actL button:disabled{opacity:.4}
 #tmr{position:fixed;left:50%;transform:translateX(-50%);top:calc(118px + env(safe-area-inset-top));display:none;z-index:6;pointer-events:none;font-weight:900;font-size:22px;color:var(--cream);background:#0b0f2acc;border:2px solid var(--gold);border-radius:999px;padding:2px 14px}#tmr.low{color:#fff;background:#d63a1ecc;border-color:#ff6a55;animation:fz .4s infinite alternate}
+#cdO{position:fixed;inset:0;display:none;z-index:70;background:#0b0f2ae6;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--cream);text-align:center;padding:20px}#cdO.on{display:flex}#cdW{font-size:24px;font-weight:800;color:var(--gold)}#cdN{font-size:140px;font-weight:900;line-height:1;color:#fff;text-shadow:0 6px 0 #d6541e,0 0 40px #ffc83d88;animation:fz .5s infinite alternate}
 #fog{position:fixed;inset:0;display:none;z-index:7;pointer-events:none;background:radial-gradient(circle at 50% 45%,#dfe6f2ee,#aab4c8f5);align-items:center;justify-content:center}#fog.on{display:flex;animation:fg 4.2s forwards}#fog span{font-size:40px;font-weight:900;color:#3a4460}@keyframes fg{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 #chatBtn{position:fixed;right:6px;top:calc(150px + env(safe-area-inset-top));display:none;z-index:39;border:2px solid var(--gold);background:#0b0f2add;color:var(--gold);border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
 #chatBtn.new{background:var(--gold);color:#1a1440}
@@ -325,7 +326,7 @@ table.lb td:first-child{color:var(--gold);font-weight:900;width:2em}
   </div>
   <button class="btn2" id="lvExit">יציאה</button>
 </div>
-<div id="liveBar"></div><div id="tmr"></div><div id="lockO"><span>הפטיש קפוא!</span></div><button id="actBtn" type="button">פעולה (0)</button>
+<div id="cdO"><div id="cdW"></div><div id="cdN">10</div></div><div id="liveBar"></div><div id="tmr"></div><div id="lockO"><span>הפטיש קפוא!</span></div><button id="actBtn" type="button">פעולה (0)</button>
 <div id="actP"><div id="chatHd"><b>פעולות</b><button id="actX" type="button">סגור</button></div><div id="actH" class="small"></div><div id="actT"></div><div id="actL"></div></div><div id="fog"><span>ערפל!</span></div><div id="chatPop"></div>
 <button id="chatBtn" type="button">צ׳אט</button>
 <div id="chatP"><div id="chatHd"><b>צ׳אט החדר</b><button id="chatX" type="button">סגור</button></div><div id="chatL"></div><div id="chatQ"></div><div id="chatK"></div>
@@ -1453,7 +1454,7 @@ function liveStream(){if(LIVE.es)LIVE.es.close();const es=LIVE.es=new EventSourc
   es.addEventListener('put',on);es.addEventListener('patch',on);}
 async function liveOpen(code,create,resume){if(!NET){toast('אין חיבור לשרת המשחקים');return;}
   try{const path='challenges/R'+code;let r=await dbGet(path);
-    if(create){r={meta:{host:pid,h:hol,d:diff,m:0,go:0,t:Date.now()}};await dbSet(path,r);}
+    if(create){r={meta:{host:pid,h:hol,d:diff,tm:tmrSec,m:0,go:0,t:Date.now()}};await dbSet(path,r);}
     else{if(!r||!r.meta||Date.now()-(r.meta.t||0)>6*3600e3){if(resume)LS.set('shomer_live','');else toast('לא מצאתי חדר עם הקוד הזה');return;}
       const act=Object.keys(r.p||{}).filter(k=>k!==pid&&Date.now()-(r.p[k].ts||0)<90000);if(act.length>=6&&!(r.p||{})[pid]){toast('החדר מלא (6 שחקנים)');return;}}
     const prev=(r.p||{})[pid];
@@ -1469,9 +1470,12 @@ async function liveOpen(code,create,resume){if(!NET){toast('אין חיבור ל
 function liveLeave(){if(LIVE.es)LIVE.es.close();LIVE.es=null;if(LIVE.code)dbSet(RB()+'/p/'+pid,null).catch(()=>{});LS.set('shomer_live','');LIVE.code='';LIVE.phase='idle';LIVE.room={};$('retryBtn').style.display='';$('chatP').classList.remove('on');$('actP').classList.remove('on');liveRender();}
 function liveToRes(){if(!LIVE.code||LIVE.phase!=='play')return;LIVE.done=true;LIVE.phase='res';liveTick();show('liveOv');liveRender();}
 function liveChanged(){const m=LIVE.room.meta||{};
-  if(m.go&&m.go>LIVE.seenGo){LIVE.seenGo=m.go;liveStart(m);}
+  if(m.go&&m.go>LIVE.seenGo){LIVE.seenGo=m.go;liveCount(m);}
   ['ev','chat'].forEach(b=>{const o=LIVE.room[b]||{};Object.keys(o).forEach(id=>{if(LIVE.seen[id])return;LIVE.seen[id]=1;const x=o[id];if(!x||(x.t||0)<LIVE.joinT-1500)return;if(b==='chat')chatShow(x);else if(x.from!==pid)liveHit(x);});});
   liveRender();}
+function liveCount(m){LIVE.cdEnd=Date.now()+10000;const o=$('cdO');$('cdW').textContent=(m.by?String(m.by).slice(0,20)+' לחץ התחל! ':'')+'המשחק מתחיל בעוד';o.classList.add('on');let last=-1;
+  clearInterval(LIVE.cdI);LIVE.cdI=setInterval(()=>{const left=Math.ceil((LIVE.cdEnd-Date.now())/1000);if(left!==last){last=left;$('cdN').textContent=Math.max(0,left);if(left>0)tone('square',left<=3?880:660,left<=3?1100:800,.08,.12);}
+    if(left<=0||!LIVE.code){clearInterval(LIVE.cdI);o.classList.remove('on');LIVE.cdEnd=0;if(LIVE.code){tone('triangle',520,1560,.3,.2);liveStart(LIVE.room.meta||m);}}},100);liveRender();}
 function liveStart(m){LIVE.awd=false;stat('lp',1);LIVE.phase='play';LIVE.done=false;LIVE.pend=[];LIVE.ch=0;LIVE.nextCh=500;LIVE.keep=null;LIVE.lockUntil=0;LIVE.flipUntil=0;$('chatP').classList.remove('on');
   if(HD[m.h]){hol=m.h;LS.set('shomer_hol',hol);}diff=clamp(+m.d||0,0,3);applyHoliday();applyWorld(0);buildHolRow();
   mode=0;const p=newPlayer(myName());p.w=0;p.l=1;players=[p];turn=0;go(0,1);
@@ -1538,11 +1542,11 @@ function liveRender(){const on=!!LIVE.code,ps=livePlayers().sort((a,b)=>(b.s||0)
       else won=ps[0]&&ps[0].k===pid&&(+ps[0].s||0)>0;
       if(won){stat('lw',1);if(team)stat('tw',1);}}}
   $('lvT').textContent=title;$('lvCodeT').textContent='קוד החדר: '+LIVE.code;
-  $('lvP').textContent=res?'':holName(m.h)+' · רמת '+(DIFF[m.d]||DIFF[1]).n+((m.go?m.tm:(host?tmrSec:0))?' · טיימר '+(m.go?m.tm:tmrSec)+' שנ׳':'')+' · '+LMODES[lm]+' · '+act.length+' שחקנים'+(host?(act.length<2?'. כפתור "התחל משחק" יופיע כאן ברגע שעוד שחקן יתחבר':(lm===1?'. לחץ על שחקן כדי להעביר קבוצה':'')):'. המארח יתחיל את המשחק');
+  $('lvP').textContent=res?'':holName(m.h)+' · רמת '+(DIFF[m.d]||DIFF[1]).n+((m.go?m.tm:(host?tmrSec:0))?' · טיימר '+(m.go?m.tm:tmrSec)+' שנ׳':'')+' · '+LMODES[lm]+' · '+act.length+' שחקנים'+(act.length<2?'. כפתור "התחל משחק" יופיע ברגע שעוד שחקן יתחבר':(host&&lm===1?'. לחץ על שחקן כדי להעביר קבוצה':'')+'. כל אחד יכול ללחוץ "התחל משחק"');
   $('lvModes').style.display=host&&!res?'':'none';if(host&&!res&&$('lvModes')._m!==lm){$('lvModes')._m=lm;chips('lvModes',3,i=>LMODES[i],()=>lm,i=>{dbSet(RB()+'/meta',{m:i},'PATCH').catch(()=>{});});}
   const ch=setH($('lvBody'),ps.map((x,i)=>'<tr data-k="'+esc(x.k)+'"'+(x.k===pid?' class="me"':'')+'><td>'+(i+1)+'</td><td><img class="av" src="'+avSrc(pics[x.k])+'" alt=""'+(lm===1?' style="border-color:'+TCOL[+x.tm||0]+'"':'')+'>'+esc(x.n)+(effHost()===x.k?' (מארח)':'')+(lm===1?' · <b style="color:'+TCOL[+x.tm||0]+'">'+TEAMS[+x.tm||0]+'</b>':'')+'</td><td>'+(res||x.st!=='lobby'?(+x.s||0):'')+'</td><td>'+(x.gone?'התנתק':x.st==='play'?'משחק':x.st==='out'?'סיים':'מוכן')+'</td></tr>').join(''));
   if(ch&&host&&lm===1&&!res)$('lvBody').querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.k,x=(LIVE.room.p||{})[k];if(x)dbSet(RB()+'/p/'+k,{tm:1-(+x.tm||0)},'PATCH').catch(()=>{});});
-  $('lvGo').style.display=host&&act.length>=2&&(LIVE.phase==='lobby'||allOut)?'':'none';$('lvGo').textContent=res?'משחק חוזר':'התחל משחק';$('lvShare').style.display=res?'none':'';}
+  $('lvGo').style.display=act.length>=2&&(LIVE.phase==='lobby'||allOut)&&!(LIVE.cdEnd>Date.now())?'':'none';$('lvGo').textContent=res?'משחק חוזר':'התחל משחק';$('lvShare').style.display=res?'none':'';}
 function actRender(){const ps=livePlayers().filter(x=>!x.gone&&x.st==='play'&&x.k!==pid),pics=LIVE.room.pic||{},lm=lMode();
   if(LIVE.tgt!=='all'&&!ps.some(x=>x.k===LIVE.tgt))LIVE.tgt='all';
   const c1=setH($('actT'),'<button type="button" data-k="all" class="'+(LIVE.tgt==='all'?'on':'')+'">כולם</button>'+ps.map(x=>'<button type="button" data-k="'+esc(x.k)+'" class="'+(LIVE.tgt===x.k?'on':'')+'"><img class="av" src="'+avSrc(pics[x.k])+'" alt="">'+esc(x.n)+'</button>').join(''));
@@ -1591,7 +1595,7 @@ $('liveBtn').addEventListener('click',()=>{initAudio();show('liveOv');liveRender
 $('lvNew').addEventListener('click',()=>liveOpen(String(1000+Math.floor(Math.random()*9000)),true));
 $('lvJoin').addEventListener('click',()=>{const c=$('lvCode').value.trim();if(/^\d{4}$/.test(c))liveOpen(c,false);else toast('קוד החדר הוא 4 ספרות');});
 $('lvExit').addEventListener('click',()=>{liveLeave();show('menu');});
-$('lvGo').addEventListener('click',()=>{dbSet(RB()+'/meta',{host:pid,tm:LIVE.phase==='lobby'?tmrSec:(+(LIVE.room.meta||{}).tm||0),go:Date.now(),h:LIVE.phase==='lobby'?hol:(LIVE.room.meta||{}).h||hol,d:LIVE.phase==='lobby'?diff:(LIVE.room.meta||{}).d||0},'PATCH').catch(()=>toast('לא הצלחתי להתחיל'));});
+$('lvGo').addEventListener('click',()=>{if(LIVE.cdEnd>Date.now())return;const m=LIVE.room.meta||{};dbSet(RB()+'/meta',{go:Date.now(),by:myName(),tm:m.tm!=null?+m.tm||0:tmrSec,h:m.h||hol,d:m.d!=null?+m.d||0:diff},'PATCH').catch(()=>toast('לא הצלחתי להתחיל'));});
 $('lvShare').addEventListener('click',()=>{const txt='בוא לשחק נגדי ב"שומרי החגים"! פתח את המשחק, לחץ "משחק חי עם חברים" והכנס את קוד החדר '+LIVE.code+'. אפשר גם בקישור: '+SITE+'?r='+LIVE.code;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');});
 {const rc=new URLSearchParams(location.search).get('r');if(NET&&rc&&/^\d{4}$/.test(rc))setTimeout(()=>{if(state==='menu'){$('lvCode').value=rc;liveOpen(rc,false);}},800);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LIVE.code&&(!LIVE.es||LIVE.es.readyState===2)){liveStream();liveTick();}});
@@ -1656,7 +1660,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='4.2.3',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='4.3.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
