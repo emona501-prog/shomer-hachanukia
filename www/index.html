@@ -1457,8 +1457,13 @@ function liveMe(){const p=players[0],playing=LIVE.phase==='play'&&!LIVE.done,k=L
   let s=0,lv=2;if(playing){s=score;lv=lives;}else if(LIVE.phase==='res'){s=p?p.score:(k?k.s:0);lv=p?p.lives:(k?k.lv:0);}
   return {n:myName(),s,lv,st:playing?'play':LIVE.phase==='lobby'?'lobby':'out',h:hol,d:diff,w:world,l:level,ts:Date.now()};}
 function liveStream(){if(LIVE.es)LIVE.es.close();const es=LIVE.es=new EventSource(dbu(RB()));
-  const on=e=>{try{const d=JSON.parse(e.data);if(e.type==='put')setPath(d.path,d.data);else Object.keys(d.data||{}).forEach(k=>setPath(d.path+'/'+k,d.data[k]));liveChanged();}catch(_){}};
-  es.addEventListener('put',on);es.addEventListener('patch',on);}
+  const on=e=>{LIVE.lastEv=Date.now();try{const d=JSON.parse(e.data);if(e.type==='put')setPath(d.path,d.data);else Object.keys(d.data||{}).forEach(k=>setPath(d.path+'/'+k,d.data[k]));liveChanged();}catch(_){}};
+  es.addEventListener('put',on);es.addEventListener('patch',on);es.addEventListener('keep-alive',()=>{LIVE.lastEv=Date.now();});}
+// fallback for browsers where the live stream doesn't deliver (e.g. iPhone Safari): poll the room
+async function livePoll(){if(!LIVE.code||LIVE.polling)return;LIVE.polling=true;const code=LIVE.code;
+  try{const n=(LIVE.pollN=(LIVE.pollN||0)+1),keys=['meta','p','ev'];if(n%3===1)keys.push('chat');if(n%8===1)keys.push('pic');
+    const vals=await Promise.all(keys.map(k=>dbGet(RB()+'/'+k).catch(()=>undefined)));
+    if(LIVE.code===code){keys.forEach((k,i)=>{if(vals[i]!==undefined)setPath('/'+k,vals[i]);});liveChanged();}}catch(e){}LIVE.polling=false;}
 async function liveOpen(code,create,resume){if(!NET){toast('אין חיבור לשרת המשחקים');return;}
   try{const path='challenges/R'+code;let r=await dbGet(path);
     if(create){r={meta:{host:pid,h:hol,d:diff,tm:tmrSec,m:0,go:0,t:Date.now()}};await dbSet(path,r);}
@@ -1471,7 +1476,7 @@ async function liveOpen(code,create,resume){if(!NET){toast('אין חיבור ל
     const cnt=Object.keys(r.p||{}).length;
     await dbSet(RB()+'/p/'+pid,Object.assign(liveMe(),{j:prev&&prev.j?prev.j:Date.now(),tm:prev?(+prev.tm||0):cnt%2}));
     if(myPic)dbSet(RB()+'/pic/'+pid,myPic).catch(()=>{});
-    LS.set('shomer_live',code);liveStream();
+    LS.set('shomer_live',code);LIVE.lastEv=0;liveStream();
     $('chatL').innerHTML='';show('liveOv');liveRender();if(resume)toast('חזרת לחדר '+code);
   }catch(e){if(!resume)toast('לא הצלחתי להתחבר. בדוק את האינטרנט');}}
 function liveLeave(){if(LIVE.es)LIVE.es.close();LIVE.es=null;if(LIVE.code)dbSet(RB()+'/p/'+pid,null).catch(()=>{});LS.set('shomer_live','');LIVE.code='';LIVE.phase='idle';LIVE.room={};$('retryBtn').style.display='';$('chatP').classList.remove('on');$('actP').classList.remove('on');liveRender();}
@@ -1516,7 +1521,7 @@ function liveHit(x){if(LIVE.phase!=='play'||LIVE.done||state!=='play'&&state!=='
   else if(x.k==='heart'){lives++;{const p=PL();if(p)p.lives=lives;}hud();lifeUI();banner(n+' שלח לך לב!',1600);sfxPop();}
   else if(x.k==='shield'){shieldT=Math.max(shieldT,5);dome.visible=true;banner(n+' שלח לך מגן!',1600,'ice');}
   else if(x.k==='turbo'){turboT=Math.max(turboT,5);sfxTurbo();banner(n+' שלח לך טורבו!',1600);}}
-function liveTick(){if(!LIVE.code)return;const p=players[0],now=Date.now();
+function liveTick(){if(!LIVE.code)return;const p=players[0],now=Date.now();if(now-(LIVE.lastEv||0)>3500)livePoll();
   if(LIVE.lockUntil&&now>LIVE.lockUntil){LIVE.lockUntil=0;$('lockO').classList.remove('on');}
   if(LIVE.phase==='play'&&!LIVE.done){
     if(p&&(p.out||p.finished)){LIVE.done=true;$('actP').classList.remove('on');$('retryBtn').style.display='none';setTimeout(()=>{if(LIVE.code&&LIVE.done&&LIVE.phase!=='lobby'){LIVE.phase='res';$('retryBtn').style.display='';show('liveOv');liveRender();}},2800);}
@@ -1655,6 +1660,7 @@ let invCur=null,invSeen={};
 function invShow(x){if(!x||!/^\d{4}$/.test(String(x.code))||Date.now()-(+x.t||0)>10*60000||LIVE.code===String(x.code))return;invCur=x;
   $('ivAv').src=avSrc(x.pic);$('ivT').textContent=String(x.n||'חבר').slice(0,20)+' מזמין אותך לשחק!';$('ivP').textContent='חדר '+x.code;$('invPop').classList.add('on');tone('triangle',660,990,.2,.15);}
 (function invListen(){if(!NET)return;try{const es=new EventSource(dbu('challenges/I'+pid));const on=e=>{try{const d=JSON.parse(e.data);const o=d.path==='/'?(d.data||{}):{[d.path.slice(1)]:d.data};Object.keys(o).forEach(k=>{if(invSeen[k])return;invSeen[k]=1;invShow(o[k]);});}catch(_){}};es.addEventListener('put',on);es.addEventListener('patch',on);}catch(e){}})();
+setInterval(async()=>{if(!NET||document.visibilityState!=='visible')return;try{const o=await dbGet('challenges/I'+pid)||{};Object.keys(o).forEach(k=>{if(invSeen[k])return;invSeen[k]=1;invShow(o[k]);});}catch(e){}},8000);
 $('ivNo').addEventListener('click',()=>$('invPop').classList.remove('on'));
 $('ivGo').addEventListener('click',()=>{$('invPop').classList.remove('on');const x=invCur;if(!x)return;if(state==='play'){toast('סיים קודם את המשחק הנוכחי');return;}if(LIVE.code)liveLeave();liveOpen(String(x.code),false);dbSet('challenges/I'+pid,null).catch(()=>{});});
 // ---------- chat mute ----------
@@ -1681,7 +1687,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='4.5.0',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='4.5.1',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
