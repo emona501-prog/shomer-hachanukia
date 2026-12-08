@@ -1516,7 +1516,7 @@ setInterval(liveTick,1000);
 function setH(el,h){if(el._h===h)return false;el._h=h;el.innerHTML=h;return true;}
 function goalOf(n,d){return Math.round(400*Math.max(1,n)*(1+(+d||0)*.5)/50)*50;}
 function liveRender(){const on=!!LIVE.code,ps=livePlayers().sort((a,b)=>(b.s||0)-(a.s||0)),pics=LIVE.room.pic||{},m=LIVE.room.meta||{},host=effHost()===pid,lm=lMode();
-  $('lvA').style.display=on?'none':'flex';$('lvB').style.display=on?'flex':'none';$('chatBtn').style.display=on?'block':'none';$('chatBtn').className=LIVE.unread?'new':'';$('chatBtn').textContent=LIVE.unread?'צ׳אט ('+LIVE.unread+')':'צ׳אט';
+  $('lvA').style.display=on?'none':'flex';$('lvB').style.display=on?'flex':'none';$('chatBtn').style.display=on&&!$('liveOv').classList.contains('on')?'block':'none';$('chatBtn').className=LIVE.unread?'new':'';$('chatBtn').textContent=LIVE.unread?'צ׳אט ('+LIVE.unread+')':'צ׳אט';
   const inGame=on&&LIVE.phase==='play'&&!$('liveOv').classList.contains('on'),bar=$('liveBar'),act=ps.filter(x=>!x.gone);
   $('actBtn').style.display=inGame&&!LIVE.done&&(lm!==2||act.length>1)?'block':'none';$('actBtn').className=LIVE.ch>0?'ready':'';$('actBtn').textContent='פעולה ('+LIVE.ch+')';
   bar.style.display=inGame?'flex':'none';
@@ -1656,7 +1656,7 @@ function startGame(){if(mode){const names=pnames().map(x=>x.trim()).filter(Boole
 function go(wi,L,fresh){initAudio();if(AC&&AC.state==='suspended')AC.resume();startLevel(wi,L,fresh);}
 $('startBtn').addEventListener('click',startGame);
 /* ---------- עדכון גרסה ---------- */
-const APP_VER='4.2.1',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
+const APP_VER='4.2.2',REL_API='https://api.github.com/repos/emona501-prog/shomer-hachanukia/releases/latest';
 const NAT=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor:null;
 function natP(n){try{if(!NAT)return null;NAT.Plugins=NAT.Plugins||{};if(NAT.Plugins[n])return NAT.Plugins[n];if(NAT.registerPlugin){const p=NAT.registerPlugin(n);NAT.Plugins[n]=p;return p;}}catch(e){}return null;}
 const UPD=natP('Updater');
